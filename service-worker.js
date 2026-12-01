@@ -13,6 +13,9 @@ const STATIC_ASSETS = [
   '/500.html',
   '/offline.html',
 
+
+  // '/.html',
+
   // Main CSS / JS files:
   // '/css/style.css',
   // '/js/app.js',
