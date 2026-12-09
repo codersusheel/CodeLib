@@ -1,148 +1,666 @@
 {
-    "navigation_system": [
+  "navigation_system": [
+    {
+      "category": "Main Menu",
+      "items": [
         {
-            "category": "Main Menu",
-            "items": [
-                {
-                    "name": "Home",
-                    "icon": "fa-house",
-                    "url": "#",
-                    "type": "link",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ]
-                },
-                
-                {
-                    "name": "Tools",
-                    "icon": "fa-wrench",
-                    "url": "#",
-                    "type": "dropdown",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ]
-                },
-                {
-                    "name": "Projects",
-                    "icon": "fa-folder",
-                    "url": "#",
-                    "type": "link",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ]
-                }
-            ]
+          "name": "Home",
+          "icon": "fa-house",
+          "url": "/",
+          "type": "link",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
         },
         {
-            "category": "Pages & Quick Links",
-            "items": [
-                {
-                    "name": "About",
-                    "icon": "fa-circle-info",
-                    "url": "#",
-                    "type": "link",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ]
-                },
-                {
-                    "name": "Pages",
-                    "icon": "fa-file",
-                    "url": "#",
-                    "type": "dropdown",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ],
-                    "dropdown_items": [
-                        {
-                            "name": "Page One",
-                            "icon": "fa-file-lines",
-                            "url": "#",
-                            "placements": [
-                                "header",
-                                "sidebar_laptop",
-                                "sidebar_mobile"
-                            ]
-                        },
-                        {
-                            "name": "Page Two",
-                            "icon": "fa-file-lines",
-                            "url": "#",
-                            "placements": [
-                                "header",
-                                "sidebar_laptop",
-                                "sidebar_mobile"
-                            ]
-                        },
-                        {
-                            "name": "Page Three",
-                            "icon": "fa-file-lines",
-                            "url": "#",
-                            "placements": [
-                                "sidebar_laptop",
-                                "sidebar_mobile"
-                            ]
-                        }
-                    ]
-                }
-            ]
+          "name": "Explore",
+          "icon": "fa-compass",
+          "url": "/pages/projects/",
+          "type": "dropdown",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "Hackathons",
+              "icon": "fa-trophy",
+              "url": "/pages/hackathons/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Projects",
+              "icon": "fa-folder-open",
+              "url": "/pages/projects/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Events",
+              "icon": "fa-calendar-days",
+              "url": "/pages/events/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Tools",
+              "icon": "fa-screwdriver-wrench",
+              "url": "/pages/tools/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Directory",
+              "icon": "fa-address-book",
+              "url": "/pages/directory/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Ecosystem",
+              "icon": "fa-network-wired",
+              "url": "/pages/ecosystem/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Community",
+              "icon": "fa-users",
+              "url": "/pages/community/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Benefits",
+              "icon": "fa-gift",
+              "url": "/pages/benefits/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Hapro-Cert",
+              "icon": "fa-certificate",
+              "url": "/pages/hapro-cert/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Blog",
+              "icon": "fa-newspaper",
+              "url": "/pages/blog/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Roadmap",
+              "icon": "fa-route",
+              "url": "/roadmap/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
         },
         {
-            "category": "Resources",
-            "items": [
-                {
-                    "name": "Documentation",
-                    "icon": "fa-book",
-                    "url": "#",
-                    "type": "link",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ]
-                },
-                {
-                    "name": "Resources",
-                    "icon": "fa-box",
-                    "url": "#",
-                    "type": "dropdown",
-                    "placements": [
-                        "header",
-                        "sidebar_laptop",
-                        "sidebar_mobile"
-                    ],
-                    "dropdown_items": [
-                        {
-                            "name": "Resource One",
-                            "icon": "fa-file",
-                            "url": "#",
-                            "placements": [
-                                "sidebar_laptop",
-                                "sidebar_mobile"
-                            ]
-                        },
-                        {
-                            "name": "Resource Two",
-                            "icon": "fa-file",
-                            "url": "#",
-                            "placements": [
-                                "sidebar_laptop",
-                                "sidebar_mobile"
-                            ]
-                        }
-                    ]
-                }
-            ]
+          "name": "Profiles",
+          "icon": "fa-id-card",
+          "url": "/pages/directory/",
+          "type": "dropdown",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Profiles",
+              "icon": "fa-address-card",
+              "url": "/pages/directory/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Profile",
+              "icon": "fa-user",
+              "url": "/pages/directory/profile/index.html",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Contributors",
+              "icon": "fa-user-group",
+              "url": "/pages/directory/contributors/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Developers",
+              "icon": "fa-laptop-code",
+              "url": "/pages/directory/developers/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Teams",
+              "icon": "fa-people-group",
+              "url": "/pages/directory/teams/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Organizations",
+              "icon": "fa-building",
+              "url": "/pages/directory/organizations/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Haproven Frame",
+              "icon": "fa-images",
+              "url": "/pages/directory/haprovenfream/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "Community",
+          "icon": "fa-users",
+          "url": "/pages/community/",
+          "type": "dropdown",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "Community Home",
+              "icon": "fa-users",
+              "url": "/pages/community/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Join Community",
+              "icon": "fa-user-plus",
+              "url": "/pages/community/join/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Contribute",
+              "icon": "fa-code-pull-request",
+              "url": "/pages/community/contribute/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Opportunities",
+              "icon": "fa-briefcase",
+              "url": "/pages/community/opportunities/",
+              "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Guidelines",
+              "icon": "fa-clipboard-list",
+              "url": "/pages/community/guidelines/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Partners",
+              "icon": "fa-handshake",
+              "url": "/pages/community/partners/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "About",
+          "icon": "fa-circle-info",
+          "url": "/about/",
+          "type": "link",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+        },
+        {
+          "name": "Search",
+          "icon": "fa-magnifying-glass",
+          "url": "/search/",
+          "type": "link",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
+        },
+        {
+          "name": "Contact",
+          "icon": "fa-envelope",
+          "url": "/contact/",
+          "type": "link",
+          "placements": ["header", "sidebar_laptop", "sidebar_mobile"]
         }
-    ]
+      ]
+    },
+    {
+      "category": "Projects & Hackathons",
+      "items": [
+        {
+          "name": "Projects",
+          "icon": "fa-folder-open",
+          "url": "/pages/projects/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Projects",
+              "icon": "fa-folder",
+              "url": "/pages/projects/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Explore Projects",
+              "icon": "fa-compass",
+              "url": "/pages/projects/explore/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Featured Projects",
+              "icon": "fa-star",
+              "url": "/pages/projects/featured/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Open Source",
+              "icon": "fa-code-branch",
+              "url": "/pages/projects/open-source/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Submit Project",
+              "icon": "fa-upload",
+              "url": "/pages/projects/submit/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Project Details",
+              "icon": "fa-circle-info",
+              "url": "/pages/projects/details/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Categories",
+              "icon": "fa-layer-group",
+              "url": "/pages/projects/categories/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Web Development",
+              "icon": "fa-globe",
+              "url": "/pages/projects/categories/web-development/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "App Development",
+              "icon": "fa-mobile-screen",
+              "url": "/pages/projects/categories/app-development/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Developer Tools",
+              "icon": "fa-code",
+              "url": "/pages/projects/categories/developer-tools/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Artificial Intelligence",
+              "icon": "fa-brain",
+              "url": "/pages/projects/categories/artificial-intelligence/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "Hackathons",
+          "icon": "fa-trophy",
+          "url": "/pages/hackathons/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Hackathons",
+              "icon": "fa-trophy",
+              "url": "/pages/hackathons/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Upcoming",
+              "icon": "fa-calendar-plus",
+              "url": "/pages/hackathons/upcoming/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Ongoing",
+              "icon": "fa-bolt",
+              "url": "/pages/hackathons/ongoing/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Past",
+              "icon": "fa-clock-rotate-left",
+              "url": "/pages/hackathons/past/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Details",
+              "icon": "fa-circle-info",
+              "url": "/pages/hackathons/details/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Register",
+              "icon": "fa-user-plus",
+              "url": "/pages/hackathons/register/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Submit Project",
+              "icon": "fa-upload",
+              "url": "/pages/hackathons/submit-project/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Leaderboard",
+              "icon": "fa-ranking-star",
+              "url": "/pages/hackathons/leaderboard/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "Events",
+          "icon": "fa-calendar-days",
+          "url": "/pages/events/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Events",
+              "icon": "fa-calendar",
+              "url": "/pages/events/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Upcoming",
+              "icon": "fa-calendar-plus",
+              "url": "/pages/events/upcoming/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Past",
+              "icon": "fa-clock-rotate-left",
+              "url": "/pages/events/past/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Collaborations",
+              "icon": "fa-handshake",
+              "url": "/pages/events/collaborations/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Workshops",
+              "icon": "fa-chalkboard-user",
+              "url": "/pages/events/workshops/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Awareness",
+              "icon": "fa-bullhorn",
+              "url": "/pages/events/awareness/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Event Details",
+              "icon": "fa-circle-info",
+              "url": "/pages/events/details/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        {
+          "name": "Tools",
+          "icon": "fa-screwdriver-wrench",
+          "url": "/pages/tools/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Tools",
+              "icon": "fa-toolbox",
+              "url": "/pages/tools/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Developer Tools",
+              "icon": "fa-code",
+              "url": "/pages/tools/developer/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Code Tools",
+              "icon": "fa-terminal",
+              "url": "/pages/tools/code/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Image Tools",
+              "icon": "fa-image",
+              "url": "/pages/tools/image/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "SEO Tools",
+              "icon": "fa-magnifying-glass-chart",
+              "url": "/pages/tools/seo/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Performance Tools",
+              "icon": "fa-gauge-high",
+              "url": "/pages/tools/performance/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "JSON Tools",
+              "icon": "fa-code",
+              "url": "/pages/tools/json/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Web Utilities",
+              "icon": "fa-globe",
+              "url": "/pages/tools/web-utilities/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Directory & Ecosystem",
+      "items": [
+        {
+          "name": "Directory",
+          "icon": "fa-address-book",
+          "url": "/pages/directory/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "Directory Home",
+              "icon": "fa-address-book",
+              "url": "/pages/directory/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Contributors",
+              "icon": "fa-user-group",
+              "url": "/pages/directory/contributors/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Developers",
+              "icon": "fa-laptop-code",
+              "url": "/pages/directory/developers/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Teams",
+              "icon": "fa-people-group",
+              "url": "/pages/directory/teams/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Organizations",
+              "icon": "fa-building",
+              "url": "/pages/directory/organizations/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Haproven Frame",
+              "icon": "fa-images",
+              "url": "/pages/directory/haprovenfream/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Profiles",
+              "icon": "fa-id-card",
+              "url": "/pages/directory/profile/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "Ecosystem",
+          "icon": "fa-network-wired",
+          "url": "/pages/ecosystem/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "Ecosystem Home",
+              "icon": "fa-network-wired",
+              "url": "/pages/ecosystem/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproID",
+              "icon": "fa-id-card",
+              "url": "/pages/ecosystem/haproid/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "GitProHub",
+              "icon": "fa-code-branch",
+              "url": "/pages/ecosystem/gitprohub/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproBase",
+              "icon": "fa-database",
+              "url": "/pages/ecosystem/haprobase/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproLearn",
+              "icon": "fa-book-open",
+              "url": "/pages/ecosystem/haprolearn/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproAPI",
+              "icon": "fa-plug",
+              "url": "/pages/ecosystem/haproapi/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproHack",
+              "icon": "fa-code",
+              "url": "/pages/ecosystem/haprohack/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Haprosel",
+              "icon": "fa-layer-group",
+              "url": "/pages/ecosystem/haprosel/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "HaproFun",
+              "icon": "fa-gamepad",
+              "url": "/pages/ecosystem/haprofun/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "TeamTrack",
+              "icon": "fa-list-check",
+              "url": "/pages/ecosystem/teamtrack/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Benefits & Certificates",
+      "items": [
+        {
+          "name": "Benefits",
+          "icon": "fa-gift",
+          "url": "/pages/benefits/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "All Benefits",
+              "icon": "fa-gift",
+              "url": "/pages/benefits/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Students",
+              "icon": "fa-graduation-cap",
+              "url": "/pages/benefits/students/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Developers",
+              "icon": "fa-laptop-code",
+              "url": "/pages/benefits/developers/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Community",
+              "icon": "fa-users",
+              "url": "/pages/benefits/community/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Fee Support",
+              "icon": "fa-hand-holding-dollar",
+              "url": "/pages/benefits/fee-support/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Eligibility",
+              "icon": "fa-clipboard-check",
+              "url": "/pages/benefits/eligibility/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        },
+        {
+          "name": "Hapro-Cert",
+          "icon": "fa-certificate",
+          "url": "/pages/hapro-cert/",
+          "type": "dropdown",
+          "placements": ["sidebar_laptop", "sidebar_mobile"],
+          "dropdown_items": [
+            {
+              "name": "Certificates Home",
+              "icon": "fa-certificate",
+              "url": "/pages/hapro-cert/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Certificates",
+              "icon": "fa-award",
+              "url": "/pages/hapro-cert/certificates/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Verify Certificate",
+              "icon": "fa-circle-check",
+              "url": "/pages/hapro-cert/verify/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            },
+            {
+              "name": "Certificate Details",
+              "icon": "fa-file-circle-check",
+              "url": "/pages/hapro-cert/details/",
+              "placements": ["sidebar_laptop", "sidebar_mobile"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

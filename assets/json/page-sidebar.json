@@ -2,24 +2,24 @@
   "default": {
     "navigation": [
       {
-        "title": "Dashboard",
-        "icon": "ri-home-4-line",
-        "href": "/pages/Dashboard/index.html#teamtrack-view-dashboard"
-      },
-      {
-        "title": "Members",
-        "icon": "ri-team-line",
-        "href": "/pages/Dashboard/index.html#teamtrack-view-members"
-      },
-      {
         "title": "Home",
         "icon": "ri-home-4-line",
         "href": "/"
+      },
+      {
+        "title": "Search",
+        "icon": "ri-search-line",
+        "href": "/search/"
+      },
+      {
+        "title": "Profile",
+        "icon": "ri-user-line",
+        "href": "/pages/directory/profile/index.html"
       }
     ]
   },
   "pages": {
-    "/pages/Dashboard/index.html": {
+    "/pages/dashboard/index.html": {
       "navigation": [
         {
           "title": "TeamTrack",
@@ -40,22 +40,2960 @@
         }
       ]
     },
-    "/pages/team/index.html": {
+    "/pages/hackathons/": {
       "navigation": [
         {
-          "title": "TeamTrack",
+          "title": "Hackthon",
           "icon": "ri-folder-3-line",
-          "href": "/pages/Projects/index.html",
+          "href": "/pages/hackathons/",
           "children": [
             {
-              "title": "All Projects",
+              "title": "upcoming",
               "icon": "ri-folder-open-line",
-              "href": "/pages/Projects/index.html#all-projects"
+              "href": "/pages/hackathons/upcoming/"
             },
             {
-              "title": "Active Projects",
-              "icon": "ri-time-line",
-              "href": "/pages/Projects/index.html#active-projects"
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/details/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/leaderboard/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/ongoing/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/register/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/submit-project/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hackathons/upcoming/": {
+      "navigation": [
+        {
+          "title": "Hackthon",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/hackathons/",
+          "children": [
+            {
+              "title": "upcoming",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/upcoming/"
+            },
+            {
+              "title": "ongoing",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/ongoing/"
+            },
+            {
+              "title": "details",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/details/"
+            },
+            {
+              "title": "register",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/register/"
+            },
+            {
+              "title": "submit-project",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/submit-project/"
+            },
+            {
+              "title": "leaderboard",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/hackathons/leaderboard/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/explore/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/featured/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/open-source/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/submit/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/details/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/categories/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/categories/web-development/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/categories/app-development/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/categories/developer-tools/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/projects/categories/artificial-intelligence/": {
+      "navigation": [
+        {
+          "title": "Projects",
+          "icon": "ri-folder-3-line",
+          "href": "/pages/projects/",
+          "children": [
+            {
+              "title": "Explore",
+              "icon": "ri-compass-3-line",
+              "href": "/pages/projects/explore/"
+            },
+            {
+              "title": "Featured",
+              "icon": "ri-star-line",
+              "href": "/pages/projects/featured/"
+            },
+            {
+              "title": "Open Source",
+              "icon": "ri-github-line",
+              "href": "/pages/projects/open-source/"
+            },
+            {
+              "title": "Submit",
+              "icon": "ri-upload-cloud-2-line",
+              "href": "/pages/projects/submit/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-layout-grid-line",
+              "href": "/pages/projects/categories/",
+              "children": [
+                {
+                  "title": "Web Development",
+                  "icon": "ri-code-s-slash-line",
+                  "href": "/pages/projects/categories/web-development/"
+                },
+                {
+                  "title": "App Development",
+                  "icon": "ri-smartphone-line",
+                  "href": "/pages/projects/categories/app-development/"
+                },
+                {
+                  "title": "Developer Tools",
+                  "icon": "ri-tools-line",
+                  "href": "/pages/projects/categories/developer-tools/"
+                },
+                {
+                  "title": "Artificial Intelligence",
+                  "icon": "ri-brain-line",
+                  "href": "/pages/projects/categories/artificial-intelligence/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/upcoming/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/past/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/collaborations/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/workshops/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/awareness/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            },
+            {
+              "title": "Details",
+              "icon": "ri-file-info-line",
+              "href": "/pages/events/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/events/details/": {
+      "navigation": [
+        {
+          "title": "Events",
+          "icon": "ri-calendar-event-line",
+          "href": "/pages/events/",
+          "children": [
+            {
+              "title": "Upcoming",
+              "icon": "ri-calendar-schedule-line",
+              "href": "/pages/events/upcoming/"
+            },
+            {
+              "title": "Past",
+              "icon": "ri-history-line",
+              "href": "/pages/events/past/"
+            },
+            {
+              "title": "Collaborations",
+              "icon": "ri-team-line",
+              "href": "/pages/events/collaborations/"
+            },
+            {
+              "title": "Workshops",
+              "icon": "ri-presentation-line",
+              "href": "/pages/events/workshops/"
+            },
+            {
+              "title": "Awareness",
+              "icon": "ri-lightbulb-line",
+              "href": "/pages/events/awareness/"
+            },
+            {
+              "title": "Details",
+              "icon": "ri-file-info-line",
+              "href": "/pages/events/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/students/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/developers/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/community/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/fee-support/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/benefits/eligibility/": {
+      "navigation": [
+        {
+          "title": "Benefits",
+          "icon": "ri-gift-line",
+          "href": "/pages/benefits/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/benefits/"
+            },
+            {
+              "title": "Students",
+              "icon": "ri-graduation-cap-line",
+              "href": "/pages/benefits/students/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/benefits/developers/"
+            },
+            {
+              "title": "Community",
+              "icon": "ri-team-line",
+              "href": "/pages/benefits/community/"
+            },
+            {
+              "title": "Fee Support",
+              "icon": "ri-hand-coin-line",
+              "href": "/pages/benefits/fee-support/"
+            },
+            {
+              "title": "Eligibility",
+              "icon": "ri-checkbox-circle-line",
+              "href": "/pages/benefits/eligibility/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/blog/": {
+      "navigation": [
+        {
+          "title": "Blog",
+          "icon": "ri-article-line",
+          "href": "/pages/blog/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/blog/"
+            },
+            {
+              "title": "All Articles",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/blog/articles/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/blog/categories/"
+            },
+            {
+              "title": "Article Details",
+              "icon": "ri-file-text-line",
+              "href": "/pages/blog/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/blog/articles/": {
+      "navigation": [
+        {
+          "title": "Blog",
+          "icon": "ri-article-line",
+          "href": "/pages/blog/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/blog/"
+            },
+            {
+              "title": "All Articles",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/blog/articles/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/blog/categories/"
+            },
+            {
+              "title": "Article Details",
+              "icon": "ri-file-text-line",
+              "href": "/pages/blog/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/blog/categories/": {
+      "navigation": [
+        {
+          "title": "Blog",
+          "icon": "ri-article-line",
+          "href": "/pages/blog/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/blog/"
+            },
+            {
+              "title": "All Articles",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/blog/articles/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/blog/categories/"
+            },
+            {
+              "title": "Article Details",
+              "icon": "ri-file-text-line",
+              "href": "/pages/blog/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/blog/details/": {
+      "navigation": [
+        {
+          "title": "Blog",
+          "icon": "ri-article-line",
+          "href": "/pages/blog/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/blog/"
+            },
+            {
+              "title": "All Articles",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/blog/articles/"
+            },
+            {
+              "title": "Categories",
+              "icon": "ri-folder-open-line",
+              "href": "/pages/blog/categories/"
+            },
+            {
+              "title": "Article Details",
+              "icon": "ri-file-text-line",
+              "href": "/pages/blog/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/join/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/contribute/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/guidelines/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/opportunities/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/community/partners/": {
+      "navigation": [
+        {
+          "title": "Community",
+          "icon": "ri-team-line",
+          "href": "/pages/community/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/community/"
+            },
+            {
+              "title": "Join Community",
+              "icon": "ri-user-add-line",
+              "href": "/pages/community/join/"
+            },
+            {
+              "title": "Contribute",
+              "icon": "ri-hand-heart-line",
+              "href": "/pages/community/contribute/"
+            },
+            {
+              "title": "Guidelines",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/community/guidelines/"
+            },
+            {
+              "title": "Opportunities",
+              "icon": "ri-briefcase-4-line",
+              "href": "/pages/community/opportunities/"
+            },
+            {
+              "title": "Partners",
+              "icon": "ri-shake-hands-line",
+              "href": "/pages/community/partners/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/contributors/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/developers/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/teams/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/organizations/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/haprovenfream/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/directory/profile/": {
+      "navigation": [
+        {
+          "title": "Directory",
+          "icon": "ri-contacts-book-2-line",
+          "href": "/pages/directory/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/directory/"
+            },
+            {
+              "title": "Contributors",
+              "icon": "ri-user-heart-line",
+              "href": "/pages/directory/contributors/"
+            },
+            {
+              "title": "Developers",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/directory/developers/"
+            },
+            {
+              "title": "Teams",
+              "icon": "ri-team-line",
+              "href": "/pages/directory/teams/"
+            },
+            {
+              "title": "Organizations",
+              "icon": "ri-building-4-line",
+              "href": "/pages/directory/organizations/"
+            },
+            {
+              "title": "Haproven Frame",
+              "icon": "ri-gallery-line",
+              "href": "/pages/directory/haprovenfream/"
+            },
+            {
+              "title": "Profiles",
+              "icon": "ri-profile-line",
+              "href": "/pages/directory/profile/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/certificates/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/certificate-finder/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/gallery/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/verify/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/hapro-cert/details/": {
+      "navigation": [
+        {
+          "title": "HAPRO-CERT",
+          "icon": "ri-award-line",
+          "href": "/pages/hapro-cert/",
+          "children": [
+            {
+              "title": "Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/hapro-cert/"
+            },
+            {
+              "title": "Certificates",
+              "icon": "ri-medal-line",
+              "href": "/pages/hapro-cert/certificates/"
+            },
+            {
+              "title": "Certificate Finder",
+              "icon": "ri-search-line",
+              "href": "/pages/hapro-cert/certificate-finder/"
+            },
+            {
+              "title": "Certificate Gallery",
+              "icon": "ri-gallery-line",
+              "href": "/pages/hapro-cert/gallery/"
+            },
+            {
+              "title": "Verify Certificate",
+              "icon": "ri-verified-badge-line",
+              "href": "/pages/hapro-cert/verify/"
+            },
+            {
+              "title": "Certificate Details",
+              "icon": "ri-file-list-3-line",
+              "href": "/pages/hapro-cert/details/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/support/": {
+      "navigation": [
+        {
+          "title": "SUPPORT",
+          "icon": "ri-customer-service-2-line",
+          "href": "/pages/support/",
+          "children": [
+            {
+              "title": "Support Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/support/"
+            },
+            {
+              "title": "FAQs",
+              "icon": "ri-question-answer-line",
+              "href": "/pages/support/faqs/"
+            },
+            {
+              "title": "Help Center",
+              "icon": "ri-question-line",
+              "href": "/pages/support/help-center/"
+            },
+            {
+              "title": "Feedback",
+              "icon": "ri-feedback-line",
+              "href": "/pages/support/feedback/"
+            },
+            {
+              "title": "Report Issue",
+              "icon": "ri-error-warning-line",
+              "href": "/pages/support/report-issue/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/support/faqs/": {
+      "navigation": [
+        {
+          "title": "SUPPORT",
+          "icon": "ri-customer-service-2-line",
+          "href": "/pages/support/",
+          "children": [
+            {
+              "title": "Support Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/support/"
+            },
+            {
+              "title": "FAQs",
+              "icon": "ri-question-answer-line",
+              "href": "/pages/support/faqs/"
+            },
+            {
+              "title": "Help Center",
+              "icon": "ri-question-line",
+              "href": "/pages/support/help-center/"
+            },
+            {
+              "title": "Feedback",
+              "icon": "ri-feedback-line",
+              "href": "/pages/support/feedback/"
+            },
+            {
+              "title": "Report Issue",
+              "icon": "ri-error-warning-line",
+              "href": "/pages/support/report-issue/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/support/help-center/": {
+      "navigation": [
+        {
+          "title": "SUPPORT",
+          "icon": "ri-customer-service-2-line",
+          "href": "/pages/support/",
+          "children": [
+            {
+              "title": "Support Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/support/"
+            },
+            {
+              "title": "FAQs",
+              "icon": "ri-question-answer-line",
+              "href": "/pages/support/faqs/"
+            },
+            {
+              "title": "Help Center",
+              "icon": "ri-question-line",
+              "href": "/pages/support/help-center/"
+            },
+            {
+              "title": "Feedback",
+              "icon": "ri-feedback-line",
+              "href": "/pages/support/feedback/"
+            },
+            {
+              "title": "Report Issue",
+              "icon": "ri-error-warning-line",
+              "href": "/pages/support/report-issue/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/support/feedback/": {
+      "navigation": [
+        {
+          "title": "SUPPORT",
+          "icon": "ri-customer-service-2-line",
+          "href": "/pages/support/",
+          "children": [
+            {
+              "title": "Support Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/support/"
+            },
+            {
+              "title": "FAQs",
+              "icon": "ri-question-answer-line",
+              "href": "/pages/support/faqs/"
+            },
+            {
+              "title": "Help Center",
+              "icon": "ri-question-line",
+              "href": "/pages/support/help-center/"
+            },
+            {
+              "title": "Feedback",
+              "icon": "ri-feedback-line",
+              "href": "/pages/support/feedback/"
+            },
+            {
+              "title": "Report Issue",
+              "icon": "ri-error-warning-line",
+              "href": "/pages/support/report-issue/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/support/report-issue/": {
+      "navigation": [
+        {
+          "title": "SUPPORT",
+          "icon": "ri-customer-service-2-line",
+          "href": "/pages/support/",
+          "children": [
+            {
+              "title": "Support Overview",
+              "icon": "ri-home-4-line",
+              "href": "/pages/support/"
+            },
+            {
+              "title": "FAQs",
+              "icon": "ri-question-answer-line",
+              "href": "/pages/support/faqs/"
+            },
+            {
+              "title": "Help Center",
+              "icon": "ri-question-line",
+              "href": "/pages/support/help-center/"
+            },
+            {
+              "title": "Feedback",
+              "icon": "ri-feedback-line",
+              "href": "/pages/support/feedback/"
+            },
+            {
+              "title": "Report Issue",
+              "icon": "ri-error-warning-line",
+              "href": "/pages/support/report-issue/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/developer/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/code/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/image/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/seo/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/performance/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/json/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
+            }
+          ]
+        }
+      ]
+    },
+    "/pages/tools/web-utilities/": {
+      "navigation": [
+        {
+          "title": "TOOLS",
+          "icon": "ri-tools-line",
+          "href": "/pages/tools/",
+          "children": [
+            {
+              "title": "All Tools",
+              "icon": "ri-apps-2-line",
+              "href": "/pages/tools/"
+            },
+            {
+              "title": "Developer Tools",
+              "icon": "ri-code-box-line",
+              "href": "/pages/tools/developer/"
+            },
+            {
+              "title": "Code Tools",
+              "icon": "ri-code-s-slash-line",
+              "href": "/pages/tools/code/"
+            },
+            {
+              "title": "Image Tools",
+              "icon": "ri-image-line",
+              "href": "/pages/tools/image/"
+            },
+            {
+              "title": "SEO Tools",
+              "icon": "ri-search-eye-line",
+              "href": "/pages/tools/seo/"
+            },
+            {
+              "title": "Performance Tools",
+              "icon": "ri-speed-line",
+              "href": "/pages/tools/performance/"
+            },
+            {
+              "title": "JSON Tools",
+              "icon": "ri-braces-line",
+              "href": "/pages/tools/json/"
+            },
+            {
+              "title": "Web Utilities",
+              "icon": "ri-global-line",
+              "href": "/pages/tools/web-utilities/"
             }
           ]
         }

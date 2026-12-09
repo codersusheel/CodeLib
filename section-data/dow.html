@@ -1,0 +1,1257 @@
+
+<!-- ==========================================
+     HAPRO-CERT BULK DOWNLOAD SECTION
+     SECTION 03 • PNG / PDF / ZIP
+========================================== -->
+
+<section class="bulk-cert-download" data-cert-download>
+
+    <div class="bulk-cert-download-header">
+        <span class="bulk-cert-download-tag">SECTION 03</span>
+        <h2>Download Certificates</h2>
+        <p>Download selected certificates in PNG, PDF or ZIP format.</p>
+    </div>
+
+    <div class="bulk-cert-download-card">
+
+        <div class="bulk-cert-download-summary">
+            <div class="bulk-cert-download-icon">↓</div>
+            <div>
+                <h3>Bulk Certificate Export</h3>
+                <p data-download-count>0 certificates selected</p>
+            </div>
+        </div>
+
+        <div class="bulk-cert-download-actions">
+            <button type="button" data-download-png>
+                <span>PNG</span>
+                <small>Individual Images</small>
+            </button>
+
+            <button type="button" data-download-pdf>
+                <span>PDF</span>
+                <small>Single PDF File</small>
+            </button>
+
+            <button type="button" data-download-zip>
+                <span>ZIP</span>
+                <small>All PNG Images</small>
+            </button>
+        </div>
+
+        <div class="bulk-cert-download-progress">
+            <div class="bulk-cert-download-progress-info">
+                <span data-download-status>Ready to download</span>
+                <span data-download-percent>0%</span>
+            </div>
+
+            <div class="bulk-cert-download-progress-track">
+                <div data-download-progress></div>
+            </div>
+        </div>
+
+        <div class="bulk-cert-download-result" data-download-result></div>
+
+        <button type="button" data-download-reset>
+            Reset Download
+        </button>
+
+    </div>
+</section>
+
+
+
+
+
+<style>
+
+/* ==========================================
+   SECTION 03 : BULK CERTIFICATE DOWNLOAD
+   DAY / NIGHT MODE • RESPONSIVE
+========================================== */
+
+.bulk-cert-download {
+    --bd-primary: #2563eb;
+    --bd-border: rgba(128,128,128,.25);
+    --bd-text: var(--text-color,#111827);
+    --bd-muted: #64748b;
+    --bd-card: rgba(128,128,128,.04);
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px 15px;
+    color: var(--bd-text);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.bulk-cert-download *,
+.bulk-cert-download *::before,
+.bulk-cert-download *::after {
+    box-sizing: border-box;
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] .bulk-cert-download,
+.dark-mode .bulk-cert-download,
+.dark .bulk-cert-download,
+body.dark-mode .bulk-cert-download {
+    --bd-border: rgba(255,255,255,.12);
+    --bd-text: #e2e8f0;
+    --bd-muted: #94a3b8;
+    --bd-card: rgba(255,255,255,.035);
+}
+
+/* HEADER */
+
+.bulk-cert-download-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bulk-cert-download-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(37,99,235,.10);
+    color: var(--bd-primary);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.bulk-cert-download-header h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(24px,4vw,34px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.bulk-cert-download-header p {
+    margin: 0;
+    color: var(--bd-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* DOWNLOAD CARD */
+
+.bulk-cert-download-card {
+    padding: 25px;
+    border: 1px solid var(--bd-border);
+    border-radius: 18px;
+    background: var(--bd-card);
+}
+
+/* SUMMARY */
+
+.bulk-cert-download-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.bulk-cert-download-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37,99,235,.12);
+    color: var(--bd-primary);
+    border-radius: 14px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.bulk-cert-download-summary h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.bulk-cert-download-summary p {
+    margin: 0;
+    color: var(--bd-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* DOWNLOAD BUTTONS */
+
+.bulk-cert-download-actions {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.bulk-cert-download-actions button {
+    min-width: 0;
+    padding: 20px 15px;
+    border: 1px solid var(--bd-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bd-text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color .2s,
+                background .2s,
+                transform .2s;
+}
+
+.bulk-cert-download-actions button:hover:not(:disabled) {
+    border-color: var(--bd-primary);
+    background: rgba(37,99,235,.06);
+    transform: translateY(-2px);
+}
+
+.bulk-cert-download-actions button span {
+    display: block;
+    color: var(--bd-primary);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.bulk-cert-download-actions button small {
+    display: block;
+    margin-top: 7px;
+    color: var(--bd-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.bulk-cert-download-actions button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PROGRESS */
+
+.bulk-cert-download-progress {
+    margin-top: 28px;
+}
+
+.bulk-cert-download-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--bd-muted);
+    font-size: 13px;
+}
+
+.bulk-cert-download-progress-info strong {
+    color: var(--bd-primary);
+    font-size: 13px;
+}
+
+.bulk-cert-download-progress-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: var(--bd-border);
+    border-radius: 20px;
+}
+
+.bulk-cert-download-progress-track div {
+    width: 0%;
+    height: 100%;
+    background: var(--bd-primary);
+    border-radius: inherit;
+    transition: width .2s ease;
+}
+
+/* RESULT */
+
+.bulk-cert-download-result {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.bulk-cert-download-result:empty {
+    display: none;
+}
+
+.bulk-cert-download-result .success {
+    color: #16a34a;
+}
+
+.bulk-cert-download-result .error {
+    color: #dc2626;
+}
+
+/* RESET BUTTON */
+
+.bulk-cert-download [data-download-reset] {
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: 1px solid var(--bd-border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--bd-text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.bulk-cert-download [data-download-reset]:hover {
+    border-color: var(--bd-primary);
+    color: var(--bd-primary);
+}
+
+/* ==========================================
+   CERTIFICATE DESIGN
+   SECTION 02 PREVIEW STYLE
+========================================== */
+
+#bulk-cert-render-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: -9999;
+    pointer-events: none;
+}
+
+.bulk-download-certificate {
+    position: relative;
+    width: 960px;
+    height: 680px;
+    flex-shrink: 0;
+    padding: 15px;
+    background: #fff;
+    color: #111827;
+    border: 15px solid #1a2a6c;
+    font-family: Arial,sans-serif;
+    overflow: hidden;
+}
+
+.bulk-download-inner {
+    width: 100%;
+    height: 100%;
+    border: 5px double #b21f1f;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.bulk-download-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/pages/hapro-cert/verify/0/haproven-fram.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: .08;
+    z-index: -1;
+}
+
+/* CERTIFICATE HEADER */
+
+.bulk-download-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+.bulk-download-logo img {
+    display: block;
+    width: auto;
+    height: 60px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.bulk-download-id {
+    margin-top: 5px;
+    color: #1a2a6c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bulk-download-event {
+    text-align: right;
+    color: #374151;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CERTIFICATE TITLE */
+
+.bulk-download-heading {
+    text-align: center;
+}
+
+.bulk-download-heading h1 {
+    margin: 0;
+    color: #1a2a6c;
+    font-family: "Cinzel",Georgia,serif;
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.2;
+}
+
+.bulk-download-heading h2 {
+    margin: 5px 0 0;
+    color: #b21f1f;
+    font-family: "Montserrat",Arial,sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    line-height: 1.4;
+}
+
+/* RECIPIENT */
+
+.bulk-download-recipient {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.bulk-download-intro {
+    color: #374151;
+    font-size: 15px;
+}
+
+.bulk-download-name {
+    min-width: 400px;
+    max-width: 750px;
+    padding: 5px 35px;
+    background: #1a2a6c;
+    color: #fff;
+    border-bottom: 3px solid #b21f1f;
+    font-family: "Brush Script MT",cursive;
+    font-size: 50px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.bulk-download-recognition {
+    max-width: 750px;
+    color: #374151;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RANK */
+
+.bulk-download-rank {
+    position: absolute;
+    top: 85px;
+    right: 30px;
+    width: 110px;
+    z-index: 2;
+}
+
+.bulk-download-rank[hidden] {
+    display: none !important;
+}
+
+.bulk-download-rank img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* DESCRIPTION */
+
+.bulk-download-description {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #374151;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.bulk-download-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 100px;
+}
+
+.bulk-download-signatories {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 25px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.bulk-download-signatory {
+    min-width: 120px;
+    max-width: 180px;
+    text-align: center;
+}
+
+.bulk-download-signatory img {
+    display: block;
+    max-width: 100%;
+    max-height: 45px;
+    margin: 0 auto 5px;
+    object-fit: contain;
+}
+
+.bulk-download-signatory strong {
+    display: block;
+    padding-top: 5px;
+    border-top: 1px solid #374151;
+    font-size: 12px;
+}
+
+.bulk-download-signatory span {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.bulk-download-qr-area {
+    width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.bulk-download-qr {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+.bulk-download-qr img,
+.bulk-download-qr canvas {
+    max-width: 90px;
+    max-height: 90px;
+}
+
+.bulk-download-qr-area small {
+    display: block;
+    margin-top: 5px;
+    color: #374151;
+    font-size: 9px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px) {
+
+    .bulk-cert-download {
+        padding: 20px 12px;
+    }
+
+    .bulk-cert-download-card {
+        padding: 20px;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .bulk-cert-download-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .bulk-cert-download-actions button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px;
+        text-align: left;
+    }
+
+    .bulk-cert-download-actions button small {
+        margin-top: 0;
+        text-align: right;
+    }
+
+}
+
+@media(max-width:400px) {
+
+    .bulk-cert-download-card {
+        padding: 15px;
+    }
+
+    .bulk-cert-download-summary {
+        gap: 10px;
+    }
+
+    .bulk-cert-download-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 23px;
+    }
+
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(root) {
+    if (!root || root.dataset.downloadInitialized) return;
+    root.dataset.downloadInitialized = "true";
+
+    const section = root.querySelector("[data-cert-download]");
+    if (!section) return;
+
+    const $ = selector => section.querySelector(selector);
+
+    const els = {
+        count: $("[data-download-count]"),
+        status: $("[data-download-status]"),
+        percent: $("[data-download-percent]"),
+        progress: $("[data-download-progress]"),
+        result: $("[data-download-result]"),
+        png: $("[data-download-png]"),
+        pdf: $("[data-download-pdf]"),
+        zip: $("[data-download-zip]"),
+        reset: $("[data-download-reset]")
+    };
+
+    let selectedCodes = [];
+    let busy = false;
+
+    /* ==========================================
+       SELECTED CERTIFICATE CODES
+    ========================================== */
+
+    function normalizeCode(code) {
+        return String(code || "").trim().toUpperCase();
+    }
+
+    function setCodes(codes) {
+        selectedCodes = [...new Set(
+            (codes || []).map(normalizeCode).filter(Boolean)
+        )];
+
+        window.HaproCertBulkCodes = selectedCodes;
+
+        try {
+            sessionStorage.setItem(
+                "haproCertBulkCodes",
+                JSON.stringify(selectedCodes)
+            );
+        } catch(e) {}
+
+        els.count.textContent =
+            selectedCodes.length + " certificates selected";
+
+        els.result.innerHTML = "";
+        setProgress(0);
+        setStatus("Ready to download");
+        updateButtons();
+    }
+
+    /* Section 01 event listener */
+
+    document.addEventListener("haproCertBulkGenerate", function(event) {
+        setCodes(event.detail?.codes || []);
+    });
+
+    /* Restore selection */
+
+    try {
+        const saved = JSON.parse(
+            sessionStorage.getItem("haproCertBulkCodes") || "[]"
+        );
+
+        setCodes(window.HaproCertBulkCodes || saved);
+    } catch(e) {
+        setCodes(window.HaproCertBulkCodes || []);
+    }
+
+    /* ==========================================
+       LOAD LIBRARIES
+    ========================================== */
+
+    function loadScript(src, check) {
+        if (check()) return Promise.resolve();
+
+        return new Promise((resolve, reject) => {
+            const existing = document.querySelector(
+                'script[src="' + src + '"]'
+            );
+
+            if (existing) {
+                if (check()) return resolve();
+
+                existing.addEventListener("load", resolve, {once:true});
+                existing.addEventListener("error", reject, {once:true});
+                return;
+            }
+
+            const script = document.createElement("script");
+            script.src = src;
+            script.onload = resolve;
+            script.onerror = () => reject(
+                new Error("Library could not be loaded.")
+            );
+
+            document.head.appendChild(script);
+        });
+    }
+
+    async function loadLibraries(format) {
+        await loadScript(
+            "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+            () => typeof window.html2canvas === "function"
+        );
+
+        if (format === "pdf") {
+            await loadScript(
+                "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+                () => !!window.jspdf?.jsPDF
+            );
+        }
+
+        if (format === "zip") {
+            await loadScript(
+                "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+                () => typeof window.JSZip === "function"
+            );
+        }
+    }
+
+    /* ==========================================
+       CERTIFICATE DATA
+    ========================================== */
+
+    async function getCertificateData() {
+        const response = await fetch(
+            "/pages/hapro-cert/verify/certificates.json",
+            {cache:"no-store"}
+        );
+
+        if (!response.ok) {
+            throw new Error("Certificate JSON could not be loaded.");
+        }
+
+        return response.json();
+    }
+
+    function findCertificate(data, code) {
+        for (const event of (data.events || [])) {
+            for (const participant of (event.participants || [])) {
+
+                const ids = [
+                    participant.id,
+                    participant.certificateNumber,
+                    participant.certificateId,
+                    participant.certificateCode,
+                    participant.code
+                ].map(normalizeCode);
+
+                if (ids.includes(normalizeCode(code))) {
+                    return {event, participant};
+                }
+            }
+        }
+
+        return null;
+    }
+
+    function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        })[char]);
+    }
+
+    function formatDate(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("en-IN", {
+            day:"2-digit",
+            month:"long",
+            year:"numeric"
+        });
+    }
+
+    /* ==========================================
+       TEMPORARY CERTIFICATE RENDER
+       960 × 680
+    ========================================== */
+
+    function createCertificate(record, code) {
+        const event = record.event;
+        const person = record.participant;
+
+        const name = person.name || "Certificate Recipient";
+        const eventName = event.eventName || event.name || "Haproven Event";
+        const recognition = person.recognition || "Certificate of Participation";
+        const description = person.description || person.note || "";
+        const date = formatDate(person.issueDate || event.date);
+        const venue = event.venue || event.location || "";
+
+        const canvasRoot = document.createElement("div");
+
+        /* IMPORTANT: render inside viewport */
+
+        canvasRoot.style.cssText = `
+            position:fixed;
+            left:0;
+            top:0;
+            width:960px;
+            height:680px;
+            z-index:999999;
+            pointer-events:none;
+            overflow:hidden;
+        `;
+
+        canvasRoot.innerHTML = `
+            <div style="
+                width:960px;height:680px;
+                padding:35px;
+                background:#fff;
+                color:#172033;
+                font-family:Arial,sans-serif;
+            ">
+                <div style="
+                    width:100%;height:100%;
+                    border:7px solid #2563eb;
+                    outline:2px solid #dbeafe;
+                    outline-offset:-15px;
+                    padding:45px 55px;
+                    text-align:center;
+                    position:relative;
+                ">
+                    <div style="
+                        color:#2563eb;
+                        font-size:18px;
+                        font-weight:bold;
+                        letter-spacing:4px;
+                    ">HAPROVEN</div>
+
+                    <div style="
+                        margin-top:10px;
+                        font-size:13px;
+                        color:#64748b;
+                        letter-spacing:2px;
+                    ">CERTIFICATE OF RECOGNITION</div>
+
+                    <div style="
+                        margin-top:32px;
+                        font-size:34px;
+                        font-weight:bold;
+                        color:#172033;
+                    ">${safeText(recognition)}</div>
+
+                    <div style="
+                        margin-top:20px;
+                        font-size:17px;
+                        color:#64748b;
+                    ">This certificate is proudly presented to</div>
+
+                    <div style="
+                        margin-top:18px;
+                        font-size:38px;
+                        font-weight:bold;
+                        color:#2563eb;
+                        border-bottom:2px solid #dbeafe;
+                        padding-bottom:12px;
+                    ">${safeText(name)}</div>
+
+                    <div style="
+                        margin:25px auto 0;
+                        max-width:700px;
+                        font-size:17px;
+                        line-height:1.7;
+                        color:#475569;
+                    ">
+                        ${safeText(description || "In recognition of participation and contribution to " + eventName)}
+                    </div>
+
+                    <div style="
+                        margin-top:22px;
+                        font-size:16px;
+                        font-weight:bold;
+                        color:#172033;
+                    ">${safeText(eventName)}</div>
+
+                    <div style="
+                        margin-top:8px;
+                        font-size:14px;
+                        color:#64748b;
+                    ">${safeText(venue)} ${date ? " • " + safeText(date) : ""}</div>
+
+                    <div style="
+                        position:absolute;
+                        left:55px;
+                        right:55px;
+                        bottom:35px;
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:flex-end;
+                        text-align:center;
+                    ">
+                        <div style="width:200px">
+                            <div style="
+                                border-top:1px solid #94a3b8;
+                                padding-top:8px;
+                                font-size:13px
+                            ">Haproven Team</div>
+                        </div>
+
+                        <div style="font-size:12px;color:#64748b">
+                            Certificate ID<br>
+                            <b style="color:#2563eb;font-size:14px">${safeText(code)}</b>
+                        </div>
+
+                        <div style="width:200px">
+                            <div style="
+                                border-top:1px solid #94a3b8;
+                                padding-top:8px;
+                                font-size:13px
+                            ">Authorized Signatory</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(canvasRoot);
+        return canvasRoot;
+    }
+
+    /* ==========================================
+       CANVAS GENERATION
+    ========================================== */
+
+    async function renderCanvas(data, code) {
+        const record = findCertificate(data, code);
+
+        if (!record) {
+            throw new Error("Certificate not found: " + code);
+        }
+
+        const element = createCertificate(record, code);
+
+        try {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+
+            return await html2canvas(element, {
+                scale:2,
+                backgroundColor:"#ffffff",
+                useCORS:true,
+                logging:false,
+                width:960,
+                height:680,
+                scrollX:0,
+                scrollY:0
+            });
+        } finally {
+            element.remove();
+        }
+    }
+
+    function canvasBlob(canvas) {
+        return new Promise((resolve, reject) => {
+            canvas.toBlob(blob => {
+                if (blob) resolve(blob);
+                else reject(new Error("Image export failed."));
+            }, "image/png");
+        });
+    }
+
+    function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    /* ==========================================
+       PROGRESS
+    ========================================== */
+
+    function setProgress(value) {
+        const percentage = Math.max(0, Math.min(100, value));
+
+        els.progress.style.width = percentage + "%";
+        els.percent.textContent = Math.round(percentage) + "%";
+    }
+
+    function setStatus(message) {
+        els.status.textContent = message;
+    }
+
+    function showResult(message, type) {
+        els.result.innerHTML =
+            '<div class="' + type + '">' + message + '</div>';
+    }
+
+    function updateButtons() {
+        const disabled = busy || selectedCodes.length === 0;
+
+        [els.png, els.pdf, els.zip].forEach(button => {
+            button.disabled = disabled;
+        });
+    }
+
+    /* ==========================================
+       PNG DOWNLOAD
+    ========================================== */
+
+    async function downloadPNG() {
+        const data = await getCertificateData();
+        let success = 0;
+        const missing = [];
+
+        for (let i = 0; i < selectedCodes.length; i++) {
+            const code = selectedCodes[i];
+
+            setStatus("Generating PNG " + (i + 1) + "/" + selectedCodes.length);
+
+            try {
+                const canvas = await renderCanvas(data, code);
+                const blob = await canvasBlob(canvas);
+
+                downloadBlob(blob, "Haproven-Certificate-" + code + ".png");
+                success++;
+            } catch(error) {
+                missing.push(code);
+                console.error("PNG error:", code, error);
+            }
+
+            setProgress(((i + 1) / selectedCodes.length) * 100);
+
+            /* Allow browser to process downloads */
+
+            await new Promise(resolve => setTimeout(resolve, 250));
+        }
+
+        setStatus("PNG download completed");
+
+        showResult(
+            success + " PNG certificate(s) generated." +
+            (missing.length ? "<br>Failed: " + missing.join(", ") : ""),
+            missing.length ? "error" : "success"
+        );
+    }
+
+    /* ==========================================
+       PDF DOWNLOAD
+    ========================================== */
+
+    async function downloadPDF() {
+        const data = await getCertificateData();
+        const {jsPDF} = window.jspdf;
+
+        let pdf = null;
+        const missing = [];
+        let success = 0;
+
+        for (let i = 0; i < selectedCodes.length; i++) {
+            const code = selectedCodes[i];
+
+            setStatus("Generating PDF " + (i + 1) + "/" + selectedCodes.length);
+
+            try {
+                const canvas = await renderCanvas(data, code);
+                const image = canvas.toDataURL("image/png");
+
+                if (!pdf) {
+                    pdf = new jsPDF({
+                        orientation:"landscape",
+                        unit:"px",
+                        format:[960,680],
+                        hotfixes:["px_scaling"]
+                    });
+                } else {
+                    pdf.addPage([960,680], "landscape");
+                }
+
+                pdf.addImage(image, "PNG", 0, 0, 960, 680);
+                success++;
+            } catch(error) {
+                missing.push(code);
+                console.error("PDF error:", code, error);
+            }
+
+            setProgress(((i + 1) / selectedCodes.length) * 100);
+        }
+
+        if (!pdf || success === 0) {
+            throw new Error("No certificates could be added to PDF.");
+        }
+
+        pdf.save("Haproven-Certificates.pdf");
+
+        setStatus("PDF download completed");
+
+        showResult(
+            success + " certificate(s) added to PDF." +
+            (missing.length ? "<br>Failed: " + missing.join(", ") : ""),
+            missing.length ? "error" : "success"
+        );
+    }
+
+    /* ==========================================
+       ZIP DOWNLOAD
+    ========================================== */
+
+    async function downloadZIP() {
+        const data = await getCertificateData();
+        const zip = new JSZip();
+        const folder = zip.folder("Haproven-Certificates");
+
+        let success = 0;
+        const missing = [];
+
+        for (let i = 0; i < selectedCodes.length; i++) {
+            const code = selectedCodes[i];
+
+            setStatus("Generating ZIP " + (i + 1) + "/" + selectedCodes.length);
+
+            try {
+                const canvas = await renderCanvas(data, code);
+                const blob = await canvasBlob(canvas);
+
+                folder.file("Certificate-" + code + ".png", blob);
+                success++;
+            } catch(error) {
+                missing.push(code);
+                console.error("ZIP error:", code, error);
+            }
+
+            setProgress(((i + 1) / selectedCodes.length) * 100);
+        }
+
+        if (success === 0) {
+            throw new Error("No certificates could be added to ZIP.");
+        }
+
+        setStatus("Creating ZIP file...");
+
+        const blob = await zip.generateAsync({
+            type:"blob"
+        }, metadata => {
+            setProgress(metadata.percent);
+        });
+
+        downloadBlob(blob, "Haproven-Certificates.zip");
+
+        setStatus("ZIP download completed");
+
+        showResult(
+            success + " certificate(s) added to ZIP." +
+            (missing.length ? "<br>Failed: " + missing.join(", ") : ""),
+            missing.length ? "error" : "success"
+        );
+    }
+
+    /* ==========================================
+       DOWNLOAD HANDLER
+    ========================================== */
+
+    async function startDownload(format) {
+        if (busy || !selectedCodes.length) {
+            if (!selectedCodes.length) {
+                showResult(
+                    "Please select certificate codes in Section 01 first.",
+                    "error"
+                );
+            }
+            return;
+        }
+
+        busy = true;
+        updateButtons();
+
+        setProgress(0);
+        els.result.innerHTML = "";
+
+        try {
+            await loadLibraries(format);
+
+            if (format === "png") await downloadPNG();
+            if (format === "pdf") await downloadPDF();
+            if (format === "zip") await downloadZIP();
+
+        } catch(error) {
+            setStatus("Download failed");
+            showResult(error.message || "Something went wrong.", "error");
+            console.error(error);
+        } finally {
+            busy = false;
+            updateButtons();
+        }
+    }
+
+    /* ==========================================
+       EVENTS
+    ========================================== */
+
+    els.png.addEventListener("click", () => startDownload("png"));
+    els.pdf.addEventListener("click", () => startDownload("pdf"));
+    els.zip.addEventListener("click", () => startDownload("zip"));
+
+    els.reset.addEventListener("click", () => {
+        if (busy) return;
+
+        setProgress(0);
+        setStatus("Ready to download");
+        els.result.innerHTML = "";
+    });
+
+})(document.currentScript?.__componentRoot);
+</script>

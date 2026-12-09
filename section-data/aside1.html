@@ -1,0 +1,294 @@
+
+
+    <aside  id="aside" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-live-box">
+                <p id="live-text">
+                    <i class="fas fa-circle-notch fa-spin icon-loader"></i> <span>Loading status...</span>
+                </p>
+            </div>
+
+            <p id="liv-open-page">
+                <span class="page-loading"><i class="fas fa-spinner fa-spin"></i> Detecting Page...</span>
+            </p>
+        </div>
+
+
+
+
+        <nav class="sidebar-nav" id="sidebar_lapto">
+            <ul class="nav-list" id="laptop-sidebar">
+
+                <li class="nav-item has-submenu">
+                    <a href=""> Page link.</a>
+                    <ul class="submenu">
+                        <li><i class="fas fa-spinner fa-spin"></i> Loading... </li>
+                        <li><i class="fas fa-spinner fa-spin"></i> Loading... </li>
+
+                    </ul>
+                </li>
+
+            </ul>
+        </nav>
+
+        
+           <div class="sidebar-footer" style="border: 1px solid; ">
+
+            <br>
+            <ul class="social-links haproven-sosal-links">
+                <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+                <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+                <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+                <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+                <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+            </ul>
+        </div>
+    </aside>
+
+
+
+
+
+
+
+
+<style>
+    .project-content span {
+    color: var(--title);
+}
+
+
+@media (min-width: 1280px) {
+
+    .sidebar {
+        display: block;
+    }
+
+    .header {
+        max-width: 100%;
+        justify-content: flex-start;
+        /* gap: 45px; */
+        gap: 2%;
+        padding: 33px 13px !important;
+        background-color: transparent !important;
+
+    }
+
+    /* .logo span {
+        color: #f3f3f3 !important;
+    } */
+
+
+
+    header {
+        background: transparent;
+    }
+
+
+
+
+}
+
+
+@media (min-width: 1280px) {
+
+
+    .logo span {
+        color: var( --color-muted) !important;
+    }
+
+    #header {
+        transform: translateY(0) !important;
+
+    }
+
+    .header-senter {
+        display: none !important;
+    }
+
+
+    main,
+    footer {
+        padding-left: 220px;
+    }
+
+
+
+    .sidebar-footer {
+        padding-left: 10px;
+    }
+
+
+    .section {
+        padding-right: 20px;
+        padding-left: 20px;
+        padding-top: 50px;
+    }
+
+
+    .team-dropdown {
+        position: absolute;
+        top: 9px;
+        left: 228px;
+        width: 270px;
+        max-width: 270px;
+        height: 400px;
+    }
+
+    #version-info {
+        background-color: #007bff;
+        padding: 1px 6px;
+        font-size: 12px;
+        border-radius: 4px;
+        color: #fff;
+        position: fixed;
+        z-index: 9999;
+        bottom: 55px;
+    }
+
+
+
+}
+
+
+
+
+
+@media (max-width: 1280px) {
+
+
+    #version-info {
+        display: none;
+    }
+
+}
+
+
+
+
+
+
+
+.page-sidebar-nav{
+    height: 70vh;
+    padding-bottom: 60px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+
+
+.page-sidebar-nav {
+    width: 100%;
+}
+
+.page-nav-list,
+.page-submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-nav-item {
+    width: 100%;
+    position: relative;
+}
+
+.page-nav-item>a,
+.page-submenu-item>a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 14px;
+    box-sizing: border-box;
+    /* color: #d5d7da; */
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.page-nav-item>a>i,
+.page-submenu-item>a>i {
+    width: 19px;
+    min-width: 19px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.page-nav-item>a:hover,
+.page-submenu-item>a:hover {
+    color: #1d4ed8;
+    /* background: #eff6ffca; */
+    border: 1px solid #f8f8f8;
+
+}
+
+.page-nav-item>a.active,
+.page-submenu-item>a.active {
+    color: #5d84f1;
+    /* background: #dee2e73d; */
+    border: 1px dotted;
+    font-weight: 600;
+}
+
+/* Submenu always visible */
+.page-submenu {
+    display: block;
+    padding: 3px 0 6px 14px;
+}
+
+/* Hide submenu arrow */
+.page-has-submenu>a::after {
+    content: none;
+}
+
+/* Submenu item styling */
+.page-submenu-item>a {
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Disabled links */
+.page-link-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Loading */
+.page-sidebar-loading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Error */
+.page-sidebar-error {
+    padding: 12px 14px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* Keyboard focus */
+.page-sidebar-nav a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+
+    .page-nav-item>a,
+    .page-submenu-item>a {
+        padding: 10px 12px;
+    }
+}
+
+</style>
+

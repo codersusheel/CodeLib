@@ -1,0 +1,724 @@
+
+<!-- =========================================
+     SECTION 01 : CERTIFICATE GENERATOR
+     HTML + CSS + JAVASCRIPT
+     HAPROVEN LOADER COMPATIBLE
+========================================= -->
+
+<section class="bulk-cert-generator" id="bulk-cert-generator">
+
+    <div class="bulk-cert-container">
+
+        <!-- SECTION HEADER -->
+        <div class="bulk-cert-header">
+            <span class="bulk-cert-label">HAPRO-CERT</span>
+            <h2>Certificate Generator</h2>
+            <p>Generate multiple certificates using certificate codes.</p>
+        </div>
+
+        <!-- GENERATOR BOX -->
+        <div class="bulk-cert-box">
+
+            <!-- RANGE GENERATOR -->
+            <div class="bulk-cert-field">
+
+                <label>Certificate Range</label>
+
+                <div class="bulk-cert-range">
+
+                    <input
+                        type="text"
+                        data-cert-start
+                        inputmode="numeric"
+                        placeholder="Start Code (2601)"
+                        aria-label="Start certificate code"
+                    >
+
+                    <span>TO</span>
+
+                    <input
+                        type="text"
+                        data-cert-end
+                        inputmode="numeric"
+                        placeholder="End Code (2615)"
+                        aria-label="End certificate code"
+                    >
+
+                </div>
+
+                <small>Example: 2601 to 2615</small>
+
+            </div>
+
+            <!-- MULTIPLE CERTIFICATE CODES -->
+            <div class="bulk-cert-field">
+
+                <label>Multiple Certificate Codes</label>
+
+                <textarea
+                    data-cert-codes
+                    rows="3"
+                    placeholder="2601, 2602, 2603, 2604..."
+                    aria-label="Multiple certificate codes"
+                ></textarea>
+
+                <small>
+                    Enter multiple certificate codes separated by commas,
+                    spaces or new lines.
+                </small>
+
+            </div>
+
+            <!-- SELECTED CERTIFICATE INFO -->
+            <div class="bulk-cert-info">
+
+                <div>
+                    <span>Selected Certificates</span>
+                    <strong data-cert-count>0</strong>
+                </div>
+
+                <div>
+                    <span>Certificate Codes</span>
+                    <strong data-cert-preview>None</strong>
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="bulk-cert-actions">
+
+                <button
+                    type="button"
+                    data-cert-generate
+                    class="bulk-cert-generate-btn"
+                >
+                    Generate Certificates
+                </button>
+
+                <button
+                    type="button"
+                    data-cert-reset
+                    class="bulk-cert-reset-btn"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+            <!-- STATUS -->
+            <div
+                data-cert-status
+                class="bulk-cert-status"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================
+   SECTION 01 : CERTIFICATE GENERATOR
+   RESPONSIVE • DAY / NIGHT MODE
+========================================= */
+
+.bulk-cert-generator {
+
+    --bulk-primary: #2563eb;
+    --bulk-border: rgba(128, 128, 128, 0.25);
+    --bulk-bg: transparent;
+    --bulk-box-bg: rgba(128, 128, 128, 0.04);
+    --bulk-text: var(--text-color, #1e293b);
+    --bulk-muted: #64748b;
+
+    width: 100%;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    color: var(--bulk-text);
+
+}
+
+[data-theme="dark"] .bulk-cert-generator,
+.dark-mode .bulk-cert-generator {
+
+    --bulk-border: rgba(255, 255, 255, 0.12);
+    --bulk-box-bg: rgba(255, 255, 255, 0.035);
+    --bulk-text: #e2e8f0;
+    --bulk-muted: #94a3b8;
+
+}
+
+/* CONTAINER */
+
+.bulk-cert-generator *,
+.bulk-cert-generator *::before,
+.bulk-cert-generator *::after {
+    box-sizing: border-box;
+}
+
+.bulk-cert-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.bulk-cert-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bulk-cert-label {
+    display: inline-block;
+    color: var(--bulk-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.bulk-cert-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.bulk-cert-header p {
+    font-size: 14px;
+    color: var(--bulk-muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* MAIN BOX */
+
+.bulk-cert-box {
+    background: var(--bulk-box-bg);
+    border: 1px solid var(--bulk-border);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+/* FIELDS */
+
+.bulk-cert-field {
+    margin-bottom: 22px;
+}
+
+.bulk-cert-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.bulk-cert-field small {
+    display: block;
+    color: var(--bulk-muted);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* RANGE */
+
+.bulk-cert-range {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bulk-cert-range span {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bulk-muted);
+}
+
+.bulk-cert-generator input,
+.bulk-cert-generator textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--bulk-border);
+    border-radius: 8px;
+    background: var(--bulk-bg);
+    color: var(--bulk-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.bulk-cert-generator textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.bulk-cert-generator input:focus,
+.bulk-cert-generator textarea:focus {
+    border-color: var(--bulk-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* INFO */
+
+.bulk-cert-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 16px;
+    border: 1px solid var(--bulk-border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.bulk-cert-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.bulk-cert-info span {
+    color: var(--bulk-muted);
+    font-size: 12px;
+}
+
+.bulk-cert-info strong {
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* BUTTONS */
+
+.bulk-cert-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bulk-cert-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.bulk-cert-generate-btn {
+    background: var(--bulk-primary);
+    color: #fff;
+    flex: 1;
+}
+
+.bulk-cert-generate-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.bulk-cert-reset-btn {
+    background: var(--bulk-box-bg);
+    color: var(--bulk-text);
+    border: 1px solid var(--bulk-border) !important;
+}
+
+.bulk-cert-reset-btn:hover {
+    border-color: var(--bulk-primary) !important;
+}
+
+/* STATUS */
+
+.bulk-cert-status {
+    font-size: 13px;
+    margin-top: 15px;
+    color: var(--bulk-muted);
+    line-height: 1.6;
+}
+
+.bulk-cert-status.success {
+    color: #16a34a;
+}
+
+.bulk-cert-status.error {
+    color: #dc2626;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .bulk-cert-generator {
+        padding: 20px 10px;
+    }
+
+    .bulk-cert-box {
+        padding: 16px;
+    }
+
+    .bulk-cert-header h2 {
+        font-size: 23px;
+    }
+
+    .bulk-cert-range {
+        gap: 8px;
+    }
+
+    .bulk-cert-range span {
+        font-size: 10px;
+    }
+
+    .bulk-cert-range input {
+        min-width: 0;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .bulk-cert-actions {
+        flex-direction: column;
+    }
+
+    .bulk-cert-actions button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =========================================
+   SECTION 01 : CERTIFICATE GENERATOR JS
+   HAPROVEN LOADER COMPATIBLE
+========================================= */
+
+(function () {
+
+    "use strict";
+
+    /*
+       HAPROVEN LOADER INLINE SCRIPT
+       root = current section component
+    */
+
+    const root = document.currentScript?.__componentRoot;
+
+    if (!root) return;
+
+    /* FIND SECTION ELEMENTS */
+
+    const startInput = root.querySelector("[data-cert-start]");
+    const endInput = root.querySelector("[data-cert-end]");
+    const codesInput = root.querySelector("[data-cert-codes]");
+
+    const countOutput = root.querySelector("[data-cert-count]");
+    const previewOutput = root.querySelector("[data-cert-preview]");
+    const statusOutput = root.querySelector("[data-cert-status]");
+
+    const generateBtn = root.querySelector("[data-cert-generate]");
+    const resetBtn = root.querySelector("[data-cert-reset]");
+
+    if (
+        !startInput ||
+        !endInput ||
+        !codesInput ||
+        !countOutput ||
+        !previewOutput ||
+        !statusOutput ||
+        !generateBtn ||
+        !resetBtn
+    ) return;
+
+
+    /* PREVENT DUPLICATE INITIALIZATION */
+
+    if (root.dataset.certGeneratorInitialized === "true") {
+        return;
+    }
+
+    root.dataset.certGeneratorInitialized = "true";
+
+
+    /* CONFIGURATION */
+
+    const MAX_CERTIFICATES = 500;
+
+    let selectedCertificateCodes = [];
+
+
+    /* STATUS */
+
+    function setStatus(message, type = "") {
+
+        statusOutput.textContent = message;
+
+        statusOutput.className =
+            "bulk-cert-status" +
+            (type ? " " + type : "");
+
+    }
+
+
+    /* NORMALIZE CODE */
+
+    function normalizeCode(code) {
+
+        return String(code)
+            .trim()
+            .replace(/\s+/g, "");
+
+    }
+
+
+    /* GET CERTIFICATE CODES */
+
+    function getCertificateCodes() {
+
+        const start = startInput.value.trim();
+        const end = endInput.value.trim();
+        const manualCodes = codesInput.value.trim();
+
+        let codes = [];
+
+
+        /* MANUAL MULTIPLE CODES */
+
+        if (manualCodes) {
+
+            codes = manualCodes
+                .split(/[\s,;]+/)
+                .map(normalizeCode)
+                .filter(Boolean);
+
+        }
+
+
+        /* RANGE CODES */
+
+        else if (start || end) {
+
+            if (!start || !end) {
+                return {
+                    codes: [],
+                    error: "Enter both start and end certificate codes."
+                };
+            }
+
+            if (!/^\d+$/.test(start) || !/^\d+$/.test(end)) {
+                return {
+                    codes: [],
+                    error: "Range codes must contain numbers only."
+                };
+            }
+
+            const startNumber = Number(start);
+            const endNumber = Number(end);
+
+            if (
+                !Number.isSafeInteger(startNumber) ||
+                !Number.isSafeInteger(endNumber) ||
+                startNumber <= 0 ||
+                endNumber <= 0 ||
+                endNumber < startNumber
+            ) {
+                return {
+                    codes: [],
+                    error: "Please enter a valid certificate range."
+                };
+            }
+
+            const total = endNumber - startNumber + 1;
+
+            if (total > MAX_CERTIFICATES) {
+                return {
+                    codes: [],
+                    error: "Maximum " + MAX_CERTIFICATES +
+                           " certificates allowed at once."
+                };
+            }
+
+            for (
+                let number = startNumber;
+                number <= endNumber;
+                number++
+            ) {
+
+                codes.push(String(number));
+
+            }
+
+        }
+
+
+        /* REMOVE DUPLICATES */
+
+        codes = [...new Set(codes)];
+
+
+        /* VALIDATE COUNT */
+
+        if (codes.length > MAX_CERTIFICATES) {
+
+            return {
+                codes: [],
+                error: "Maximum " + MAX_CERTIFICATES +
+                       " certificates allowed at once."
+            };
+
+        }
+
+
+        return {
+            codes,
+            error: ""
+        };
+
+    }
+
+
+    /* UPDATE SELECTION */
+
+    function updateCertificateSelection() {
+
+        const result = getCertificateCodes();
+
+        selectedCertificateCodes = result.codes;
+
+        countOutput.textContent =
+            selectedCertificateCodes.length;
+
+        previewOutput.textContent =
+            selectedCertificateCodes.length
+                ? selectedCertificateCodes
+                    .slice(0, 5)
+                    .join(", ") +
+                    (
+                        selectedCertificateCodes.length > 5
+                            ? " ..."
+                            : ""
+                    )
+                : "None";
+
+        if (result.error) {
+
+            setStatus(result.error, "error");
+
+        } else {
+
+            setStatus("");
+
+        }
+
+    }
+
+
+    /* INPUT EVENTS */
+
+    startInput.addEventListener(
+        "input",
+        updateCertificateSelection
+    );
+
+    endInput.addEventListener(
+        "input",
+        updateCertificateSelection
+    );
+
+    codesInput.addEventListener(
+        "input",
+        updateCertificateSelection
+    );
+
+
+    /* GENERATE CERTIFICATES */
+
+    generateBtn.addEventListener("click", function () {
+
+        const result = getCertificateCodes();
+
+        selectedCertificateCodes = result.codes;
+
+        updateCertificateSelection();
+
+
+        /* VALIDATION */
+
+        if (result.error) {
+
+            setStatus(result.error, "error");
+
+            return;
+
+        }
+
+        if (!selectedCertificateCodes.length) {
+
+            setStatus(
+                "Please enter certificate codes first.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* SEND CODES TO SECTION 02 */
+
+        const codes = [...selectedCertificateCodes];
+
+        document.dispatchEvent(
+            new CustomEvent("haproCertBulkGenerate", {
+                detail: {
+                    codes: codes
+                }
+            })
+        );
+
+
+        /* STATUS */
+
+        setStatus(
+            codes.length +
+            " certificate codes sent for generation.",
+            "success"
+        );
+
+    });
+
+
+    /* RESET */
+
+    resetBtn.addEventListener("click", function () {
+
+        startInput.value = "";
+        endInput.value = "";
+        codesInput.value = "";
+
+        selectedCertificateCodes = [];
+
+        updateCertificateSelection();
+
+        setStatus("");
+
+    });
+
+
+    /* INITIALIZE */
+
+    updateCertificateSelection();
+
+})();
+
+</script>

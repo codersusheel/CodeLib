@@ -1,0 +1,1264 @@
+
+<!-- =========================================
+     SECTION 02 : CERTIFICATE PREVIEW
+     HTML + CSS + JAVASCRIPT
+     HAPROVEN LOADER COMPATIBLE
+========================================= -->
+
+<section class="bulk-cert-preview" id="bulk-cert-preview">
+
+    <div class="bulk-preview-container">
+
+        <!-- HEADER -->
+        <div class="bulk-preview-header">
+            <span class="bulk-preview-label">HAPRO-CERT</span>
+            <h2>Certificate Preview</h2>
+            <p>Preview generated certificates one by one.</p>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="bulk-preview-empty" data-preview-empty>
+            <div class="bulk-preview-empty-icon">📄</div>
+            <h3>No Certificates Generated</h3>
+            <p>Enter certificate codes in Section 01 and click Generate Certificates.</p>
+        </div>
+
+        <!-- PREVIEW CONTENT -->
+        <div class="bulk-preview-content" data-preview-content hidden>
+
+            <!-- NAVIGATION -->
+            <div class="bulk-preview-navigation">
+
+                <button type="button" data-preview-prev disabled>
+                    ← Previous
+                </button>
+
+                <div class="bulk-preview-counter">
+                    <strong data-preview-current>0</strong>
+                    <span> / </span>
+                    <strong data-preview-total>0</strong>
+                </div>
+
+                <button type="button" data-preview-next disabled>
+                    Next →
+                </button>
+
+            </div>
+
+            <!-- CERTIFICATE -->
+            <div class="bulk-preview-canvas-wrap">
+
+                <div class="bulk-preview-certificate" data-preview-certificate>
+
+                    <div class="bulk-preview-inner">
+
+                        <!-- CERTIFICATE HEADER -->
+                        <div class="bulk-preview-cert-header">
+
+                            <div class="bulk-preview-logo-box">
+
+                                <img
+                                    data-preview-logo
+                                    src="/assets/img/icons/icon.png"
+                                    alt="Haproven Logo"
+                                >
+
+                                <div class="bulk-preview-cert-id">
+                                    Hapro-CERT:
+                                    <span data-preview-id></span>
+                                </div>
+
+                            </div>
+
+                            <div class="bulk-preview-event-info">
+
+                                <div data-preview-location>
+                                    Location
+                                </div>
+
+                                <div>
+                                    Date:
+                                    <span data-preview-date></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CERTIFICATE HEADING -->
+                        <div class="bulk-preview-heading">
+
+                            <h1 data-preview-title>
+                                CERTIFICATE
+                            </h1>
+
+                            <h2 data-preview-subtitle>
+                                OF PARTICIPATION
+                            </h2>
+
+                        </div>
+
+                        <!-- RECIPIENT -->
+                        <div class="bulk-preview-recipient">
+
+                            <div data-preview-intro></div>
+
+                            <div class="bulk-preview-name" data-preview-name>
+                                Participant Name
+                            </div>
+
+                            <div
+                                class="bulk-preview-recognition"
+                                data-preview-recognition
+                            ></div>
+
+                        </div>
+
+                        <!-- RANK -->
+                        <div class="bulk-preview-rank" data-preview-rank hidden>
+                            <img data-preview-rank-image alt="Certificate Rank">
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div
+                            class="bulk-preview-description"
+                            data-preview-description
+                        ></div>
+
+                        <!-- FOOTER -->
+                        <div class="bulk-preview-footer">
+
+            <!-- SIGNATORIES -->
+                            <div
+                                class="bulk-preview-signatories"
+                                data-preview-signatories
+                            ></div>
+
+            <!-- QR -->
+                            <div class="bulk-preview-qr-area">
+
+                                <div
+                                    class="bulk-preview-qr"
+                                    data-preview-qr
+                                ></div>
+
+                                <small>Verify Certificate</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CERTIFICATE STATUS -->
+            <div class="bulk-preview-record-status" data-preview-record-status></div>
+
+        </div>
+
+        <!-- ERROR / MISSING CODES -->
+        <div class="bulk-preview-errors" data-preview-errors hidden>
+
+            <h3>Certificates Not Found</h3>
+
+            <div data-preview-missing-codes></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================
+   SECTION 02 : CERTIFICATE PREVIEW
+   RESPONSIVE • DAY / NIGHT MODE
+========================================= */
+
+.bulk-cert-preview {
+
+    --bp-primary: #2563eb;
+    --bp-border: rgba(128, 128, 128, 0.25);
+    --bp-text: var(--text-color, #1e293b);
+    --bp-muted: #64748b;
+    --bp-card-bg: rgba(128, 128, 128, 0.04);
+
+    width: 100%;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    color: var(--bp-text);
+
+}
+
+.bulk-cert-preview *,
+.bulk-cert-preview *::before,
+.bulk-cert-preview *::after {
+    box-sizing: border-box;
+}
+
+[data-theme="dark"] .bulk-cert-preview,
+.dark-mode .bulk-cert-preview {
+
+    --bp-border: rgba(255, 255, 255, 0.12);
+    --bp-card-bg: rgba(255, 255, 255, 0.035);
+    --bp-text: #e2e8f0;
+    --bp-muted: #94a3b8;
+
+}
+
+/* CONTAINER */
+
+.bulk-preview-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.bulk-preview-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bulk-preview-label {
+    display: inline-block;
+    color: var(--bp-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.bulk-preview-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.bulk-preview-header p {
+    color: var(--bp-muted);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* EMPTY */
+
+.bulk-preview-empty {
+    text-align: center;
+    padding: 45px 20px;
+    border: 1px dashed var(--bp-border);
+    border-radius: 14px;
+}
+
+.bulk-preview-empty-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.bulk-preview-empty h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.bulk-preview-empty p {
+    color: var(--bp-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* CONTENT */
+
+.bulk-preview-content {
+    width: 100%;
+}
+
+.bulk-preview-content[hidden],
+.bulk-preview-empty[hidden],
+.bulk-preview-errors[hidden] {
+    display: none !important;
+}
+
+/* NAVIGATION */
+
+.bulk-preview-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.bulk-preview-navigation button {
+    border: 1px solid var(--bp-border);
+    background: var(--bp-card-bg);
+    color: var(--bp-text);
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bulk-preview-navigation button:hover:not(:disabled) {
+    border-color: var(--bp-primary);
+    color: var(--bp-primary);
+}
+
+.bulk-preview-navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bulk-preview-counter {
+    font-size: 14px;
+    color: var(--bp-muted);
+    white-space: nowrap;
+}
+
+.bulk-preview-counter strong {
+    color: var(--bp-text);
+}
+
+/* CANVAS WRAP */
+
+.bulk-preview-canvas-wrap {
+    width: 100%;
+    overflow: auto;
+    padding: 10px 0 25px;
+    display: flex;
+    justify-content: center;
+}
+
+/* CERTIFICATE */
+
+.bulk-preview-certificate {
+    position: relative;
+    width: 960px;
+    height: 680px;
+    flex-shrink: 0;
+    padding: 15px;
+    background: #fff;
+    color: #111827;
+    border: 15px solid #1a2a6c;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* INNER BORDER */
+
+.bulk-preview-inner {
+    width: 100%;
+    height: 100%;
+    border: 5px double #b21f1f;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.bulk-preview-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/pages/hapro-cert/verify/0/haproven-fram.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    z-index: -1;
+}
+
+/* HEADER */
+
+.bulk-preview-cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+.bulk-preview-logo-box img {
+    display: block;
+    width: auto;
+    height: 60px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.bulk-preview-cert-id {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #1a2a6c;
+    font-weight: 600;
+}
+
+.bulk-preview-event-info {
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #374151;
+}
+
+/* HEADING */
+
+.bulk-preview-heading {
+    text-align: center;
+}
+
+.bulk-preview-heading h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    margin: 0;
+    color: #1a2a6c;
+}
+
+.bulk-preview-heading h2 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    margin: 5px 0 0;
+    line-height: 1.4;
+    color: #b21f1f;
+}
+
+/* RECIPIENT */
+
+.bulk-preview-recipient {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.bulk-preview-recipient [data-preview-intro] {
+    font-size: 15px;
+    color: #374151;
+}
+
+.bulk-preview-name {
+    font-family: "Brush Script MT", cursive;
+    font-size: 50px;
+    font-weight: 500;
+    color: #fff;
+    background: #1a2a6c;
+    padding: 5px 35px;
+    min-width: 400px;
+    border-bottom: 3px solid #b21f1f;
+    overflow-wrap: anywhere;
+}
+
+.bulk-preview-recognition {
+    max-width: 750px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* RANK */
+
+.bulk-preview-rank {
+    position: absolute;
+    top: 85px;
+    right: 30px;
+    width: 110px;
+    z-index: 2;
+}
+
+.bulk-preview-rank[hidden] {
+    display: none !important;
+}
+
+.bulk-preview-rank img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* DESCRIPTION */
+
+.bulk-preview-description {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #374151;
+}
+
+/* FOOTER */
+
+.bulk-preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 100px;
+}
+
+.bulk-preview-signatories {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 25px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.bulk-preview-signatory {
+    min-width: 120px;
+    max-width: 180px;
+    text-align: center;
+}
+
+.bulk-preview-signatory img {
+    display: block;
+    max-width: 100%;
+    max-height: 45px;
+    object-fit: contain;
+    margin: 0 auto 5px;
+}
+
+.bulk-preview-signatory strong {
+    display: block;
+    font-size: 12px;
+    border-top: 1px solid #374151;
+    padding-top: 5px;
+}
+
+.bulk-preview-signatory span {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.bulk-preview-qr-area {
+    width: 100px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.bulk-preview-qr {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+.bulk-preview-qr img,
+.bulk-preview-qr canvas {
+    max-width: 90px;
+    max-height: 90px;
+}
+
+.bulk-preview-qr-area small {
+    display: block;
+    font-size: 9px;
+    margin-top: 5px;
+    color: #374151;
+}
+
+/* STATUS */
+
+.bulk-preview-record-status {
+    text-align: center;
+    margin-top: 15px;
+    color: var(--bp-muted);
+    font-size: 13px;
+}
+
+.bulk-preview-errors {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 10px;
+    color: var(--bp-text);
+}
+
+.bulk-preview-errors h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.bulk-preview-errors [data-preview-missing-codes] {
+    font-size: 13px;
+    color: #dc2626;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE PREVIEW */
+
+@media (max-width: 768px) {
+
+    .bulk-preview-canvas-wrap {
+        justify-content: flex-start;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =========================================
+   SECTION 02 : CERTIFICATE PREVIEW JS
+   HAPROVEN LOADER COMPATIBLE
+========================================= */
+
+(function () {
+
+    "use strict";
+
+    const root = document.currentScript?.__componentRoot;
+
+    if (!root) return;
+
+    if (root.dataset.bulkPreviewInitialized === "true") {
+        return;
+    }
+
+    root.dataset.bulkPreviewInitialized = "true";
+
+
+    /* CONFIG */
+
+    const CONFIG = {
+        jsonUrl: "/pages/hapro-cert/verify/certificates.json",
+        defaultLogo: "/assets/img/icons/icon.png",
+        verificationUrl: "/pages/hapro-cert/verify/",
+        maxCertificates: 500
+    };
+
+
+    /* ELEMENTS */
+
+    const $ = (selector) => root.querySelector(selector);
+
+    const els = {
+        empty: $("[data-preview-empty]"),
+        content: $("[data-preview-content]"),
+
+        certificate: $("[data-preview-certificate]"),
+
+        current: $("[data-preview-current]"),
+        total: $("[data-preview-total]"),
+
+        previous: $("[data-preview-prev]"),
+        next: $("[data-preview-next]"),
+
+        logo: $("[data-preview-logo]"),
+        id: $("[data-preview-id]"),
+        location: $("[data-preview-location]"),
+        date: $("[data-preview-date]"),
+
+        title: $("[data-preview-title]"),
+        subtitle: $("[data-preview-subtitle]"),
+
+        intro: $("[data-preview-intro]"),
+        name: $("[data-preview-name]"),
+        recognition: $("[data-preview-recognition]"),
+        description: $("[data-preview-description]"),
+
+        rank: $("[data-preview-rank]"),
+        rankImage: $("[data-preview-rank-image]"),
+
+        signatories: $("[data-preview-signatories]"),
+        qr: $("[data-preview-qr]"),
+
+        recordStatus: $("[data-preview-record-status]"),
+
+        errors: $("[data-preview-errors]"),
+        missingCodes: $("[data-preview-missing-codes]")
+    };
+
+
+    /* STATE */
+
+    let certificateData = null;
+    let generatedCertificates = [];
+    let missingCodes = [];
+    let currentIndex = 0;
+
+    let qrScriptTask = null;
+
+
+    /* HELPERS */
+
+    function cleanText(value, fallback = "") {
+
+        if (value === undefined || value === null) {
+            return fallback;
+        }
+
+        const text = String(value).trim();
+
+        return text || fallback;
+
+    }
+
+
+    function normalizeCode(value) {
+
+        return String(value || "")
+            .trim()
+            .replace(/^HAPRO-CERT:ID-/i, "")
+            .replace(/\s+/g, "")
+            .toLowerCase();
+
+    }
+
+
+    function formatDate(value) {
+
+        if (!value) return "Date not specified";
+
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+
+        if (match) {
+            return `${match[3]} ${[
+                "January", "February", "March", "April",
+                "May", "June", "July", "August",
+                "September", "October", "November", "December"
+            ][Number(match[2]) - 1]} ${match[1]}`;
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return value;
+        }
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    }
+
+
+    /* LOAD JSON */
+
+    async function loadCertificateData() {
+
+        if (certificateData) {
+            return certificateData;
+        }
+
+        const response = await fetch(CONFIG.jsonUrl, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Certificate JSON request failed: " + response.status);
+        }
+
+        certificateData = await response.json();
+
+        if (!Array.isArray(certificateData.events)) {
+            throw new Error("Invalid certificates.json: events array missing.");
+        }
+
+        return certificateData;
+
+    }
+
+
+    /* FIND CERTIFICATE */
+
+    function findCertificate(code) {
+
+        const searchCode = normalizeCode(code);
+
+        for (const event of certificateData.events) {
+
+            const participants = Array.isArray(event.participants)
+                ? event.participants
+                : [];
+
+            for (const participant of participants) {
+
+                const participantID = normalizeCode(participant.id);
+                const certificateNumber = normalizeCode(
+                    participant.certificateNumber
+                );
+
+                if (
+                    searchCode === participantID ||
+                    searchCode === certificateNumber
+                ) {
+
+                    return {
+                        event,
+                        participant
+                    };
+
+                }
+
+            }
+
+        }
+
+        return null;
+
+    }
+
+
+    /* LOAD QR LIBRARY */
+
+    function loadQRCodeLibrary() {
+
+        if (typeof window.QRCode === "function") {
+            return Promise.resolve();
+        }
+
+        if (qrScriptTask) {
+            return qrScriptTask;
+        }
+
+        qrScriptTask = new Promise((resolve, reject) => {
+
+            const script = document.createElement("script");
+
+            script.src =
+                "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
+            script.onload = resolve;
+
+            script.onerror = () => {
+                qrScriptTask = null;
+                reject(new Error("QR library failed to load."));
+            };
+
+            document.head.appendChild(script);
+
+        });
+
+        return qrScriptTask;
+
+    }
+
+
+    /* RENDER QR */
+
+    async function renderQR(participant) {
+
+        els.qr.innerHTML = "";
+
+        const code = cleanText(
+            participant.id || participant.certificateNumber
+        );
+
+        if (!code) {
+            els.qr.textContent = "N/A";
+            return;
+        }
+
+        const url = new URL(
+            CONFIG.verificationUrl,
+            window.location.origin
+        );
+
+        url.searchParams.set("id", code);
+
+        try {
+
+            await loadQRCodeLibrary();
+
+            new window.QRCode(els.qr, {
+                text: url.href,
+                width: 90,
+                height: 90,
+                colorDark: "#111111",
+                colorLight: "#ffffff",
+                correctLevel: window.QRCode.CorrectLevel.M
+            });
+
+        } catch (error) {
+
+            console.warn("QR generation unavailable:", error);
+
+            els.qr.textContent = code;
+
+        }
+
+    }
+
+
+    /* RENDER SIGNATORIES */
+
+    function renderSignatories(event) {
+
+        els.signatories.innerHTML = "";
+
+        const signatories = Array.isArray(event.signatories)
+            ? event.signatories
+            : [];
+
+        signatories.forEach(signatory => {
+
+            if (!signatory || signatory.show === false) {
+                return;
+            }
+
+            const box = document.createElement("div");
+            box.className = "bulk-preview-signatory";
+
+            const signature = cleanText(signatory.signature);
+
+            if (signature) {
+
+                const image = document.createElement("img");
+
+                image.src = signature;
+                image.alt = cleanText(signatory.name, "Signature");
+
+                box.appendChild(image);
+
+            }
+
+            const name = document.createElement("strong");
+
+            name.textContent = cleanText(
+                signatory.name,
+                signatory.label || "Authorized Signatory"
+            );
+
+            box.appendChild(name);
+
+            const position = document.createElement("span");
+
+            position.textContent = cleanText(signatory.position);
+
+            box.appendChild(position);
+
+            els.signatories.appendChild(box);
+
+        });
+
+    }
+
+
+    /* RENDER RANK */
+
+    function renderRank(event, participant) {
+
+        const rankImage = cleanText(
+            participant.rankImage ||
+            participant.rankBadge ||
+            ""
+        );
+
+        if (!rankImage) {
+
+            els.rank.hidden = true;
+            els.rankImage.removeAttribute("src");
+
+            return;
+
+        }
+
+        els.rank.hidden = false;
+        els.rankImage.src = rankImage;
+
+        els.rankImage.alt = cleanText(
+            participant.rank,
+            "Certificate Rank"
+        );
+
+    }
+
+
+    /* RENDER CERTIFICATE */
+
+    async function renderCertificate(record) {
+
+        const event = record.event;
+        const participant = record.participant;
+
+        const organization = certificateData.organization || {};
+        const theme = event.theme || {};
+
+        /* LOGO */
+
+        els.logo.src = cleanText(
+            theme.logo,
+            cleanText(organization.logo, CONFIG.defaultLogo)
+        );
+
+        els.logo.onerror = function () {
+            this.onerror = null;
+            this.src = CONFIG.defaultLogo;
+        };
+
+
+        /* CERTIFICATE ID */
+
+        els.id.textContent = cleanText(
+            participant.certificateNumber,
+            participant.id
+        );
+
+
+        /* LOCATION */
+
+        els.location.textContent = [
+            cleanText(event.venue),
+            cleanText(event.location)
+        ].filter(Boolean).join(", ") || "Location not specified";
+
+
+        /* DATE */
+
+        els.date.textContent = formatDate(participant.issueDate);
+
+
+        /* TITLE */
+
+        els.title.textContent = cleanText(
+            theme.title,
+            "CERTIFICATE"
+        );
+
+
+        /* SUBTITLE */
+
+        els.subtitle.textContent = cleanText(
+            participant.subtitle || theme.subtitle,
+            "OF PARTICIPATION"
+        );
+
+        els.subtitle.hidden = participant.showSubtitle === false;
+
+
+        /* RECIPIENT INTRO */
+
+        els.intro.textContent = cleanText(theme.recipientIntro);
+
+
+        /* PARTICIPANT NAME */
+
+        els.name.textContent = cleanText(
+            participant.name,
+            "Participant Name"
+        );
+
+
+        /* RECOGNITION */
+
+        els.recognition.textContent = cleanText(
+            participant.recognition,
+            participant.rank
+                ? `In recognition of achievement and participation as ${participant.rank}.`
+                : "In recognition of active participation and valuable contribution."
+        );
+
+
+        /* DESCRIPTION */
+
+        els.description.textContent = cleanText(
+            participant.customDescription ||
+            participant.description ||
+            theme.description,
+            `For participation in ${event.eventName || "the event"}.`
+        );
+
+
+        /* RANK + SIGNATURES + QR */
+
+        renderRank(event, participant);
+        renderSignatories(event);
+
+        await renderQR(participant);
+
+
+        /* STATUS */
+
+        els.recordStatus.textContent =
+            "Certificate ID: " +
+            cleanText(participant.id, participant.certificateNumber) +
+            " • Status: " +
+            cleanText(participant.status, "Draft");
+
+    }
+
+
+    /* NAVIGATION */
+
+    async function showCertificate(index) {
+
+        if (!generatedCertificates.length) {
+            return;
+        }
+
+        currentIndex = Math.max(
+            0,
+            Math.min(index, generatedCertificates.length - 1)
+        );
+
+        const record = generatedCertificates[currentIndex];
+
+        await renderCertificate(record);
+
+        els.current.textContent = currentIndex + 1;
+        els.total.textContent = generatedCertificates.length;
+
+        els.previous.disabled = currentIndex === 0;
+
+        els.next.disabled =
+            currentIndex === generatedCertificates.length - 1;
+
+    }
+
+
+    /* UPDATE MISSING CODES */
+
+    function renderMissingCodes() {
+
+        els.errors.hidden = missingCodes.length === 0;
+
+        els.missingCodes.textContent =
+            missingCodes.length
+                ? missingCodes.join(", ")
+                : "";
+
+    }
+
+
+    /* GENERATE CERTIFICATES */
+
+    async function generateCertificates(codes) {
+
+        if (!Array.isArray(codes) || !codes.length) {
+            return;
+        }
+
+        if (codes.length > CONFIG.maxCertificates) {
+
+            console.error("Bulk certificate limit exceeded.");
+
+            return;
+
+        }
+
+        els.empty.hidden = true;
+        els.content.hidden = false;
+
+        els.recordStatus.textContent = "Loading certificate records...";
+
+        els.previous.disabled = true;
+        els.next.disabled = true;
+
+        generatedCertificates = [];
+        missingCodes = [];
+        currentIndex = 0;
+
+        try {
+
+            await loadCertificateData();
+
+            for (const code of codes) {
+
+                const match = findCertificate(code);
+
+                if (match) {
+
+                    generatedCertificates.push(match);
+
+                } else {
+
+                    missingCodes.push(code);
+
+                }
+
+            }
+
+            renderMissingCodes();
+
+            if (!generatedCertificates.length) {
+
+                els.content.hidden = true;
+                els.empty.hidden = false;
+
+                els.empty.querySelector("h3").textContent =
+                    "No Matching Certificates";
+
+                els.empty.querySelector("p").textContent =
+                    "No certificate records were found for the entered codes.";
+
+                return;
+
+            }
+
+            await showCertificate(0);
+
+        } catch (error) {
+
+            console.error("Bulk certificate preview error:", error);
+
+            els.recordStatus.textContent =
+                "Unable to load certificate records. Please try again.";
+
+        }
+
+    }
+
+
+    /* SECTION 01 EVENT */
+
+    document.addEventListener(
+        "haproCertBulkGenerate",
+        function (event) {
+
+            const codes = event.detail?.codes;
+
+            generateCertificates(codes);
+
+        }
+    );
+
+
+    /* PREVIOUS */
+
+    els.previous.addEventListener("click", function () {
+
+        showCertificate(currentIndex - 1);
+
+    });
+
+
+    /* NEXT */
+
+    els.next.addEventListener("click", function () {
+
+        showCertificate(currentIndex + 1);
+
+    });
+
+
+})();
+
+</script>
