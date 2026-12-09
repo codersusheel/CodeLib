@@ -242,10 +242,10 @@
 
 
 
-    /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
- */
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
 
     * {
         margin: 0;
@@ -694,7 +694,7 @@
             list-style: none;
             padding: 0;
             margin: 0;
-            height: 80vh;
+            height: 75vh;
             overflow: scroll;
             scrollbar-width: thin;
         }
@@ -929,30 +929,23 @@
         padding: 0 1px 301px;
         scrollbar-width: thin;
         scrollbar-width: none;
-        /* scrollbar-color: #7777775e transparent; */
-        /* background-color: #88888829; */
     }
 
 
     .sidebar-live-box {
         margin-top: 45px;
         height: 77px;
-        /* background-color: #3f3f3f39; */
-        /* background-color: #a1a1a139; */
         border-radius: 5px;
         overflow: auto;
         padding: 0 1px 0px;
         scrollbar-width: none;
         scrollbar-color: #777777c2 transparent;
-        /* border: 1px solid rgba(0, 0, 255, 0.588); */
         border: 1px solid rgba(200, 205, 215, 0.801);
 
     }
 
     .sidebar-live-box p {
         padding: 4px 4px;
-        /* text-shadow: 10px 5px 5px rgba(15, 14, 15, 0.559); */
-        /* color: #d4a5ff; */
         color: #949494d4;
 
 
@@ -1595,6 +1588,22 @@
         }
 
     }
+
+
+
+
+    .header{
+        padding: 0 5%;
+    }
+
+      @media (max-width: 768px) {
+        
+    .header{
+        padding: 0 2%;
+    }
+      }
+
+    
 </style>
 
 
@@ -1725,1013 +1734,1013 @@
 
 
 <script>
-/* ============================================================
-   HAPROVEN HEADER SYSTEM — V7.1
-   Universal Component Compatible
-   One File • One Config • Easy Debugging
+    /* ============================================================
+       HAPROVEN HEADER SYSTEM — V7.1
+       Universal Component Compatible
+       One File • One Config • Easy Debugging
+    
+       FEATURES
+       01. Desktop Navigation
+       02. Mobile Navigation
+       03. Navigation Dropdown
+       04. Six Dot Apps Menu
+       05. Haproven Ecosystem
+       06. Mobile Social Icons
+       07. Dark / Light Theme
+       08. Hindi / English
+       09. Page Audio Reader
+       10. Animated Brand Logo
+       11. Header Scroll Behavior
+       12. Active Navigation
+       13. Dynamic Header Loading
+       14. JSON Fallback
+       15. Central Error Reporting
+       16. Component Reload Support
+       17. Duplicate Initialization Protection
+    ============================================================ */
 
-   FEATURES
-   01. Desktop Navigation
-   02. Mobile Navigation
-   03. Navigation Dropdown
-   04. Six Dot Apps Menu
-   05. Haproven Ecosystem
-   06. Mobile Social Icons
-   07. Dark / Light Theme
-   08. Hindi / English
-   09. Page Audio Reader
-   10. Animated Brand Logo
-   11. Header Scroll Behavior
-   12. Active Navigation
-   13. Dynamic Header Loading
-   14. JSON Fallback
-   15. Central Error Reporting
-   16. Component Reload Support
-   17. Duplicate Initialization Protection
-============================================================ */
+    (() => {
+        "use strict";
 
-(() => {
-    "use strict";
+        /* ========================================================
+           00. VERSION GUARD
+        ======================================================== */
 
-    /* ========================================================
-       00. VERSION GUARD
-    ======================================================== */
-
-    if (window.HaprovenHeader?.version === "7.1") {
-        window.HaprovenHeader.init();
-        return;
-    }
-
-    /* ========================================================
-       01. CONFIG
-    ======================================================== */
-
-    const CONFIG = {
-        navigation: [
-            "/assets/json/side-link.json"
-        ],
-
-        hub: [
-            "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json",
-            "/external/json/hub-menu.json"
-        ],
-
-        storage: {
-            theme: "theme",
-            language: "lang"
-        },
-
-        mobileBreakpoint: 1024,
-        scrollThreshold: 80,
-        hideOnScroll: true,
-
-        audio: {
-            selector: "main",
-            rate: 0.95,
-            pitch: 1,
-            volume: 1,
-            chunkLength: 180
-        },
-
-        debug: true
-    };
-
-    /* ========================================================
-       02. STORAGE
-    ======================================================== */
-
-    function readStorage(key) {
-        try {
-            return localStorage.getItem(key);
-        } catch {
-            return null;
+        if (window.HaprovenHeader?.version === "7.1") {
+            window.HaprovenHeader.init();
+            return;
         }
-    }
 
-    function saveStorage(key, value) {
-        try {
-            localStorage.setItem(key, value);
-        } catch {
-            log("Storage", "LocalStorage unavailable");
-        }
-    }
+        /* ========================================================
+           01. CONFIG
+        ======================================================== */
 
-    /* ========================================================
-       03. STATE
-    ======================================================== */
+        const CONFIG = {
+            navigation: [
+                "/assets/json/side-link.json"
+            ],
 
-    const state = {
-        header: null,
-        controller: null,
+            hub: [
+                "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json",
+                "/external/json/hub-menu.json"
+            ],
 
-        language: readStorage(CONFIG.storage.language) === "hi"
-            ? "hi"
-            : "en",
+            storage: {
+                theme: "theme",
+                language: "lang"
+            },
 
-        data: {
-            navigation: null,
-            hub: null
-        },
+            mobileBreakpoint: 1024,
+            scrollThreshold: 80,
+            hideOnScroll: true,
 
-        requests: {
-            navigation: null,
-            hub: null
-        },
+            audio: {
+                selector: "main",
+                rate: 0.95,
+                pitch: 1,
+                volume: 1,
+                chunkLength: 180
+            },
 
-        audio: {
-            active: false,
-            token: 0,
-            chunks: [],
-            index: 0
-        },
-
-        lastScroll: window.scrollY || 0,
-        observer: null
-    };
-
-    const englishText = new WeakMap();
-
-    /* ========================================================
-       04. DEBUG
-    ======================================================== */
-
-    function log(feature, message, error = null) {
-        if (!CONFIG.debug) return;
-
-        const prefix = `[Haproven Header / ${feature}]`;
-
-        if (error) {
-            console.error(prefix, message, error);
-        } else {
-            console.info(prefix, message);
-        }
-    }
-
-    function report() {
-        const header = $("#header");
-
-        return {
-            version: "7.1",
-            headerFound: Boolean(header),
-            navigationLoaded: Boolean(state.data.navigation),
-            hubLoaded: Boolean(state.data.hub),
-            language: state.language,
-            theme: document.documentElement.dataset.theme,
-            audioPlaying: state.audio.active,
-
-            elements: {
-                desktopNav: Boolean($("#header-links")),
-                mobileNav: Boolean($("#mobile-sidebar")),
-                social: Boolean($("#header .haproven-sosal-links")),
-                ecosystem: Boolean($("#by-haproven")),
-                appsMenu: Boolean($("#dot6menu")),
-                theme: Boolean($("#theme-toggle")),
-                language: Boolean($("#langBtn")),
-                audio: Boolean($("#main-audio-button"))
-            }
+            debug: true
         };
-    }
 
-    /* ========================================================
-       05. COMMON HELPERS
-    ======================================================== */
+        /* ========================================================
+           02. STORAGE
+        ======================================================== */
 
-    function $(selector, root = document) {
-        return root.querySelector(selector);
-    }
-
-    function $$(selector, root = document) {
-        return [...root.querySelectorAll(selector)];
-    }
-
-    function safeURL(value) {
-        if (typeof value !== "string" || !value.trim()) {
-            return null;
-        }
-
-        if (value.trim() === "#") return "#";
-
-        try {
-            const url = new URL(value.trim(), location.href);
-
-            return ["http:", "https:"].includes(url.protocol)
-                ? url.href
-                : null;
-        } catch {
-            return null;
-        }
-    }
-
-    function setLink(anchor, value) {
-        const url = safeURL(value);
-
-        if (!url) return false;
-
-        anchor.href = url;
-
-        if (url !== "#") {
-            const parsed = new URL(url);
-
-            if (parsed.origin !== location.origin) {
-                anchor.target = "_blank";
-                anchor.rel = "noopener noreferrer";
-            }
-        }
-
-        return true;
-    }
-
-    function icon(name = "fa-link") {
-        const element = document.createElement("i");
-        const value = String(name).trim();
-
-        element.className =
-            value.includes(" ") || value.startsWith("ri-")
-                ? value
-                : value.startsWith("fa-")
-                    ? `fa-solid ${value}`
-                    : value;
-
-        element.setAttribute("aria-hidden", "true");
-
-        return element;
-    }
-
-    function normalizePath(path) {
-        let value = String(path || "/")
-            .replace(/\/index\.html$/i, "/")
-            .replace(/\/+/g, "/");
-
-        if (value.length > 1) {
-            value = value.replace(/\/$/, "");
-        }
-
-        return value;
-    }
-
-    function isActive(url) {
-        const href = safeURL(url);
-
-        if (!href || href === "#") return false;
-
-        const target = new URL(href);
-
-        return (
-            target.origin === location.origin &&
-            normalizePath(target.pathname) === normalizePath(location.pathname) &&
-            (!target.hash || target.hash === location.hash)
-        );
-    }
-
-    /* ========================================================
-       06. JSON LOADER
-    ======================================================== */
-
-    async function fetchSources(sources, validate) {
-        let lastError = null;
-
-        for (const source of sources) {
+        function readStorage(key) {
             try {
-                const response = await fetch(source, {
-                    cache: "no-cache",
-                    headers: {
-                        Accept: "application/json"
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        }
+
+        function saveStorage(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch {
+                log("Storage", "LocalStorage unavailable");
+            }
+        }
+
+        /* ========================================================
+           03. STATE
+        ======================================================== */
+
+        const state = {
+            header: null,
+            controller: null,
+
+            language: readStorage(CONFIG.storage.language) === "hi"
+                ? "hi"
+                : "en",
+
+            data: {
+                navigation: null,
+                hub: null
+            },
+
+            requests: {
+                navigation: null,
+                hub: null
+            },
+
+            audio: {
+                active: false,
+                token: 0,
+                chunks: [],
+                index: 0
+            },
+
+            lastScroll: window.scrollY || 0,
+            observer: null
+        };
+
+        const englishText = new WeakMap();
+
+        /* ========================================================
+           04. DEBUG
+        ======================================================== */
+
+        function log(feature, message, error = null) {
+            if (!CONFIG.debug) return;
+
+            const prefix = `[Haproven Header / ${feature}]`;
+
+            if (error) {
+                console.error(prefix, message, error);
+            } else {
+                console.info(prefix, message);
+            }
+        }
+
+        function report() {
+            const header = $("#header");
+
+            return {
+                version: "7.1",
+                headerFound: Boolean(header),
+                navigationLoaded: Boolean(state.data.navigation),
+                hubLoaded: Boolean(state.data.hub),
+                language: state.language,
+                theme: document.documentElement.dataset.theme,
+                audioPlaying: state.audio.active,
+
+                elements: {
+                    desktopNav: Boolean($("#header-links")),
+                    mobileNav: Boolean($("#mobile-sidebar")),
+                    social: Boolean($("#header .haproven-sosal-links")),
+                    ecosystem: Boolean($("#by-haproven")),
+                    appsMenu: Boolean($("#dot6menu")),
+                    theme: Boolean($("#theme-toggle")),
+                    language: Boolean($("#langBtn")),
+                    audio: Boolean($("#main-audio-button"))
+                }
+            };
+        }
+
+        /* ========================================================
+           05. COMMON HELPERS
+        ======================================================== */
+
+        function $(selector, root = document) {
+            return root.querySelector(selector);
+        }
+
+        function $$(selector, root = document) {
+            return [...root.querySelectorAll(selector)];
+        }
+
+        function safeURL(value) {
+            if (typeof value !== "string" || !value.trim()) {
+                return null;
+            }
+
+            if (value.trim() === "#") return "#";
+
+            try {
+                const url = new URL(value.trim(), location.href);
+
+                return ["http:", "https:"].includes(url.protocol)
+                    ? url.href
+                    : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function setLink(anchor, value) {
+            const url = safeURL(value);
+
+            if (!url) return false;
+
+            anchor.href = url;
+
+            if (url !== "#") {
+                const parsed = new URL(url);
+
+                if (parsed.origin !== location.origin) {
+                    anchor.target = "_blank";
+                    anchor.rel = "noopener noreferrer";
+                }
+            }
+
+            return true;
+        }
+
+        function icon(name = "fa-link") {
+            const element = document.createElement("i");
+            const value = String(name).trim();
+
+            element.className =
+                value.includes(" ") || value.startsWith("ri-")
+                    ? value
+                    : value.startsWith("fa-")
+                        ? `fa-solid ${value}`
+                        : value;
+
+            element.setAttribute("aria-hidden", "true");
+
+            return element;
+        }
+
+        function normalizePath(path) {
+            let value = String(path || "/")
+                .replace(/\/index\.html$/i, "/")
+                .replace(/\/+/g, "/");
+
+            if (value.length > 1) {
+                value = value.replace(/\/$/, "");
+            }
+
+            return value;
+        }
+
+        function isActive(url) {
+            const href = safeURL(url);
+
+            if (!href || href === "#") return false;
+
+            const target = new URL(href);
+
+            return (
+                target.origin === location.origin &&
+                normalizePath(target.pathname) === normalizePath(location.pathname) &&
+                (!target.hash || target.hash === location.hash)
+            );
+        }
+
+        /* ========================================================
+           06. JSON LOADER
+        ======================================================== */
+
+        async function fetchSources(sources, validate) {
+            let lastError = null;
+
+            for (const source of sources) {
+                try {
+                    const response = await fetch(source, {
+                        cache: "no-cache",
+                        headers: {
+                            Accept: "application/json"
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
                     }
-                });
 
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+
+                    if (!validate(data)) {
+                        throw new Error("Invalid JSON structure");
+                    }
+
+                    log("JSON", `Loaded: ${source}`);
+
+                    return data;
+
+                } catch (error) {
+                    lastError = error;
+                    log("JSON", `Failed: ${source}`, error);
                 }
+            }
 
-                const data = await response.json();
+            throw lastError || new Error("No JSON source available");
+        }
 
-                if (!validate(data)) {
-                    throw new Error("Invalid JSON structure");
-                }
+        function getData(type, force = false) {
+            if (!CONFIG[type]) {
+                return Promise.reject(
+                    new Error(`Unknown data type: ${type}`)
+                );
+            }
 
-                log("JSON", `Loaded: ${source}`);
+            if (!force && state.data[type]) {
+                return Promise.resolve(state.data[type]);
+            }
 
+            if (state.requests[type]) {
+                return state.requests[type];
+            }
+
+            const validator = type === "navigation"
+                ? data => Array.isArray(data?.navigation_system)
+                : data => (
+                    data &&
+                    typeof data === "object" &&
+                    (
+                        Array.isArray(data["hub-menu"]) ||
+                        Array.isArray(data.social_links) ||
+                        typeof data.liveText === "string"
+                    )
+                );
+
+            const request = fetchSources(
+                CONFIG[type],
+                validator
+            ).then(data => {
+                state.data[type] = data;
                 return data;
+            });
 
-            } catch (error) {
-                lastError = error;
-                log("JSON", `Failed: ${source}`, error);
-            }
+            state.requests[type] = request;
+
+            request.finally(() => {
+                if (state.requests[type] === request) {
+                    state.requests[type] = null;
+                }
+            }).catch(() => { });
+
+            return request;
         }
 
-        throw lastError || new Error("No JSON source available");
-    }
+        /* ========================================================
+           07. NAVIGATION LINK
+        ======================================================== */
 
-    function getData(type, force = false) {
-        if (!CONFIG[type]) {
-            return Promise.reject(
-                new Error(`Unknown data type: ${type}`)
+        function makeNavLink(item, className = "", dropdown = false) {
+            if (!item || typeof item !== "object") return null;
+
+            const anchor = document.createElement("a");
+
+            const href = item.url || item.href ||
+                (dropdown ? "#" : null);
+
+            if (!setLink(anchor, href)) return null;
+
+            if (className) {
+                anchor.className = className;
+            }
+
+            if (item.icon) {
+                anchor.appendChild(icon(item.icon));
+            }
+
+            const label = document.createElement("span");
+
+            label.textContent =
+                item.name || item.title || "Untitled";
+
+            anchor.appendChild(label);
+
+            if (isActive(href)) {
+                anchor.classList.add("active");
+                anchor.setAttribute("aria-current", "page");
+            }
+
+            return anchor;
+        }
+
+        /* ========================================================
+           08. DESKTOP / MOBILE NAVIGATION ITEMS
+        ======================================================== */
+
+        function makeNavItem(item, mobile = false) {
+            if (!item || typeof item !== "object") return null;
+
+            const children = Array.isArray(item.dropdown_items)
+                ? item.dropdown_items
+                : [];
+
+            const isDropdown = children.length > 0;
+
+            const li = document.createElement("li");
+
+            li.className = mobile
+                ? "mobile-nav-item"
+                : "nav-item";
+
+            const link = makeNavLink(
+                item,
+                isDropdown ? "dropdown-toggle" : "nav-link",
+                isDropdown
             );
-        }
 
-        if (!force && state.data[type]) {
-            return Promise.resolve(state.data[type]);
-        }
+            if (!link) return null;
 
-        if (state.requests[type]) {
-            return state.requests[type];
-        }
+            li.appendChild(link);
 
-        const validator = type === "navigation"
-            ? data => Array.isArray(data?.navigation_system)
-            : data => (
-                data &&
-                typeof data === "object" &&
-                (
-                    Array.isArray(data["hub-menu"]) ||
-                    Array.isArray(data.social_links) ||
-                    typeof data.liveText === "string"
-                )
-            );
+            if (!isDropdown) return li;
 
-        const request = fetchSources(
-            CONFIG[type],
-            validator
-        ).then(data => {
-            state.data[type] = data;
-            return data;
-        });
+            li.classList.add("dropdown");
 
-        state.requests[type] = request;
+            const submenu = document.createElement("ul");
+            submenu.className = "dropdown-menu";
 
-        request.finally(() => {
-            if (state.requests[type] === request) {
-                state.requests[type] = null;
-            }
-        }).catch(() => {});
+            children.forEach(child => {
+                const childLink = makeNavLink(child);
 
-        return request;
-    }
+                if (!childLink) return;
 
-    /* ========================================================
-       07. NAVIGATION LINK
-    ======================================================== */
+                const childLi = document.createElement("li");
 
-    function makeNavLink(item, className = "", dropdown = false) {
-        if (!item || typeof item !== "object") return null;
+                if (mobile) {
+                    childLi.className = "mobile-sub-item";
+                }
 
-        const anchor = document.createElement("a");
+                childLi.appendChild(childLink);
+                submenu.appendChild(childLi);
+            });
 
-        const href = item.url || item.href ||
-            (dropdown ? "#" : null);
-
-        if (!setLink(anchor, href)) return null;
-
-        if (className) {
-            anchor.className = className;
-        }
-
-        if (item.icon) {
-            anchor.appendChild(icon(item.icon));
-        }
-
-        const label = document.createElement("span");
-
-        label.textContent =
-            item.name || item.title || "Untitled";
-
-        anchor.appendChild(label);
-
-        if (isActive(href)) {
-            anchor.classList.add("active");
-            anchor.setAttribute("aria-current", "page");
-        }
-
-        return anchor;
-    }
-
-    /* ========================================================
-       08. DESKTOP / MOBILE NAVIGATION ITEMS
-    ======================================================== */
-
-    function makeNavItem(item, mobile = false) {
-        if (!item || typeof item !== "object") return null;
-
-        const children = Array.isArray(item.dropdown_items)
-            ? item.dropdown_items
-            : [];
-
-        const isDropdown = children.length > 0;
-
-        const li = document.createElement("li");
-
-        li.className = mobile
-            ? "mobile-nav-item"
-            : "nav-item";
-
-        const link = makeNavLink(
-            item,
-            isDropdown ? "dropdown-toggle" : "nav-link",
-            isDropdown
-        );
-
-        if (!link) return null;
-
-        li.appendChild(link);
-
-        if (!isDropdown) return li;
-
-        li.classList.add("dropdown");
-
-        const submenu = document.createElement("ul");
-        submenu.className = "dropdown-menu";
-
-        children.forEach(child => {
-            const childLink = makeNavLink(child);
-
-            if (!childLink) return;
-
-            const childLi = document.createElement("li");
-
-            if (mobile) {
-                childLi.className = "mobile-sub-item";
+            if (!submenu.children.length) {
+                li.classList.remove("dropdown");
+                link.classList.remove("dropdown-toggle");
+                return li;
             }
 
-            childLi.appendChild(childLink);
-            submenu.appendChild(childLi);
-        });
+            link.classList.add("dropdown-toggle");
+            link.setAttribute("aria-expanded", "false");
+            link.appendChild(icon("fa-solid fa-chevron-down"));
 
-        if (!submenu.children.length) {
-            li.classList.remove("dropdown");
-            link.classList.remove("dropdown-toggle");
+            li.appendChild(submenu);
+
+            if (submenu.querySelector(".active")) {
+                li.classList.add("has-active-child");
+
+                if (mobile) {
+                    li.classList.add("open");
+                    link.setAttribute("aria-expanded", "true");
+                }
+            }
+
             return li;
         }
 
-        link.classList.add("dropdown-toggle");
-        link.setAttribute("aria-expanded", "false");
-        link.appendChild(icon("fa-solid fa-chevron-down"));
+        /* ========================================================
+           09. RENDER NAVIGATION
+        ======================================================== */
 
-        li.appendChild(submenu);
-
-        if (submenu.querySelector(".active")) {
-            li.classList.add("has-active-child");
-
-            if (mobile) {
-                li.classList.add("open");
-                link.setAttribute("aria-expanded", "true");
+        function renderNavigation(data) {
+            if (!data || !Array.isArray(data.navigation_system)) {
+                return;
             }
-        }
 
-        return li;
-    }
+            const desktop = $("#header-links");
+            const mobile = $("#mobile-sidebar");
 
-    /* ========================================================
-       09. RENDER NAVIGATION
-    ======================================================== */
+            if (!desktop && !mobile) return;
 
-    function renderNavigation(data) {
-        if (!data || !Array.isArray(data.navigation_system)) {
-            return;
-        }
-
-        const desktop = $("#header-links");
-        const mobile = $("#mobile-sidebar");
-
-        if (!desktop && !mobile) return;
-
-        const desktopFragment =
-            document.createDocumentFragment();
-
-        const mobileFragment =
-            document.createDocumentFragment();
-
-        data.navigation_system.forEach(category => {
-            const items = Array.isArray(category?.items)
-                ? category.items
-                : [];
-
-            items.forEach(item => {
-                const placements = Array.isArray(item.placements)
-                    ? item.placements
-                    : [];
-
-                if (placements.includes("header")) {
-                    const element = makeNavItem(item, false);
-
-                    if (element) {
-                        desktopFragment.appendChild(element);
-                    }
-                }
-
-                if (placements.includes("sidebar_mobile")) {
-                    const element = makeNavItem(item, true);
-
-                    if (element) {
-                        mobileFragment.appendChild(element);
-                    }
-                }
-            });
-        });
-
-        if (desktop && desktopFragment.childNodes.length) {
-            desktop.replaceChildren(desktopFragment);
-        }
-
-        if (mobile && mobileFragment.childNodes.length) {
-            mobile.replaceChildren(mobileFragment);
-        }
-    }
-
-    async function loadNavigation() {
-        if (!$("#header-links") && !$("#mobile-sidebar")) {
-            return;
-        }
-
-        try {
-            const data = await getData("navigation");
-            renderNavigation(data);
-        } catch (error) {
-            log("Navigation", "Keeping existing HTML", error);
-        }
-    }
-
-    /* ========================================================
-       10. HAPROVEN ECOSYSTEM
-       Target: #by-haproven
-    ======================================================== */
-
-    async function loadEcosystem() {
-        const container = $("#by-haproven");
-
-        if (!container) return;
-
-        try {
-            const data = await getData("hub");
-            const items = data["hub-menu"];
-
-            if (!Array.isArray(items)) return;
-
-            const fragment =
+            const desktopFragment =
                 document.createDocumentFragment();
 
-            items.forEach(item => {
-                if (!item?.name || !item?.url) return;
+            const mobileFragment =
+                document.createDocumentFragment();
 
-                const li = document.createElement("li");
-                const anchor = document.createElement("a");
+            data.navigation_system.forEach(category => {
+                const items = Array.isArray(category?.items)
+                    ? category.items
+                    : [];
 
-                if (!setLink(anchor, item.url)) return;
+                items.forEach(item => {
+                    const placements = Array.isArray(item.placements)
+                        ? item.placements
+                        : [];
 
-                anchor.className = "member-box";
+                    if (placements.includes("header")) {
+                        const element = makeNavItem(item, false);
 
-                const imageURL = safeURL(item.img);
+                        if (element) {
+                            desktopFragment.appendChild(element);
+                        }
+                    }
 
-                if (imageURL && imageURL !== "#") {
-                    const image = document.createElement("img");
+                    if (placements.includes("sidebar_mobile")) {
+                        const element = makeNavItem(item, true);
 
-                    image.src = imageURL;
-                    image.alt = item.name;
-                    image.loading = "lazy";
-
-                    anchor.appendChild(image);
-                }
-
-                const label = document.createElement("span");
-                label.textContent = item.name;
-
-                anchor.appendChild(label);
-                li.appendChild(anchor);
-                fragment.appendChild(li);
+                        if (element) {
+                            mobileFragment.appendChild(element);
+                        }
+                    }
+                });
             });
 
-            if (fragment.childNodes.length) {
-                container.replaceChildren(fragment);
+            if (desktop && desktopFragment.childNodes.length) {
+                desktop.replaceChildren(desktopFragment);
             }
 
-        } catch (error) {
-            log("Ecosystem", "Keeping existing HTML", error);
+            if (mobile && mobileFragment.childNodes.length) {
+                mobile.replaceChildren(mobileFragment);
+            }
         }
-    }
 
-    /* ========================================================
-       11. SOCIAL ICONS
-       Target: #header .haproven-sosal-links
-    ======================================================== */
+        async function loadNavigation() {
+            if (!$("#header-links") && !$("#mobile-sidebar")) {
+                return;
+            }
 
-    async function loadSocial() {
-        const containers =
-            $$("#header .haproven-sosal-links");
+            try {
+                const data = await getData("navigation");
+                renderNavigation(data);
+            } catch (error) {
+                log("Navigation", "Keeping existing HTML", error);
+            }
+        }
 
-        if (!containers.length) return;
+        /* ========================================================
+           10. HAPROVEN ECOSYSTEM
+           Target: #by-haproven
+        ======================================================== */
 
-        try {
-            const data = await getData("hub");
+        async function loadEcosystem() {
+            const container = $("#by-haproven");
 
-            if (!Array.isArray(data.social_links)) return;
+            if (!container) return;
 
-            containers.forEach(container => {
+            try {
+                const data = await getData("hub");
+                const items = data["hub-menu"];
+
+                if (!Array.isArray(items)) return;
+
                 const fragment =
                     document.createDocumentFragment();
 
-                const isList = container.tagName === "UL";
+                items.forEach(item => {
+                    if (!item?.name || !item?.url) return;
 
-                data.social_links.forEach(item => {
-                    if (
-                        !item ||
-                        item.is_active === false ||
-                        !item.platform ||
-                        !item.url ||
-                        !item.icon
-                    ) return;
-
-                    const url = safeURL(item.url);
-
-                    if (!url || url === "#") return;
-
+                    const li = document.createElement("li");
                     const anchor = document.createElement("a");
 
-                    anchor.href = url;
-                    anchor.target = "_blank";
-                    anchor.rel = "noopener noreferrer";
-                    anchor.className = "social-link-item";
-                    anchor.title = item.platform;
+                    if (!setLink(anchor, item.url)) return;
 
-                    anchor.setAttribute(
-                        "aria-label",
-                        item.platform
-                    );
+                    anchor.className = "member-box";
 
-                    const socialIcon = icon(item.icon);
+                    const imageURL = safeURL(item.img);
 
-                    if (item.color) {
-                        socialIcon.style.color = item.color;
+                    if (imageURL && imageURL !== "#") {
+                        const image = document.createElement("img");
 
-                        anchor.style.setProperty(
-                            "--icon-color",
-                            item.color
-                        );
+                        image.src = imageURL;
+                        image.alt = item.name;
+                        image.loading = "lazy";
+
+                        anchor.appendChild(image);
                     }
 
-                    anchor.appendChild(socialIcon);
+                    const label = document.createElement("span");
+                    label.textContent = item.name;
 
-                    if (isList) {
-                        const li = document.createElement("li");
-
-                        li.appendChild(anchor);
-                        fragment.appendChild(li);
-                    } else {
-                        fragment.appendChild(anchor);
-                    }
+                    anchor.appendChild(label);
+                    li.appendChild(anchor);
+                    fragment.appendChild(li);
                 });
 
                 if (fragment.childNodes.length) {
                     container.replaceChildren(fragment);
                 }
-            });
 
-        } catch (error) {
-            log("Social", "Keeping existing HTML", error);
+            } catch (error) {
+                log("Ecosystem", "Keeping existing HTML", error);
+            }
         }
-    }
 
-    /* ========================================================
-       12. LIVE TEXT
-    ======================================================== */
+        /* ========================================================
+           11. SOCIAL ICONS
+           Target: #header .haproven-sosal-links
+        ======================================================== */
 
-    async function loadLiveText() {
-        const element = $("#live-text");
+        async function loadSocial() {
+            const containers =
+                $$("#header .haproven-sosal-links");
 
-        if (!element) return;
+            if (!containers.length) return;
 
-        try {
-            const data = await getData("hub");
+            try {
+                const data = await getData("hub");
 
-            if (typeof data.liveText === "string") {
-                element.textContent = data.liveText;
+                if (!Array.isArray(data.social_links)) return;
+
+                containers.forEach(container => {
+                    const fragment =
+                        document.createDocumentFragment();
+
+                    const isList = container.tagName === "UL";
+
+                    data.social_links.forEach(item => {
+                        if (
+                            !item ||
+                            item.is_active === false ||
+                            !item.platform ||
+                            !item.url ||
+                            !item.icon
+                        ) return;
+
+                        const url = safeURL(item.url);
+
+                        if (!url || url === "#") return;
+
+                        const anchor = document.createElement("a");
+
+                        anchor.href = url;
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+                        anchor.className = "social-link-item";
+                        anchor.title = item.platform;
+
+                        anchor.setAttribute(
+                            "aria-label",
+                            item.platform
+                        );
+
+                        const socialIcon = icon(item.icon);
+
+                        if (item.color) {
+                            socialIcon.style.color = item.color;
+
+                            anchor.style.setProperty(
+                                "--icon-color",
+                                item.color
+                            );
+                        }
+
+                        anchor.appendChild(socialIcon);
+
+                        if (isList) {
+                            const li = document.createElement("li");
+
+                            li.appendChild(anchor);
+                            fragment.appendChild(li);
+                        } else {
+                            fragment.appendChild(anchor);
+                        }
+                    });
+
+                    if (fragment.childNodes.length) {
+                        container.replaceChildren(fragment);
+                    }
+                });
+
+            } catch (error) {
+                log("Social", "Keeping existing HTML", error);
+            }
+        }
+
+        /* ========================================================
+           12. LIVE TEXT
+        ======================================================== */
+
+        async function loadLiveText() {
+            const element = $("#live-text");
+
+            if (!element) return;
+
+            try {
+                const data = await getData("hub");
+
+                if (typeof data.liveText === "string") {
+                    element.textContent = data.liveText;
+                }
+
+            } catch (error) {
+                log("LiveText", "Unable to load", error);
+            }
+        }
+
+        /* ========================================================
+           13. THEME
+        ======================================================== */
+
+        function preferredTheme() {
+            const saved = readStorage(CONFIG.storage.theme);
+
+            if (saved === "dark" || saved === "light") {
+                return saved;
             }
 
-        } catch (error) {
-            log("LiveText", "Unable to load", error);
-        }
-    }
-
-    /* ========================================================
-       13. THEME
-    ======================================================== */
-
-    function preferredTheme() {
-        const saved = readStorage(CONFIG.storage.theme);
-
-        if (saved === "dark" || saved === "light") {
-            return saved;
+            return window.matchMedia?.(
+                "(prefers-color-scheme: dark)"
+            ).matches ? "dark" : "light";
         }
 
-        return window.matchMedia?.(
-            "(prefers-color-scheme: dark)"
-        ).matches ? "dark" : "light";
-    }
+        function updateThemeButton() {
+            const button = $("#theme-toggle");
 
-    function updateThemeButton() {
-        const button = $("#theme-toggle");
+            if (!button) return;
 
-        if (!button) return;
+            const dark =
+                document.body.classList.contains("dark-mode");
 
-        const dark =
-            document.body.classList.contains("dark-mode");
+            const sun = $(".sun", button);
+            const moon = $(".moon", button);
 
-        const sun = $(".sun", button);
-        const moon = $(".moon", button);
+            if (sun) {
+                sun.style.display = dark ? "none" : "inline";
+            }
 
-        if (sun) {
-            sun.style.display = dark ? "none" : "inline";
+            if (moon) {
+                moon.style.display = dark ? "inline" : "none";
+            }
         }
 
-        if (moon) {
-            moon.style.display = dark ? "inline" : "none";
-        }
-    }
+        function setTheme(mode, save = true) {
+            const dark = mode === "dark";
 
-    function setTheme(mode, save = true) {
-        const dark = mode === "dark";
+            document.body.classList.toggle("dark-mode", dark);
+            document.documentElement.classList.toggle("dark", dark);
 
-        document.body.classList.toggle("dark-mode", dark);
-        document.documentElement.classList.toggle("dark", dark);
+            document.documentElement.dataset.theme =
+                dark ? "dark" : "light";
 
-        document.documentElement.dataset.theme =
-            dark ? "dark" : "light";
-
-        if (save) {
-            saveStorage(
-                CONFIG.storage.theme,
-                dark ? "dark" : "light"
-            );
-        }
-
-        updateThemeButton();
-    }
-
-    function toggleTheme() {
-        setTheme(
-            document.body.classList.contains("dark-mode")
-                ? "light"
-                : "dark"
-        );
-    }
-
-    /* ========================================================
-       14. LANGUAGE
-    ======================================================== */
-
-    function applyLanguage(root = document) {
-        const elements = [];
-
-        if (
-            root instanceof Element &&
-            root.matches("[data-hi]")
-        ) {
-            elements.push(root);
-        }
-
-        root.querySelectorAll?.("[data-hi]").forEach(element => {
-            elements.push(element);
-        });
-
-        elements.forEach(element => {
-            if (!englishText.has(element)) {
-                englishText.set(
-                    element,
-                    element.getAttribute("data-en") ??
-                    element.textContent
+            if (save) {
+                saveStorage(
+                    CONFIG.storage.theme,
+                    dark ? "dark" : "light"
                 );
             }
 
-            element.textContent = state.language === "hi"
-                ? element.getAttribute("data-hi") || ""
-                : englishText.get(element);
-        });
-
-        document.documentElement.lang = state.language;
-
-        $$("#langBtn").forEach(button => {
-            button.textContent = state.language === "hi"
-                ? "Eng."
-                : "हिंदी";
-        });
-    }
-
-    function toggleLanguage() {
-        state.language =
-            state.language === "hi" ? "en" : "hi";
-
-        saveStorage(
-            CONFIG.storage.language,
-            state.language
-        );
-
-        stopAudio();
-        applyLanguage();
-    }
-
-    /* ========================================================
-       15. PAGE AUDIO READER
-    ======================================================== */
-
-    function audioSupported() {
-        return (
-            "speechSynthesis" in window &&
-            "SpeechSynthesisUtterance" in window
-        );
-    }
-
-    function chooseVoice() {
-        const voices = speechSynthesis.getVoices();
-
-        const preferred = state.language === "hi"
-            ? "hi-IN"
-            : "en-IN";
-
-        return (
-            voices.find(v => v.lang === preferred) ||
-            voices.find(v =>
-                v.lang.startsWith(state.language)
-            ) ||
-            voices.find(v => v.lang.startsWith("en")) ||
-            voices[0] ||
-            null
-        );
-    }
-
-    function updateAudioButton() {
-        const button = $("#main-audio-button");
-
-        if (!button) return;
-
-        const playing = state.audio.active;
-
-        const iconElement = $("i", button);
-        const label = $("span", button);
-
-        if (iconElement) {
-            iconElement.className = playing
-                ? "fa-solid fa-stop"
-                : "fa-solid fa-volume-low";
+            updateThemeButton();
         }
 
-        if (label) {
-            label.textContent = playing ? "Stop" : "Audio";
+        function toggleTheme() {
+            setTheme(
+                document.body.classList.contains("dark-mode")
+                    ? "light"
+                    : "dark"
+            );
         }
 
-        button.classList.toggle("audio-playing", playing);
+        /* ========================================================
+           14. LANGUAGE
+        ======================================================== */
 
-        button.setAttribute(
-            "aria-label",
-            playing ? "Stop audio" : "Read page"
-        );
-    }
+        function applyLanguage(root = document) {
+            const elements = [];
 
-    function splitText(text, maxLength) {
-        const sentences =
-            text.match(/[^.!?।]+[.!?।]*/g) || [text];
+            if (
+                root instanceof Element &&
+                root.matches("[data-hi]")
+            ) {
+                elements.push(root);
+            }
 
-        const chunks = [];
-        let current = "";
-
-        sentences.forEach(sentence => {
-            const words = sentence.trim().split(/\s+/);
-
-            words.forEach(word => {
-                if (!word) return;
-
-                if (
-                    (current + " " + word).trim().length >
-                    maxLength
-                ) {
-                    if (current) {
-                        chunks.push(current.trim());
-                    }
-
-                    current = word;
-                } else {
-                    current += (current ? " " : "") + word;
-                }
+            root.querySelectorAll?.("[data-hi]").forEach(element => {
+                elements.push(element);
             });
-        });
 
-        if (current.trim()) {
-            chunks.push(current.trim());
+            elements.forEach(element => {
+                if (!englishText.has(element)) {
+                    englishText.set(
+                        element,
+                        element.getAttribute("data-en") ??
+                        element.textContent
+                    );
+                }
+
+                element.textContent = state.language === "hi"
+                    ? element.getAttribute("data-hi") || ""
+                    : englishText.get(element);
+            });
+
+            document.documentElement.lang = state.language;
+
+            $$("#langBtn").forEach(button => {
+                button.textContent = state.language === "hi"
+                    ? "Eng."
+                    : "हिंदी";
+            });
         }
 
-        return chunks;
-    }
+        function toggleLanguage() {
+            state.language =
+                state.language === "hi" ? "en" : "hi";
 
-    function stopAudio() {
-        state.audio.token++;
-        state.audio.active = false;
-        state.audio.chunks = [];
-        state.audio.index = 0;
+            saveStorage(
+                CONFIG.storage.language,
+                state.language
+            );
 
-        if (audioSupported()) {
-            speechSynthesis.cancel();
-        }
-
-        updateAudioButton();
-    }
-
-    function speakNext(token) {
-        if (
-            !state.audio.active ||
-            token !== state.audio.token
-        ) return;
-
-        if (state.audio.index >= state.audio.chunks.length) {
             stopAudio();
-            return;
+            applyLanguage();
         }
 
-        const text =
-            state.audio.chunks[state.audio.index++];
+        /* ========================================================
+           15. PAGE AUDIO READER
+        ======================================================== */
 
-        const speech =
-            new SpeechSynthesisUtterance(text);
-
-        const voice = chooseVoice();
-
-        speech.lang =
-            state.language === "hi" ? "hi-IN" : "en-IN";
-
-        if (voice) {
-            speech.voice = voice;
-            speech.lang = voice.lang;
+        function audioSupported() {
+            return (
+                "speechSynthesis" in window &&
+                "SpeechSynthesisUtterance" in window
+            );
         }
 
-        speech.rate = CONFIG.audio.rate;
-        speech.pitch = CONFIG.audio.pitch;
-        speech.volume = CONFIG.audio.volume;
+        function chooseVoice() {
+            const voices = speechSynthesis.getVoices();
 
-        speech.onend = () => speakNext(token);
+            const preferred = state.language === "hi"
+                ? "hi-IN"
+                : "en-IN";
 
-        speech.onerror = event => {
-            if (token !== state.audio.token) return;
+            return (
+                voices.find(v => v.lang === preferred) ||
+                voices.find(v =>
+                    v.lang.startsWith(state.language)
+                ) ||
+                voices.find(v => v.lang.startsWith("en")) ||
+                voices[0] ||
+                null
+            );
+        }
 
-            log("Audio", `Speech error: ${event.error}`);
+        function updateAudioButton() {
+            const button = $("#main-audio-button");
+
+            if (!button) return;
+
+            const playing = state.audio.active;
+
+            const iconElement = $("i", button);
+            const label = $("span", button);
+
+            if (iconElement) {
+                iconElement.className = playing
+                    ? "fa-solid fa-stop"
+                    : "fa-solid fa-volume-low";
+            }
+
+            if (label) {
+                label.textContent = playing ? "Stop" : "Audio";
+            }
+
+            button.classList.toggle("audio-playing", playing);
+
+            button.setAttribute(
+                "aria-label",
+                playing ? "Stop audio" : "Read page"
+            );
+        }
+
+        function splitText(text, maxLength) {
+            const sentences =
+                text.match(/[^.!?।]+[.!?।]*/g) || [text];
+
+            const chunks = [];
+            let current = "";
+
+            sentences.forEach(sentence => {
+                const words = sentence.trim().split(/\s+/);
+
+                words.forEach(word => {
+                    if (!word) return;
+
+                    if (
+                        (current + " " + word).trim().length >
+                        maxLength
+                    ) {
+                        if (current) {
+                            chunks.push(current.trim());
+                        }
+
+                        current = word;
+                    } else {
+                        current += (current ? " " : "") + word;
+                    }
+                });
+            });
+
+            if (current.trim()) {
+                chunks.push(current.trim());
+            }
+
+            return chunks;
+        }
+
+        function stopAudio() {
+            state.audio.token++;
+            state.audio.active = false;
+            state.audio.chunks = [];
+            state.audio.index = 0;
+
+            if (audioSupported()) {
+                speechSynthesis.cancel();
+            }
+
+            updateAudioButton();
+        }
+
+        function speakNext(token) {
+            if (
+                !state.audio.active ||
+                token !== state.audio.token
+            ) return;
+
+            if (state.audio.index >= state.audio.chunks.length) {
+                stopAudio();
+                return;
+            }
+
+            const text =
+                state.audio.chunks[state.audio.index++];
+
+            const speech =
+                new SpeechSynthesisUtterance(text);
+
+            const voice = chooseVoice();
+
+            speech.lang =
+                state.language === "hi" ? "hi-IN" : "en-IN";
+
+            if (voice) {
+                speech.voice = voice;
+                speech.lang = voice.lang;
+            }
+
+            speech.rate = CONFIG.audio.rate;
+            speech.pitch = CONFIG.audio.pitch;
+            speech.volume = CONFIG.audio.volume;
+
+            speech.onend = () => speakNext(token);
+
+            speech.onerror = event => {
+                if (token !== state.audio.token) return;
+
+                log("Audio", `Speech error: ${event.error}`);
+                stopAudio();
+            };
+
+            speechSynthesis.speak(speech);
+        }
+
+        function toggleAudio() {
+            if (!audioSupported()) {
+                log("Audio", "Speech synthesis not supported");
+                return;
+            }
+
+            if (state.audio.active) {
+                stopAudio();
+                return;
+            }
+
+            const main = $(CONFIG.audio.selector);
+
+            if (!main) {
+                log("Audio", "Main content not found");
+                return;
+            }
+
+            const text = (
+                main.innerText ||
+                main.textContent ||
+                ""
+            ).replace(/\s+/g, " ").trim();
+
+            if (!text) {
+                log("Audio", "No readable text found");
+                return;
+            }
+
             stopAudio();
-        };
 
-        speechSynthesis.speak(speech);
-    }
+            state.audio.chunks = splitText(
+                text,
+                CONFIG.audio.chunkLength
+            );
 
-    function toggleAudio() {
-        if (!audioSupported()) {
-            log("Audio", "Speech synthesis not supported");
-            return;
+            state.audio.index = 0;
+            state.audio.active = true;
+
+            const token = state.audio.token;
+
+            updateAudioButton();
+            speakNext(token);
         }
 
-        if (state.audio.active) {
-            stopAudio();
-            return;
-        }
+        /* ========================================================
+           16. ANIMATED BRAND LOGO
+        ======================================================== */
 
-        const main = $(CONFIG.audio.selector);
+        function injectBrandCSS() {
+            if ($("#haproven-brand-style")) return;
 
-        if (!main) {
-            log("Audio", "Main content not found");
-            return;
-        }
+            const style = document.createElement("style");
 
-        const text = (
-            main.innerText ||
-            main.textContent ||
-            ""
-        ).replace(/\s+/g, " ").trim();
+            style.id = "haproven-brand-style";
 
-        if (!text) {
-            log("Audio", "No readable text found");
-            return;
-        }
-
-        stopAudio();
-
-        state.audio.chunks = splitText(
-            text,
-            CONFIG.audio.chunkLength
-        );
-
-        state.audio.index = 0;
-        state.audio.active = true;
-
-        const token = state.audio.token;
-
-        updateAudioButton();
-        speakNext(token);
-    }
-
-    /* ========================================================
-       16. ANIMATED BRAND LOGO
-    ======================================================== */
-
-    function injectBrandCSS() {
-        if ($("#haproven-brand-style")) return;
-
-        const style = document.createElement("style");
-
-        style.id = "haproven-brand-style";
-
-        style.textContent = `
+            style.textContent = `
             .haproven-brand {
                 display:flex;
                 align-items:center;
@@ -2847,49 +2856,49 @@
             }
         `;
 
-        document.head.appendChild(style);
-    }
+            document.head.appendChild(style);
+        }
 
-    function initBrand() {
-        const brands = $$("#header .haproven-brand");
+        function initBrand() {
+            const brands = $$("#header .haproven-brand");
 
-        if (!brands.length) return;
+            if (!brands.length) return;
 
-        injectBrandCSS();
+            injectBrandCSS();
 
-        brands.forEach(element => {
-            if (element.dataset.brandReady === "true") {
-                return;
-            }
+            brands.forEach(element => {
+                if (element.dataset.brandReady === "true") {
+                    return;
+                }
 
-            const fullName =
-                element.dataset.name || "Haproven";
+                const fullName =
+                    element.dataset.name || "Haproven";
 
-            const parts =
-                fullName.split(/\s+by\s+/i);
+                const parts =
+                    fullName.split(/\s+by\s+/i);
 
-            const name =
-                parts[0]?.trim() || "Haproven";
+                const name =
+                    parts[0]?.trim() || "Haproven";
 
-            const by =
-                parts.slice(1).join(" by ").trim();
+                const by =
+                    parts.slice(1).join(" by ").trim();
 
-            const symbol =
-                document.createElement("div");
+                const symbol =
+                    document.createElement("div");
 
-            symbol.className = "haproven-icon";
+                symbol.className = "haproven-icon";
 
-            const shadow =
-                document.createElement("div");
+                const shadow =
+                    document.createElement("div");
 
-            shadow.className = "shadow-layer";
+                shadow.className = "shadow-layer";
 
-            const bookmark =
-                document.createElement("div");
+                const bookmark =
+                    document.createElement("div");
 
-            bookmark.className = "main-bookmark";
+                bookmark.className = "main-bookmark";
 
-            bookmark.innerHTML = `
+                bookmark.innerHTML = `
                 <svg viewBox="0 0 100 100" aria-hidden="true">
                     <path class="path-line"
                         d="M10 0 L10 70 A10 10 0 0 0 30 70
@@ -2899,615 +2908,610 @@
                 </svg>
             `;
 
-            symbol.append(shadow, bookmark);
+                symbol.append(shadow, bookmark);
 
-            const bar =
-                document.createElement("div");
+                const bar =
+                    document.createElement("div");
 
-            bar.className = "brand-bar";
+                bar.className = "brand-bar";
 
-            const text =
-                document.createElement("span");
+                const text =
+                    document.createElement("span");
 
-            text.className = "brand-text";
+                text.className = "brand-text";
 
-            const strong =
-                document.createElement("strong");
+                const strong =
+                    document.createElement("strong");
 
-            strong.textContent = name;
+                strong.textContent = name;
 
-            text.appendChild(strong);
+                text.appendChild(strong);
 
-            if (by) {
-                const small =
-                    document.createElement("small");
+                if (by) {
+                    const small =
+                        document.createElement("small");
 
-                small.textContent = `by ${by}`;
+                    small.textContent = `by ${by}`;
 
-                text.appendChild(small);
-            }
+                    text.appendChild(small);
+                }
 
-            bar.appendChild(text);
+                bar.appendChild(text);
 
-            element.replaceChildren(symbol, bar);
+                element.replaceChildren(symbol, bar);
 
-            element.dataset.brandReady = "true";
-        });
-    }
-
-    /* ========================================================
-       17. MENU CONTROLS
-    ======================================================== */
-
-    function closeAppsMenu() {
-        $("#teamDropdown")?.classList.remove("active");
-
-        const button = $("#dot6menu");
-
-        button?.classList.remove("active");
-
-        button?.setAttribute("aria-expanded", "false");
-    }
-
-    function closeMobileMenu() {
-        $("#navbar-mobile")?.classList.remove("show");
-
-        const button = $("#mobile-menu-toggle");
-
-        button?.classList.remove("active");
-
-        button?.setAttribute("aria-expanded", "false");
-
-        document.body.style.overflow = "";
-    }
-
-    function closeMenus() {
-        closeAppsMenu();
-        closeMobileMenu();
-    }
-
-    /* ========================================================
-       18. HEADER EVENTS
-       Rebind safely when header is replaced.
-    ======================================================== */
-
-    function bindEvents(header) {
-        state.controller?.abort();
-
-        const controller = new AbortController();
-
-        state.controller = controller;
-
-        const { signal } = controller;
-
-        const appsButton = $("#dot6menu", header);
-        const appsMenu = $("#teamDropdown", header);
-
-        const mobileButton =
-            $("#mobile-menu-toggle", header);
-
-        const mobileMenu =
-            $("#navbar-mobile", header);
-
-        /* SIX DOT MENU */
-
-        appsButton?.addEventListener("click", event => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            const open =
-                !appsMenu?.classList.contains("active");
-
-            closeMobileMenu();
-
-            appsMenu?.classList.toggle("active", open);
-
-            appsButton.classList.toggle("active", open);
-
-            appsButton.setAttribute(
-                "aria-expanded",
-                String(open)
-            );
-
-        }, { signal });
-
-        /* MOBILE MENU */
-
-        function toggleMobileMenu() {
-            if (!mobileMenu) return;
-
-            const open =
-                !mobileMenu.classList.contains("show");
-
-            closeAppsMenu();
-
-            mobileMenu.classList.toggle("show", open);
-
-            mobileButton?.classList.toggle("active", open);
-
-            mobileButton?.setAttribute(
-                "aria-expanded",
-                String(open)
-            );
-
-            document.body.style.overflow =
-                open ? "hidden" : "";
+                element.dataset.brandReady = "true";
+            });
         }
 
-        if (mobileButton) {
-            mobileButton.setAttribute("role", "button");
-            mobileButton.setAttribute("tabindex", "0");
-            mobileButton.setAttribute("aria-expanded", "false");
+        /* ========================================================
+           17. MENU CONTROLS
+        ======================================================== */
 
-            mobileButton.addEventListener(
+        function closeAppsMenu() {
+            $("#teamDropdown")?.classList.remove("active");
+
+            const button = $("#dot6menu");
+
+            button?.classList.remove("active");
+
+            button?.setAttribute("aria-expanded", "false");
+        }
+
+        function closeMobileMenu() {
+            $("#navbar-mobile")?.classList.remove("show");
+
+            const button = $("#mobile-menu-toggle");
+
+            button?.classList.remove("active");
+
+            button?.setAttribute("aria-expanded", "false");
+
+            document.body.style.overflow = "";
+        }
+
+        function closeMenus() {
+            closeAppsMenu();
+            closeMobileMenu();
+        }
+
+        /* ========================================================
+           18. HEADER EVENTS
+           Rebind safely when header is replaced.
+        ======================================================== */
+
+        function bindEvents(header) {
+            state.controller?.abort();
+
+            const controller = new AbortController();
+
+            state.controller = controller;
+
+            const { signal } = controller;
+
+            const appsButton = $("#dot6menu", header);
+            const appsMenu = $("#teamDropdown", header);
+
+            const mobileButton =
+                $("#mobile-menu-toggle", header);
+
+            const mobileMenu =
+                $("#navbar-mobile", header);
+
+            /* SIX DOT MENU */
+
+            appsButton?.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const open =
+                    !appsMenu?.classList.contains("active");
+
+                closeMobileMenu();
+
+                appsMenu?.classList.toggle("active", open);
+
+                appsButton.classList.toggle("active", open);
+
+                appsButton.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+            }, { signal });
+
+            /* MOBILE MENU */
+
+            function toggleMobileMenu() {
+                if (!mobileMenu) return;
+
+                const open =
+                    !mobileMenu.classList.contains("show");
+
+                closeAppsMenu();
+
+                mobileMenu.classList.toggle("show", open);
+
+                mobileButton?.classList.toggle("active", open);
+
+                mobileButton?.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+                document.body.style.overflow =
+                    open ? "hidden" : "";
+            }
+
+            if (mobileButton) {
+                mobileButton.setAttribute("role", "button");
+                mobileButton.setAttribute("tabindex", "0");
+                mobileButton.setAttribute("aria-expanded", "false");
+
+                mobileButton.addEventListener(
+                    "click",
+                    toggleMobileMenu,
+                    { signal }
+                );
+
+                mobileButton.addEventListener("keydown", event => {
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+                        event.preventDefault();
+                        toggleMobileMenu();
+                    }
+                }, { signal });
+            }
+
+            /* DROPDOWN NAVIGATION */
+
+            header.addEventListener("click", event => {
+                const trigger =
+                    event.target.closest(".dropdown-toggle");
+
+                if (!trigger || !header.contains(trigger)) return;
+
+                const parent = trigger.closest(".dropdown");
+
+                const submenu =
+                    parent?.querySelector(".dropdown-menu");
+
+                if (!submenu) return;
+
+                event.preventDefault();
+
+                const open =
+                    !parent.classList.contains("open");
+
+                parent.classList.toggle("open", open);
+
+                trigger.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+            }, { signal });
+
+            /* MOBILE LINK CLICK */
+
+            mobileMenu?.addEventListener("click", event => {
+                const link = event.target.closest("a");
+
+                if (
+                    link &&
+                    !link.classList.contains("dropdown-toggle")
+                ) {
+                    closeMobileMenu();
+                }
+            }, { signal });
+
+            /* OUTSIDE CLICK */
+
+            document.addEventListener("click", event => {
+                const target = event.target;
+
+                if (
+                    appsButton &&
+                    appsMenu &&
+                    !appsButton.contains(target) &&
+                    !appsMenu.contains(target)
+                ) {
+                    closeAppsMenu();
+                }
+
+                if (
+                    mobileButton &&
+                    mobileMenu &&
+                    !mobileButton.contains(target) &&
+                    !mobileMenu.contains(target)
+                ) {
+                    closeMobileMenu();
+                }
+
+            }, { signal });
+
+            /* ESCAPE */
+
+            document.addEventListener("keydown", event => {
+                if (event.key !== "Escape") return;
+
+                closeMenus();
+
+                $$(".dropdown.open", header).forEach(item => {
+                    item.classList.remove("open");
+
+                    $(".dropdown-toggle", item)
+                        ?.setAttribute("aria-expanded", "false");
+                });
+
+            }, { signal });
+
+            /* RESIZE */
+
+            window.addEventListener("resize", () => {
+                if (
+                    window.innerWidth >
+                    CONFIG.mobileBreakpoint
+                ) {
+                    closeMobileMenu();
+                }
+            }, { signal });
+
+            /* THEME */
+
+            $("#theme-toggle", header)?.addEventListener(
                 "click",
-                toggleMobileMenu,
+                event => {
+                    event.preventDefault();
+                    toggleTheme();
+                },
                 { signal }
             );
 
-            mobileButton.addEventListener("keydown", event => {
-                if (
-                    event.key === "Enter" ||
-                    event.key === " "
-                ) {
+            /* LANGUAGE */
+
+            const languageAction =
+                $("#langBtn", header)?.closest(".action-box");
+
+            if (languageAction) {
+                languageAction.removeAttribute("onclick");
+
+                languageAction.addEventListener("click", event => {
                     event.preventDefault();
-                    toggleMobileMenu();
-                }
-            }, { signal });
-        }
+                    toggleLanguage();
+                }, { signal });
+            }
 
-        /* DROPDOWN NAVIGATION */
+            /* AUDIO */
 
-        header.addEventListener("click", event => {
-            const trigger =
-                event.target.closest(".dropdown-toggle");
-
-            if (!trigger || !header.contains(trigger)) return;
-
-            const parent = trigger.closest(".dropdown");
-
-            const submenu =
-                parent?.querySelector(".dropdown-menu");
-
-            if (!submenu) return;
-
-            event.preventDefault();
-
-            const open =
-                !parent.classList.contains("open");
-
-            parent.classList.toggle("open", open);
-
-            trigger.setAttribute(
-                "aria-expanded",
-                String(open)
+            $("#main-audio-button", header)?.addEventListener(
+                "click",
+                event => {
+                    event.preventDefault();
+                    toggleAudio();
+                },
+                { signal }
             );
 
-        }, { signal });
+            /* LOGIN */
 
-        /* MOBILE LINK CLICK */
+            $("#login-action", header)?.addEventListener(
+                "click",
+                event => {
+                    const href =
+                        event.currentTarget.getAttribute("href");
 
-        mobileMenu?.addEventListener("click", event => {
-            const link = event.target.closest("a");
+                    if (!href || href === "#") {
+                        event.preventDefault();
 
-            if (
-                link &&
-                !link.classList.contains("dropdown-toggle")
-            ) {
-                closeMobileMenu();
-            }
-        }, { signal });
+                        log(
+                            "Login",
+                            "Configure the login URL in header HTML"
+                        );
+                    }
+                },
+                { signal }
+            );
 
-        /* OUTSIDE CLICK */
-
-        document.addEventListener("click", event => {
-            const target = event.target;
-
-            if (
-                appsButton &&
-                appsMenu &&
-                !appsButton.contains(target) &&
-                !appsMenu.contains(target)
-            ) {
-                closeAppsMenu();
-            }
-
-            if (
-                mobileButton &&
-                mobileMenu &&
-                !mobileButton.contains(target) &&
-                !mobileMenu.contains(target)
-            ) {
-                closeMobileMenu();
-            }
-
-        }, { signal });
-
-        /* ESCAPE */
-
-        document.addEventListener("keydown", event => {
-            if (event.key !== "Escape") return;
-
-            closeMenus();
-
-            $$(".dropdown.open", header).forEach(item => {
-                item.classList.remove("open");
-
-                $(".dropdown-toggle", item)
-                    ?.setAttribute("aria-expanded", "false");
-            });
-
-        }, { signal });
-
-        /* RESIZE */
-
-        window.addEventListener("resize", () => {
-            if (
-                window.innerWidth >
-                CONFIG.mobileBreakpoint
-            ) {
-                closeMobileMenu();
-            }
-        }, { signal });
-
-        /* THEME */
-
-        $("#theme-toggle", header)?.addEventListener(
-            "click",
-            event => {
-                event.preventDefault();
-                toggleTheme();
-            },
-            { signal }
-        );
-
-        /* LANGUAGE */
-
-        const languageAction =
-            $("#langBtn", header)?.closest(".action-box");
-
-        if (languageAction) {
-            languageAction.removeAttribute("onclick");
-
-            languageAction.addEventListener("click", event => {
-                event.preventDefault();
-                toggleLanguage();
-            }, { signal });
+            log("Events", "Header events bound");
         }
 
-        /* AUDIO */
+        /* ========================================================
+           19. HEADER SCROLL
+        ======================================================== */
 
-        $("#main-audio-button", header)?.addEventListener(
-            "click",
-            event => {
-                event.preventDefault();
-                toggleAudio();
-            },
-            { signal }
-        );
+        function handleScroll() {
+            if (!CONFIG.hideOnScroll) return;
 
-        /* LOGIN */
+            const header = $("#header");
 
-        $("#login-action", header)?.addEventListener(
-            "click",
-            event => {
-                const href =
-                    event.currentTarget.getAttribute("href");
+            if (!header) return;
 
-                if (!href || href === "#") {
-                    event.preventDefault();
+            const current =
+                Math.max(0, window.scrollY || 0);
 
+            if (
+                current > state.lastScroll &&
+                current > CONFIG.scrollThreshold
+            ) {
+                header.classList.add("hide");
+
+            } else if (
+                current < state.lastScroll ||
+                current <= 10
+            ) {
+                header.classList.remove("hide");
+            }
+
+            state.lastScroll = current;
+        }
+
+        /* ========================================================
+           20. INITIALIZE
+           Works with normal HTML and dynamic components.
+        ======================================================== */
+
+        function init() {
+            const header = $("#header");
+
+            if (!header) {
+                log("Init", "Header not found. Waiting for component.");
+                return false;
+            }
+
+            if (state.header !== header) {
+                state.controller?.abort();
+
+                state.header = header;
+
+                bindEvents(header);
+
+                log("Init", "New header detected");
+            }
+
+            initBrand();
+
+            updateThemeButton();
+            updateAudioButton();
+
+            applyLanguage(header);
+
+            // Independent loaders
+            loadNavigation();
+            loadEcosystem();
+            loadSocial();
+            loadLiveText();
+
+            handleScroll();
+
+            return true;
+        }
+
+        /* ========================================================
+           21. REFRESH / RELOAD
+        ======================================================== */
+
+        async function reload(type = "all") {
+            const valid = [
+                "all",
+                "navigation",
+                "hub"
+            ];
+
+            if (!valid.includes(type)) {
+                log("Reload", `Unknown type: ${type}`);
+                return;
+            }
+
+            const tasks = [];
+
+            if (
+                type === "all" ||
+                type === "navigation"
+            ) {
+                state.data.navigation = null;
+
+                tasks.push(
+                    getData("navigation", true)
+                        .then(data => renderNavigation(data))
+                );
+            }
+
+            if (
+                type === "all" ||
+                type === "hub"
+            ) {
+                state.data.hub = null;
+
+                tasks.push(
+                    getData("hub", true).then(() =>
+                        Promise.all([
+                            loadEcosystem(),
+                            loadSocial(),
+                            loadLiveText()
+                        ])
+                    )
+                );
+            }
+
+            const results =
+                await Promise.allSettled(tasks);
+
+            results.forEach((result, index) => {
+                if (result.status === "rejected") {
                     log(
-                        "Login",
-                        "Configure the login URL in header HTML"
+                        "Reload",
+                        `Task ${index + 1} failed`,
+                        result.reason
                     );
                 }
+            });
+
+            return results;
+        }
+
+        /* ========================================================
+           22. PUBLIC API
+        ======================================================== */
+
+        const API = {
+            version: "7.1",
+            config: CONFIG,
+
+            init,
+            reload,
+            report,
+
+            navigation: loadNavigation,
+            ecosystem: loadEcosystem,
+            social: loadSocial,
+            liveText: loadLiveText,
+
+            theme: {
+                set: setTheme,
+                toggle: toggleTheme
             },
-            { signal }
-        );
 
-        log("Events", "Header events bound");
-    }
+            language: {
+                toggle: toggleLanguage,
+                apply: applyLanguage
+            },
 
-    /* ========================================================
-       19. HEADER SCROLL
-    ======================================================== */
+            audio: {
+                toggle: toggleAudio,
+                stop: stopAudio
+            },
 
-    function handleScroll() {
-        if (!CONFIG.hideOnScroll) return;
+            menus: {
+                close: closeMenus
+            },
 
-        const header = $("#header");
+            logo: initBrand
+        };
 
-        if (!header) return;
+        window.HaprovenHeader = API;
 
-        const current =
-            Math.max(0, window.scrollY || 0);
+        /* COMPATIBILITY FUNCTIONS */
 
-        if (
-            current > state.lastScroll &&
-            current > CONFIG.scrollThreshold
-        ) {
-            header.classList.add("hide");
+        window.initHeader = init;
+        window.loadHeaderNavigation = loadNavigation;
+        window.loadByHaproven = loadEcosystem;
+        window.loadHeaderSocialLinks = loadSocial;
+        window.loadLiveText = loadLiveText;
 
-        } else if (
-            current < state.lastScroll ||
-            current <= 10
-        ) {
-            header.classList.remove("hide");
-        }
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+        window.toggleTheme = toggleTheme;
+        window.setTheme = setTheme;
 
-        state.lastScroll = current;
-    }
+        window.startHaprovenLogo = initBrand;
+        window.stopHeaderAudio = stopAudio;
 
-    /* ========================================================
-       20. INITIALIZE
-       Works with normal HTML and dynamic components.
-    ======================================================== */
+        /* ========================================================
+           23. COMPONENT EVENTS
+        ======================================================== */
 
-    function init() {
-        const header = $("#header");
+        document.addEventListener("sectionLoaded", event => {
+            const detail = event.detail || {};
 
-        if (!header) {
-            log("Init", "Header not found. Waiting for component.");
-            return false;
-        }
+            if (detail.name === "header") {
+                log("Component", "Header section loaded");
 
-        if (state.header !== header) {
-            state.controller?.abort();
+                init();
 
-            state.header = header;
+                return;
+            }
 
-            bindEvents(header);
+            const container = detail.container;
 
-            log("Init", "New header detected");
-        }
+            if (container instanceof Element) {
+                applyLanguage(container);
+            }
 
-        initBrand();
-
-        updateThemeButton();
-        updateAudioButton();
-
-        applyLanguage(header);
-
-        // Independent loaders
-        loadNavigation();
-        loadEcosystem();
-        loadSocial();
-        loadLiveText();
-
-        handleScroll();
-
-        return true;
-    }
-
-    /* ========================================================
-       21. REFRESH / RELOAD
-    ======================================================== */
-
-    async function reload(type = "all") {
-        const valid = [
-            "all",
-            "navigation",
-            "hub"
-        ];
-
-        if (!valid.includes(type)) {
-            log("Reload", `Unknown type: ${type}`);
-            return;
-        }
-
-        const tasks = [];
-
-        if (
-            type === "all" ||
-            type === "navigation"
-        ) {
-            state.data.navigation = null;
-
-            tasks.push(
-                getData("navigation", true)
-                    .then(data => renderNavigation(data))
-            );
-        }
-
-        if (
-            type === "all" ||
-            type === "hub"
-        ) {
-            state.data.hub = null;
-
-            tasks.push(
-                getData("hub", true).then(() =>
-                    Promise.all([
-                        loadEcosystem(),
-                        loadSocial(),
-                        loadLiveText()
-                    ])
-                )
-            );
-        }
-
-        const results =
-            await Promise.allSettled(tasks);
-
-        results.forEach((result, index) => {
-            if (result.status === "rejected") {
-                log(
-                    "Reload",
-                    `Task ${index + 1} failed`,
-                    result.reason
-                );
+            if (state.audio.active) {
+                stopAudio();
             }
         });
 
-        return results;
-    }
+        document.addEventListener("websiteLoaded", () => {
+            init();
+            applyLanguage();
+        });
 
-    /* ========================================================
-       22. PUBLIC API
-    ======================================================== */
+        /* ========================================================
+           24. NAVIGATION EVENTS
+        ======================================================== */
 
-    const API = {
-        version: "7.1",
-        config: CONFIG,
+        window.addEventListener("hashchange", () => {
+            if (state.data.navigation) {
+                renderNavigation(state.data.navigation);
+            }
+        });
 
-        init,
-        reload,
-        report,
+        window.addEventListener("popstate", () => {
+            if (state.data.navigation) {
+                renderNavigation(state.data.navigation);
+            }
+        });
 
-        navigation: loadNavigation,
-        ecosystem: loadEcosystem,
-        social: loadSocial,
-        liveText: loadLiveText,
+        window.addEventListener("scroll", handleScroll, {
+            passive: true
+        });
 
-        theme: {
-            set: setTheme,
-            toggle: toggleTheme
-        },
+        /* ========================================================
+           25. DYNAMIC HEADER OBSERVER
+           Detects header insertion / replacement.
+        ======================================================== */
 
-        language: {
-            toggle: toggleLanguage,
-            apply: applyLanguage
-        },
+        function observeHeader() {
+            if (state.observer) return;
 
-        audio: {
-            toggle: toggleAudio,
-            stop: stopAudio
-        },
+            state.observer = new MutationObserver(() => {
+                const header = $("#header");
 
-        menus: {
-            close: closeMenus
-        },
+                if (header && header !== state.header) {
+                    log("Observer", "Dynamic header detected");
 
-        logo: initBrand
-    };
+                    init();
+                }
+            });
 
-    window.HaprovenHeader = API;
+            state.observer.observe(
+                document.documentElement,
+                {
+                    childList: true,
+                    subtree: true
+                }
+            );
+        }
 
-    /* COMPATIBILITY FUNCTIONS */
+        /* ========================================================
+           26. START
+        ======================================================== */
 
-    window.initHeader = init;
-    window.loadHeaderNavigation = loadNavigation;
-    window.loadByHaproven = loadEcosystem;
-    window.loadHeaderSocialLinks = loadSocial;
-    window.loadLiveText = loadLiveText;
+        function start() {
+            setTheme(preferredTheme(), false);
 
-    window.toggleLanguage = toggleLanguage;
-    window.applyLanguage = applyLanguage;
-    window.toggleTheme = toggleTheme;
-    window.setTheme = setTheme;
-
-    window.startHaprovenLogo = initBrand;
-    window.stopHeaderAudio = stopAudio;
-
-    /* ========================================================
-       23. COMPONENT EVENTS
-    ======================================================== */
-
-    document.addEventListener("sectionLoaded", event => {
-        const detail = event.detail || {};
-
-        if (detail.name === "header") {
-            log("Component", "Header section loaded");
+            observeHeader();
 
             init();
 
-            return;
+            applyLanguage();
+
+            log("System", "Haproven Header V7.1 started");
         }
 
-        const container = detail.container;
-
-        if (container instanceof Element) {
-            applyLanguage(container);
+        if (document.readyState === "loading") {
+            document.addEventListener(
+                "DOMContentLoaded",
+                start,
+                { once: true }
+            );
+        } else {
+            start();
         }
 
-        if (state.audio.active) {
-            stopAudio();
-        }
-    });
-
-    document.addEventListener("websiteLoaded", () => {
-        init();
-        applyLanguage();
-    });
-
-    /* ========================================================
-       24. NAVIGATION EVENTS
-    ======================================================== */
-
-    window.addEventListener("hashchange", () => {
-        if (state.data.navigation) {
-            renderNavigation(state.data.navigation);
-        }
-    });
-
-    window.addEventListener("popstate", () => {
-        if (state.data.navigation) {
-            renderNavigation(state.data.navigation);
-        }
-    });
-
-    window.addEventListener("scroll", handleScroll, {
-        passive: true
-    });
-
-    /* ========================================================
-       25. DYNAMIC HEADER OBSERVER
-       Detects header insertion / replacement.
-    ======================================================== */
-
-    function observeHeader() {
-        if (state.observer) return;
-
-        state.observer = new MutationObserver(() => {
-            const header = $("#header");
-
-            if (header && header !== state.header) {
-                log("Observer", "Dynamic header detected");
-
-                init();
-            }
-        });
-
-        state.observer.observe(
-            document.documentElement,
-            {
-                childList: true,
-                subtree: true
-            }
-        );
-    }
-
-    /* ========================================================
-       26. START
-    ======================================================== */
-
-    function start() {
-        setTheme(preferredTheme(), false);
-
-        observeHeader();
-
-        init();
-
-        applyLanguage();
-
-        log("System", "Haproven Header V7.1 started");
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            start,
-            { once: true }
-        );
-    } else {
-        start();
-    }
-
-})();
+    })();
 </script>
-
-
-
-
-

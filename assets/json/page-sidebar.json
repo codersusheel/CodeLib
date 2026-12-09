@@ -19,6 +19,27 @@
     ]
   },
   "pages": {
+    "/index.html": {
+      "navigation": [
+        {
+          "title": "TeamTrack-------",
+          "icon": "ri-dashboard-3-line",
+          "href": "/pages/Dashboard/index.html",
+          "children": [
+            {
+              "title": "Projects",
+              "icon": "ri-folder-3-line",
+              "href": "/pages/Dashboard/index.html#teamtrack-view-projects"
+            },
+            {
+              "title": "Overview",
+              "icon": "ri-bar-chart-box-line",
+              "href": "/pages/Dashboard/index.html#teamtrack-view-overview"
+            }
+          ]
+        }
+      ]
+    },
     "/pages/dashboard/index.html": {
       "navigation": [
         {
