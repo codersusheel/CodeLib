@@ -670,7 +670,7 @@
 
         #navbar-mobile {
             position: absolute;
-            top: 56px;
+            top: 50px;
             width: 190px;
             padding: 15px;
             border-radius: 8px;
@@ -717,22 +717,18 @@
         .mobile-social {
             display: flex;
             justify-content: space-around;
-            /* margin-top: 10px; */
-            /* font-size: 18px; */
             overflow: scroll;
-            width: 160px;
+            width: 200px;
             gap: 25px;
             position: fixed;
-            /* bottom: 15px; */
-            background: rgba(51, 100, 153, 0.573);
             scrollbar-width: none;
+            padding: 0 20px;
+            position: absolute;
+            left: 5px;
+            right: 5px;
 
         }
 
-        /* .header {
-        background-color: var(--hfa-body, #000);
-        color: var(--hfa-text, #fff);
-    } */
 
         #langBtn {
             cursor: pointer;
@@ -1592,18 +1588,16 @@
 
 
 
-    .header{
+    .header {
         padding: 0 5%;
     }
 
-      @media (max-width: 768px) {
-        
-    .header{
-        padding: 0 2%;
-    }
-      }
+    @media (max-width: 768px) {
 
-    
+        .header {
+            padding: 0 2%;
+        }
+    }
 </style>
 
 
@@ -1701,7 +1695,7 @@
             </div>
 
             <nav id="navbar-mobile">
-                <div class="menu-title">Main Menu</div>
+                <!-- <div class="menu-title">Main Menu</div> -->
 
                 <ul class="navbar-mobile" id="mobile-sidebar">
                     <li class="sidebar-icon-loading">
