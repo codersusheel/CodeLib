@@ -1,0 +1,1624 @@
+<aside id="aside" class="sidebar">
+
+    <div class="sidebar-brand">
+
+        <div class="sidebar-live-box">
+            <p id="live-text">
+                <i class="fas fa-circle-notch fa-spin icon-loader"></i>
+                <span>Loading status...</span>
+            </p>
+        </div>
+
+        <p id="liv-open-page">
+            <span class="page-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Detecting Page...
+            </span>
+        </p>
+
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+
+
+
+    <nav class="page-sidebar-nav" id="page_sidebar_laptop" data-page-sidebar aria-label="Page Navigation">
+
+        <ul class="page-nav-list" id="page-laptop-sidebar">
+
+            <li class="page-sidebar-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Loading...</span>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- SOCIAL LINKS -->
+
+    <div class="sidebar-footer" style="border: 1px solid; ">
+        <br>
+
+        <ul class="social-links haproven-sosal-links">
+            <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+            <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+            <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+            <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+            <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
+        </ul>
+
+    </div>
+
+</aside>
+
+
+
+
+<style>
+    .project-content span {
+        color: var(--title);
+    }
+
+
+    @media (min-width: 1280px) {
+
+        .sidebar {
+            display: block;
+        }
+
+        .header {
+            max-width: 100%;
+            justify-content: flex-start;
+            /* gap: 45px; */
+            gap: 2%;
+            padding: 33px 13px !important;
+            background-color: transparent !important;
+
+        }
+
+        /* .logo span {
+        color: #f3f3f3 !important;
+    } */
+
+
+
+        header {
+            background: transparent;
+        }
+
+
+
+
+    }
+
+
+    @media (min-width: 1280px) {
+
+
+        .logo span {
+            color: var(--color-muted) !important;
+        }
+
+        #header {
+            transform: translateY(0) !important;
+
+        }
+
+        .header-senter {
+            display: none !important;
+        }
+
+
+        main,
+        footer {
+            padding-left: 220px;
+        }
+
+
+
+        .sidebar-footer {
+            padding-left: 10px;
+        }
+
+
+        .section {
+            padding-right: 20px;
+            padding-left: 20px;
+            padding-top: 50px;
+        }
+
+
+        .team-dropdown {
+            position: absolute;
+            top: 9px;
+            left: 228px;
+            width: 270px;
+            max-width: 270px;
+            height: 400px;
+        }
+
+        #version-info {
+            background-color: #007bff;
+            padding: 1px 6px;
+            font-size: 12px;
+            border-radius: 4px;
+            color: #fff;
+            position: fixed;
+            z-index: 9999;
+            bottom: 55px;
+        }
+
+
+
+    }
+
+
+
+
+
+    @media (max-width: 1280px) {
+
+
+        #version-info {
+            display: none;
+        }
+
+    }
+
+
+
+
+
+
+
+    .page-sidebar-nav {
+        height: 70vh;
+        padding-bottom: 60px;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+
+
+    .page-sidebar-nav {
+        width: 100%;
+    }
+
+    .page-nav-list,
+    .page-submenu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-nav-item {
+        width: 100%;
+        position: relative;
+    }
+
+    .page-nav-item>a,
+    .page-submenu-item>a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 8px 14px;
+        box-sizing: border-box;
+        /* color: #d5d7da; */
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 7px;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .page-nav-item>a>i,
+    .page-submenu-item>a>i {
+        width: 19px;
+        min-width: 19px;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .page-nav-item>a:hover,
+    .page-submenu-item>a:hover {
+        color: #1d4ed8;
+        /* background: #eff6ffca; */
+        border: 1px solid #f8f8f8;
+
+    }
+
+    .page-nav-item>a.active,
+    .page-submenu-item>a.active {
+        color: #5d84f1;
+        /* background: #dee2e73d; */
+        border: 1px dotted;
+        font-weight: 600;
+    }
+
+    /* Submenu always visible */
+    .page-submenu {
+        display: block;
+        padding: 3px 0 6px 14px;
+    }
+
+    /* Hide submenu arrow */
+    .page-has-submenu>a::after {
+        content: none;
+    }
+
+    /* Submenu item styling */
+    .page-submenu-item>a {
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    /* Disabled links */
+    .page-link-disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* Loading */
+    .page-sidebar-loading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 14px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* Error */
+    .page-sidebar-error {
+        padding: 12px 14px;
+        color: #dc2626;
+        font-size: 13px;
+    }
+
+    /* Keyboard focus */
+    .page-sidebar-nav a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+
+        .page-nav-item>a,
+        .page-submenu-item>a {
+            padding: 10px 12px;
+        }
+    }
+</style>
+
+
+
+
+
+
+
+
+
+<script>
+/* ============================================================
+   HAPROVEN ASIDE SYSTEM — V3.1
+   Dynamic Component Loader Compatible
+   Main Aside + Page Sidebar + JSON + Cache
+
+   HTML TARGETS:
+   #aside
+   #live-text
+   #liv-open-page
+   #laptop-sidebar
+   #aside .haproven-sosal-links
+   #page_sidebar_laptop
+   #page-laptop-sidebar
+
+   JSON:
+   /assets/json/side-link.json
+   /assets/json/page-sidebar.json
+   /external/json/hub-menu.json
+============================================================ */
+
+"use strict";
+
+((root, sectionName) => {
+
+    /* ========================================================
+       01. CONFIGURATION
+    ======================================================== */
+
+    const CONFIG = {
+        version: "3.1",
+
+        sources: {
+        
+            pageSidebar: [
+                "/assets/json/page-sidebar.json"
+            ],
+
+          
+        },
+
+        selectors: {
+            aside: "#aside",
+            liveText: "#live-text",
+            currentPage: "#liv-open-page",
+            navigation: "#laptop-sidebar",
+            social: ".haproven-sosal-links",
+
+            pageNavigation: "#page_sidebar_laptop",
+            pageList: "#page-laptop-sidebar"
+        },
+
+        pageCacheKey: "haproven_page_sidebar_v3",
+        maxDepth: 8,
+        debug: true
+    };
+
+    const componentRoot =
+        root instanceof Element || root instanceof Document
+            ? root
+            : document;
+
+    /* ========================================================
+       02. EXISTING API CHECK
+    ======================================================== */
+
+    if (window.HaprovenAside?.version === CONFIG.version) {
+
+        window.HaprovenAside.init(componentRoot);
+
+        return;
+    }
+
+    /* ========================================================
+       03. STATE
+    ======================================================== */
+
+    const state = {
+        root: componentRoot,
+
+        aside: null,
+        asideController: null,
+
+        pageNav: null,
+        pageList: null,
+        pageController: null,
+
+        observer: null,
+
+        data: {
+            navigation: null,
+            pageSidebar: null,
+            hub: null
+        },
+
+        requests: {
+            navigation: null,
+            pageSidebar: null,
+            hub: null
+        },
+
+        requestVersion: {
+            navigation: 0,
+            pageSidebar: 0,
+            hub: 0
+        },
+
+        renderVersion: 0,
+        initialized: false
+    };
+
+    /* ========================================================
+       04. DEBUG
+    ======================================================== */
+
+    function log(feature, message, error = null) {
+        if (!CONFIG.debug) return;
+
+        const prefix = `[Haproven Aside / ${feature}]`;
+
+        if (error) {
+            console.error(prefix, message, error);
+        } else {
+            console.info(prefix, message);
+        }
+    }
+
+    /* ========================================================
+       05. DOM HELPERS
+    ======================================================== */
+
+    function getRoot(scope) {
+        return scope || state.root || document;
+    }
+
+    function find(selector, scope) {
+        const target = getRoot(scope);
+
+        if (
+            target instanceof Element &&
+            target.matches(selector)
+        ) {
+            return target;
+        }
+
+        return target.querySelector?.(selector) || null;
+    }
+
+    function findAll(selector, scope) {
+        const target = getRoot(scope);
+
+        const result = [];
+
+        if (
+            target instanceof Element &&
+            target.matches(selector)
+        ) {
+            result.push(target);
+        }
+
+        if (target.querySelectorAll) {
+            result.push(...target.querySelectorAll(selector));
+        }
+
+        return [...new Set(result)];
+    }
+
+    function cleanText(value, fallback = "") {
+        if (typeof value !== "string") return fallback;
+
+        return value.trim() || fallback;
+    }
+
+    function normalizePath(path) {
+        let value = String(path || "/")
+            .split("?")[0]
+            .split("#")[0]
+            .replace(/\/index\.html?$/i, "/")
+            .replace(/\/+/g, "/");
+
+        if (!value.startsWith("/")) {
+            value = "/" + value;
+        }
+
+        if (value.length > 1) {
+            value = value.replace(/\/+$/, "");
+        }
+
+        return value || "/";
+    }
+
+    function safeURL(value) {
+        if (typeof value !== "string" || !value.trim()) {
+            return null;
+        }
+
+        if (value.trim() === "#") return "#";
+
+        try {
+            const url = new URL(value.trim(), location.href);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                return null;
+            }
+
+            return url.href;
+
+        } catch {
+            return null;
+        }
+    }
+
+    function isActiveURL(value) {
+        const href = safeURL(value);
+
+        if (!href || href === "#") return false;
+
+        try {
+            const url = new URL(href);
+
+            return (
+                url.origin === location.origin &&
+                normalizePath(url.pathname) ===
+                normalizePath(location.pathname) &&
+                (!url.hash || url.hash === location.hash)
+            );
+
+        } catch {
+            return false;
+        }
+    }
+
+    function createIcon(name, fallback = "fa-solid fa-link") {
+        const icon = document.createElement("i");
+
+        const value = cleanText(name, fallback);
+
+        if (
+            value.startsWith("fa-") &&
+            !value.includes(" ")
+        ) {
+            icon.className = `fa-solid ${value}`;
+        } else {
+            icon.className = value;
+        }
+
+        icon.setAttribute("aria-hidden", "true");
+
+        return icon;
+    }
+
+    function setLink(anchor, value) {
+        const href = safeURL(value);
+
+        if (!href) return false;
+
+        anchor.href = href;
+
+        if (href !== "#") {
+            const url = new URL(href);
+
+            if (url.origin !== location.origin) {
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+            }
+        }
+
+        return true;
+    }
+
+    /* ========================================================
+       06. JSON FETCH SYSTEM
+    ======================================================== */
+
+    async function fetchJSON(sources, validator) {
+        let lastError = null;
+
+        for (const source of sources) {
+            try {
+                const response = await fetch(source, {
+                    cache: "no-cache",
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (!validator(data)) {
+                    throw new Error("Invalid JSON structure");
+                }
+
+                log("JSON", `Loaded: ${source}`);
+
+                return data;
+
+            } catch (error) {
+                lastError = error;
+
+                log("JSON", `Failed: ${source}`, error);
+            }
+        }
+
+        throw lastError || new Error("No valid JSON source");
+    }
+
+    function getValidator(type) {
+        const validators = {
+            navigation: data =>
+                Array.isArray(data?.navigation_system),
+
+            pageSidebar: data =>
+                data !== null &&
+                typeof data === "object" &&
+                !Array.isArray(data),
+
+            hub: data =>
+                data !== null &&
+                typeof data === "object" &&
+                !Array.isArray(data) &&
+                (
+                    Array.isArray(data.social_links) ||
+                    Array.isArray(data["hub-menu"]) ||
+                    typeof data.liveText === "string" ||
+                    (
+                        data.liveText &&
+                        typeof data.liveText === "object"
+                    )
+                )
+        };
+
+        return validators[type];
+    }
+
+    function getData(type, force = false) {
+        const sources = CONFIG.sources[type];
+
+        if (!sources) {
+            return Promise.reject(
+                new Error(`Unknown JSON source: ${type}`)
+            );
+        }
+
+        if (!force && state.data[type]) {
+            return Promise.resolve(state.data[type]);
+        }
+
+        if (!force && state.requests[type]) {
+            return state.requests[type];
+        }
+
+        const version = ++state.requestVersion[type];
+
+        const request = fetchJSON(
+            sources,
+            getValidator(type)
+        ).then(data => {
+
+            if (state.requestVersion[type] === version) {
+                state.data[type] = data;
+            }
+
+            return data;
+
+        }).finally(() => {
+
+            if (state.requests[type] === request) {
+                state.requests[type] = null;
+            }
+
+        });
+
+        state.requests[type] = request;
+
+        return request;
+    }
+
+    /* ========================================================
+       07. LIVE STATUS
+    ======================================================== */
+
+    async function loadLiveText() {
+        const element = find(CONFIG.selectors.liveText);
+
+        if (!element) return;
+
+        try {
+            const data = await getData("hub");
+
+            let value = "";
+
+            if (typeof data.liveText === "string") {
+                value = data.liveText;
+            } else if (
+                data.liveText &&
+                typeof data.liveText === "object"
+            ) {
+                value =
+                    data.liveText.text ||
+                    data.liveText.message ||
+                    data.liveText.status ||
+                    "";
+            }
+
+            if (cleanText(value)) {
+                element.textContent = value.trim();
+            }
+
+        } catch (error) {
+            log("Live Status", "Existing HTML retained", error);
+        }
+    }
+
+    /* ========================================================
+       08. CURRENT PAGE INFORMATION
+    ======================================================== */
+
+    function getCurrentPageInfo() {
+        const activeLink = find(
+            "#laptop-sidebar a.active, " +
+            "#page_sidebar_laptop a.active, " +
+            "#header-links a.active"
+        );
+
+        if (activeLink) {
+            const label = cleanText(
+                activeLink.querySelector("span")?.textContent ||
+                activeLink.textContent
+            );
+
+            if (label) {
+                return {
+                    name: label,
+                    icon:
+                        activeLink.querySelector("i")?.className ||
+                        "fa-solid fa-file-lines",
+                    source: "navigation"
+                };
+            }
+        }
+
+        const heading = document.querySelector(
+            "main h1, .main h1"
+        );
+
+        if (heading && cleanText(heading.textContent)) {
+            return {
+                name: cleanText(heading.textContent),
+                icon: "fa-solid fa-file-lines",
+                source: "heading"
+            };
+        }
+
+        const title = cleanText(
+            document.title.split("|")[0].split("—")[0]
+        );
+
+        if (title) {
+            return {
+                name: title,
+                icon: "fa-solid fa-file-lines",
+                source: "document-title"
+            };
+        }
+
+        const path = normalizePath(location.pathname);
+        const segment = path.split("/").filter(Boolean).pop();
+
+        let name = "Home";
+
+        if (segment) {
+            try {
+                name = decodeURIComponent(segment)
+                    .replace(/[-_]+/g, " ")
+                    .replace(/\b\w/g, letter => letter.toUpperCase());
+            } catch {
+                name = segment;
+            }
+        }
+
+        return {
+            name,
+            icon: path === "/"
+                ? "fa-solid fa-house"
+                : "fa-solid fa-file-lines",
+            source: "url"
+        };
+    }
+
+    function loadCurrentPage() {
+        const container = find(
+            CONFIG.selectors.currentPage
+        );
+
+        if (!container) return;
+
+        const page = getCurrentPageInfo();
+
+        const icon = createIcon(page.icon);
+
+        const label = document.createElement("span");
+
+        label.className = "current-page-name";
+        label.textContent = page.name;
+
+        container.replaceChildren(icon, label);
+
+        container.title = `Current Page: ${page.name}`;
+        container.dataset.pageSource = page.source;
+    }
+
+    /* ========================================================
+       09. NAVIGATION DATA HELPERS
+    ======================================================== */
+
+    function getChildren(item) {
+        if (Array.isArray(item.dropdown_items)) {
+            return item.dropdown_items;
+        }
+
+        if (Array.isArray(item.children)) {
+            return item.children;
+        }
+
+        if (Array.isArray(item.items)) {
+            return item.items;
+        }
+
+        return [];
+    }
+
+    function createNavItem(item, depth = 0, prefix = "") {
+        if (
+            !item ||
+            typeof item !== "object" ||
+            depth >= CONFIG.maxDepth
+        ) {
+            return null;
+        }
+
+        const children = getChildren(item);
+        const hasChildren = children.length > 0;
+
+        const li = document.createElement("li");
+        li.className = `${prefix}nav-item`;
+
+        const anchor = document.createElement("a");
+
+        const href =
+            item.url ||
+            item.href ||
+            (hasChildren ? "#" : null);
+
+        if (!setLink(anchor, href)) return null;
+
+        if (item.icon) {
+            anchor.appendChild(createIcon(item.icon));
+        }
+
+        const label = document.createElement("span");
+
+        label.textContent =
+            item.name ||
+            item.title ||
+            item.label ||
+            "Untitled";
+
+        anchor.appendChild(label);
+
+        if (isActiveURL(href)) {
+            anchor.classList.add("active");
+            anchor.setAttribute("aria-current", "page");
+        }
+
+        li.appendChild(anchor);
+
+        if (hasChildren) {
+            const submenu = document.createElement("ul");
+
+            submenu.className = `${prefix}submenu`;
+
+            children.forEach(child => {
+                const childElement = createNavItem(
+                    child,
+                    depth + 1,
+                    prefix
+                );
+
+                if (childElement) {
+                    submenu.appendChild(childElement);
+                }
+            });
+
+            if (submenu.children.length) {
+                const hasActive = Boolean(
+                    submenu.querySelector("a.active")
+                );
+
+                li.classList.add(`${prefix}has-submenu`);
+
+                if (hasActive) {
+                    li.classList.add(
+                        "open",
+                        "active-parent"
+                    );
+
+                    if (prefix === "page-") {
+                        li.classList.add("page-submenu-open");
+                    }
+                }
+
+                anchor.classList.add(
+                    `${prefix}submenu-toggle`
+                );
+
+                anchor.setAttribute(
+                    "aria-expanded",
+                    String(hasActive)
+                );
+
+                anchor.appendChild(
+                    createIcon("fa-solid fa-chevron-down")
+                );
+
+                li.appendChild(submenu);
+            }
+        }
+
+        return li;
+    }
+
+    /* ========================================================
+       10. PAGE SIDEBAR DATA
+    ======================================================== */
+
+    function extractItems(value) {
+        if (Array.isArray(value)) return value;
+
+        if (!value || typeof value !== "object") {
+            return [];
+        }
+
+        for (const key of [
+            "items",
+            "links",
+            "navigation"
+        ]) {
+            if (Array.isArray(value[key])) {
+                return value[key];
+            }
+        }
+
+        return [];
+    }
+
+    function getPageSpecificItems(data) {
+        if (!data || typeof data !== "object") {
+            return [];
+        }
+
+        const pages =
+            data.pages ||
+            data.routes ||
+            data.paths ||
+            {};
+
+        const current = normalizePath(location.pathname);
+
+        let matched = null;
+        let longest = -1;
+
+        Object.entries(pages).forEach(([path, value]) => {
+            const target = normalizePath(path);
+
+            const matches =
+                current === target ||
+                (
+                    target !== "/" &&
+                    current.startsWith(target + "/")
+                );
+
+            if (matches && target.length > longest) {
+                matched = value;
+                longest = target.length;
+            }
+        });
+
+        const defaults = extractItems(
+            data.default ||
+            data.default_navigation ||
+            data.global
+        );
+
+        return [
+            ...defaults,
+            ...extractItems(matched)
+        ];
+    }
+
+    function buildPageNavigation(data) {
+        const fragment = document.createDocumentFragment();
+
+        getPageSpecificItems(data).forEach(item => {
+            const element = createNavItem(
+                item,
+                0,
+                "page-"
+            );
+
+            if (element) {
+                fragment.appendChild(element);
+            }
+        });
+
+        return fragment;
+    }
+
+    /* ========================================================
+       11. MAIN SIDEBAR NAVIGATION
+    ======================================================== */
+
+    function buildMainNavigation(data) {
+        const fragment = document.createDocumentFragment();
+
+        if (!Array.isArray(data?.navigation_system)) {
+            return fragment;
+        }
+
+        data.navigation_system.forEach(category => {
+            const items = Array.isArray(category?.items)
+                ? category.items
+                : [];
+
+            items.forEach(item => {
+                const placements = Array.isArray(item.placements)
+                    ? item.placements
+                    : [];
+
+                if (!placements.includes("sidebar_laptop")) {
+                    return;
+                }
+
+                const element = createNavItem(item);
+
+                if (element) {
+                    fragment.appendChild(element);
+                }
+            });
+        });
+
+        return fragment;
+    }
+
+    /* ========================================================
+       12. MAIN SIDEBAR RENDER
+    ======================================================== */
+
+    async function loadSidebarNavigation() {
+        const container = find(
+            CONFIG.selectors.navigation
+        );
+
+        if (!container) return;
+
+        const version = ++state.renderVersion;
+
+        try {
+            const navigation = await getData("navigation");
+
+            const fragment = buildMainNavigation(navigation);
+
+            try {
+                const pageData = await getData("pageSidebar");
+
+                const pageFragment = buildPageNavigation(pageData);
+
+                fragment.appendChild(pageFragment);
+
+            } catch (error) {
+                log(
+                    "Page Navigation",
+                    "Optional data unavailable",
+                    error
+                );
+            }
+
+            if (version !== state.renderVersion) return;
+
+            if (
+                !container.isConnected ||
+                container !== find(CONFIG.selectors.navigation)
+            ) {
+                return;
+            }
+
+            if (fragment.childNodes.length) {
+                container.replaceChildren(fragment);
+
+                refreshActiveNavigation(container);
+                loadCurrentPage();
+            }
+
+        } catch (error) {
+            log(
+                "Navigation",
+                "Existing HTML retained",
+                error
+            );
+        }
+    }
+
+    /* ========================================================
+       13. SEPARATE PAGE SIDEBAR RENDER
+    ======================================================== */
+
+    async function loadPageSidebar() {
+        const nav = find(
+            CONFIG.selectors.pageNavigation
+        );
+
+        if (!nav) return;
+
+        const list = find(
+            CONFIG.selectors.pageList,
+            nav
+        );
+
+        if (!list) return;
+
+        try {
+            const data = await getData("pageSidebar");
+
+            const fragment = buildPageNavigation(data);
+
+            if (
+                nav.isConnected &&
+                list.isConnected &&
+                fragment.childNodes.length
+            ) {
+                list.replaceChildren(fragment);
+            }
+
+        } catch (error) {
+            log(
+                "Page Sidebar",
+                "Existing HTML retained",
+                error
+            );
+        }
+    }
+
+    /* ========================================================
+       14. ACTIVE NAVIGATION
+    ======================================================== */
+
+    function refreshActiveNavigation(container) {
+        const targets = container
+            ? [container]
+            : [
+                find(CONFIG.selectors.navigation),
+                find(CONFIG.selectors.pageNavigation)
+            ].filter(Boolean);
+
+        targets.forEach(target => {
+            target.querySelectorAll("a[href]").forEach(anchor => {
+                const active = isActiveURL(
+                    anchor.getAttribute("href")
+                );
+
+                anchor.classList.toggle("active", active);
+
+                if (active) {
+                    anchor.setAttribute("aria-current", "page");
+                } else {
+                    anchor.removeAttribute("aria-current");
+                }
+            });
+
+            target.querySelectorAll(
+                ".has-submenu, .page-has-submenu"
+            ).forEach(item => {
+                const active = Boolean(
+                    item.querySelector("a.active")
+                );
+
+                item.classList.toggle("active-parent", active);
+
+                if (active) {
+                    item.classList.add("open");
+
+                    if (item.classList.contains("page-has-submenu")) {
+                        item.classList.add("page-submenu-open");
+                    }
+
+                    const toggle = item.querySelector(
+                        ":scope > a.submenu-toggle, " +
+                        ":scope > a.page-submenu-toggle"
+                    );
+
+                    toggle?.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+    }
+
+    /* ========================================================
+       15. SUBMENU EVENTS
+    ======================================================== */
+
+    function bindAsideEvents(aside) {
+        state.asideController?.abort();
+
+        const controller = new AbortController();
+
+        state.asideController = controller;
+
+        aside.addEventListener("click", event => {
+            if (!(event.target instanceof Element)) return;
+
+            const toggle = event.target.closest(
+                ".submenu-toggle, .page-submenu-toggle"
+            );
+
+            if (!toggle || !aside.contains(toggle)) return;
+
+            const item = toggle.closest(
+                ".has-submenu, .page-has-submenu"
+            );
+
+            if (!item) return;
+
+            const submenu = item.querySelector(
+                ":scope > .submenu, :scope > .page-submenu"
+            );
+
+            if (!submenu) return;
+
+            event.preventDefault();
+
+            const open = !item.classList.contains("open");
+
+            item.classList.toggle("open", open);
+            item.classList.toggle("page-submenu-open", open);
+
+            toggle.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+        }, {
+            signal: controller.signal
+        });
+    }
+
+    /* ========================================================
+       16. SOCIAL LINKS
+    ======================================================== */
+
+    async function loadSocialLinks() {
+        const containers = findAll(
+            CONFIG.selectors.social
+        ).filter(container => {
+            return (
+                container.closest("#aside") ||
+                container === find(CONFIG.selectors.aside)
+            );
+        });
+
+        if (!containers.length) return;
+
+        try {
+            const data = await getData("hub");
+
+            if (!Array.isArray(data.social_links)) return;
+
+            containers.forEach(container => {
+                const fragment = document.createDocumentFragment();
+
+                const isList =
+                    container.tagName.toLowerCase() === "ul";
+
+                data.social_links.forEach(item => {
+                    if (
+                        !item ||
+                        item.is_active === false ||
+                        !item.platform ||
+                        !item.url ||
+                        !item.icon
+                    ) {
+                        return;
+                    }
+
+                    const href = safeURL(item.url);
+
+                    if (!href || href === "#") return;
+
+                    const anchor = document.createElement("a");
+
+                    anchor.href = href;
+                    anchor.target = "_blank";
+                    anchor.rel = "noopener noreferrer";
+
+                    anchor.className = "social-link-item";
+                    anchor.title = item.platform;
+
+                    anchor.setAttribute(
+                        "aria-label",
+                        item.platform
+                    );
+
+                    const icon = createIcon(item.icon);
+
+                    if (item.color) {
+                        icon.style.color = item.color;
+
+                        anchor.style.setProperty(
+                            "--icon-color",
+                            item.color
+                        );
+                    }
+
+                    anchor.appendChild(icon);
+
+                    if (isList) {
+                        const li = document.createElement("li");
+
+                        li.appendChild(anchor);
+                        fragment.appendChild(li);
+
+                    } else {
+                        fragment.appendChild(anchor);
+                    }
+                });
+
+                if (fragment.childNodes.length) {
+                    container.replaceChildren(fragment);
+                }
+            });
+
+        } catch (error) {
+            log("Social", "Existing HTML retained", error);
+        }
+    }
+
+    /* ========================================================
+       17. INITIALIZE
+    ======================================================== */
+
+    function init(container = state.root || document) {
+        state.root = container || document;
+
+        const aside = find(
+            CONFIG.selectors.aside,
+            state.root
+        );
+
+        if (aside) {
+            if (state.aside !== aside) {
+                state.aside = aside;
+                bindAsideEvents(aside);
+            }
+
+            loadLiveText();
+            loadCurrentPage();
+            loadSidebarNavigation();
+            loadSocialLinks();
+        }
+
+        const pageNav = find(
+            CONFIG.selectors.pageNavigation,
+            state.root
+        );
+
+        if (pageNav) {
+            state.pageNav = pageNav;
+            loadPageSidebar();
+        }
+
+        state.initialized = true;
+
+        return Boolean(aside || pageNav);
+    }
+
+    /* ========================================================
+       18. RELOAD JSON
+    ======================================================== */
+
+    async function reload(type = "all") {
+        const allowed = [
+            "all",
+            "navigation",
+            "pageSidebar",
+            "hub"
+        ];
+
+        if (!allowed.includes(type)) {
+            throw new Error(`Invalid reload type: ${type}`);
+        }
+
+        const types = type === "all"
+            ? ["navigation", "pageSidebar", "hub"]
+            : [type];
+
+        types.forEach(name => {
+            state.data[name] = null;
+        });
+
+        const results = await Promise.allSettled(
+            types.map(name => getData(name, true))
+        );
+
+        if (
+            types.includes("navigation") ||
+            types.includes("pageSidebar")
+        ) {
+            await Promise.allSettled([
+                loadSidebarNavigation(),
+                loadPageSidebar()
+            ]);
+        }
+
+        if (types.includes("hub")) {
+            await Promise.allSettled([
+                loadLiveText(),
+                loadSocialLinks()
+            ]);
+        }
+
+        loadCurrentPage();
+
+        return results;
+    }
+
+    /* ========================================================
+       19. DEBUG REPORT
+    ======================================================== */
+
+    function report() {
+        return {
+            version: CONFIG.version,
+
+            sectionName: sectionName || null,
+
+            root: state.root,
+
+            asideFound: Boolean(
+                find(CONFIG.selectors.aside)
+            ),
+
+            currentURL: location.href,
+
+            loaded: {
+                navigation: Boolean(state.data.navigation),
+                pageSidebar: Boolean(state.data.pageSidebar),
+                hub: Boolean(state.data.hub)
+            },
+
+            elements: {
+                liveText: Boolean(
+                    find(CONFIG.selectors.liveText)
+                ),
+
+                currentPage: Boolean(
+                    find(CONFIG.selectors.currentPage)
+                ),
+
+                navigation: Boolean(
+                    find(CONFIG.selectors.navigation)
+                ),
+
+                social: findAll(
+                    CONFIG.selectors.social
+                ).length > 0,
+
+                pageSidebar: Boolean(
+                    find(CONFIG.selectors.pageNavigation)
+                )
+            },
+
+            currentPage: getCurrentPageInfo()
+        };
+    }
+
+    /* ========================================================
+       20. PUBLIC API
+    ======================================================== */
+
+    const API = {
+        version: CONFIG.version,
+
+        config: CONFIG,
+
+        init,
+        reload,
+        report,
+
+        liveText: loadLiveText,
+        currentPage: loadCurrentPage,
+
+        navigation: loadSidebarNavigation,
+        pageNavigation: loadPageSidebar,
+
+        social: loadSocialLinks,
+
+        refreshActive: refreshActiveNavigation,
+
+        getCurrentPageInfo
+    };
+
+    window.HaprovenAside = API;
+
+    /* BACKWARD COMPATIBILITY */
+
+    window.initAside = init;
+    window.loadAsideNavigation = loadSidebarNavigation;
+    window.loadAsideSocialLinks = loadSocialLinks;
+    window.loadAsideLiveText = loadLiveText;
+    window.loadCurrentPage = loadCurrentPage;
+
+    /* ========================================================
+       21. DYNAMIC COMPONENT EVENTS
+       Loader V2.0 dispatches on WINDOW.
+    ======================================================== */
+
+    window.addEventListener("sectionLoaded", event => {
+        const detail = event.detail || {};
+
+        const name = detail.name;
+        const container = detail.container;
+
+        if (
+            name === "aside" ||
+            name === "page-sidebar"
+        ) {
+            init(container || document);
+            return;
+        }
+
+        loadCurrentPage();
+        refreshActiveNavigation();
+    });
+
+    window.addEventListener("websiteLoaded", () => {
+        init(document);
+        loadCurrentPage();
+    });
+
+    /* ========================================================
+       22. URL EVENTS
+    ======================================================== */
+
+    function handlePageChange() {
+        refreshActiveNavigation();
+        loadCurrentPage();
+
+        loadSidebarNavigation();
+        loadPageSidebar();
+    }
+
+    window.addEventListener("hashchange", handlePageChange);
+    window.addEventListener("popstate", handlePageChange);
+
+    /* ========================================================
+       23. DYNAMIC HTML OBSERVER
+       Detects replaced sidebar elements.
+    ======================================================== */
+
+    function startObserver() {
+        if (state.observer) return;
+
+        state.observer = new MutationObserver(() => {
+            const aside = find(CONFIG.selectors.aside, document);
+
+            const pageNav = find(
+                CONFIG.selectors.pageNavigation,
+                document
+            );
+
+            if (aside && aside !== state.aside) {
+                init(document);
+            }
+
+            if (pageNav && pageNav !== state.pageNav) {
+                init(document);
+            }
+        });
+
+        state.observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    /* ========================================================
+       24. START
+    ======================================================== */
+
+    function start() {
+        init(componentRoot);
+        startObserver();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            start,
+            { once: true }
+        );
+    } else {
+        start();
+    }
+
+})();
+</script>

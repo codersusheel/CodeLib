@@ -1,38 +1,42 @@
 <aside id="aside" class="sidebar">
+
     <div class="sidebar-brand">
+
         <div class="sidebar-live-box">
             <p id="live-text">
-                <i class="fas fa-circle-notch fa-spin icon-loader"></i> <span>Loading status...</span>
+                <i class="fas fa-circle-notch fa-spin icon-loader"></i>
+                <span>Loading status...</span>
             </p>
         </div>
 
         <p id="liv-open-page">
-            <span class="page-loading"><i class="fas fa-spinner fa-spin"></i> Detecting Page...</span>
+            <span class="page-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Detecting Page...
+            </span>
         </p>
+
     </div>
 
-
-
-
     <nav class="sidebar-nav" id="sidebar_lapto">
+
         <ul class="nav-list" id="laptop-sidebar">
 
             <li class="nav-item has-submenu">
-                <a href=""> Page link.</a>
-                <ul class="submenu">
-                    <li><i class="fas fa-spinner fa-spin"></i> Loading... </li>
-                    <li><i class="fas fa-spinner fa-spin"></i> Loading... </li>
+                <a href="#">Page link.</a>
 
+                <ul class="submenu">
+                    <li><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+                    <li><i class="fas fa-spinner fa-spin"></i> Loading...</li>
                 </ul>
             </li>
 
         </ul>
+
     </nav>
 
+    <div class="sidebar-footer">
 
-    <div class="sidebar-footer" style="border: 1px solid; ">
-
-        <br>
         <ul class="social-links haproven-sosal-links">
             <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
             <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
@@ -40,92 +44,87 @@
             <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
             <li><i class="fas fa-spinner fa-spin social-loader"></i></li>
         </ul>
+
     </div>
+
 </aside>
 
 
 
 
 
-
-
-
 <style>
-    .project-content span {
-        color: var(--title);
+    /* =========================================
+   HAPROVEN SIDEBAR CSS
+   Scoped Component Styles
+========================================= */
+
+    /* SIDEBAR BASE */
+
+    #aside {
+        box-sizing: border-box;
+    }
+
+    #aside *,
+    #aside *::before,
+    #aside *::after {
+        box-sizing: border-box;
     }
 
 
+    #aside .sidebar-footer {
+        padding: 6px 10px 25px;
+        border: 1px solid #8883;
+    }
+
+
+    /* DESKTOP LAYOUT */
+
     @media (min-width: 1280px) {
 
-        .sidebar {
+        #aside {
             display: block;
         }
 
-        .header {
-            max-width: 100%;
+        body:has(#aside) .header {
+
             justify-content: flex-start;
-            /* gap: 45px; */
-            gap: 2%;
+            gap: 40px;
             padding: 33px 13px !important;
             background-color: transparent !important;
-
-        }
-
-        /* .logo span {
-        color: #f3f3f3 !important;
-    } */
-
-
-
-        header {
-            background: transparent;
-        }
-
-
-
-
-    }
-
-
-    @media (min-width: 1280px) {
-
-
-        .logo span {
-            color: var(--color-muted) !important;
+            margin-left: 0px;
         }
 
         #header {
-            transform: translateY(0) !important;
-
+            width: 219px !important;
         }
 
-        .header-senter {
+        body:has(#aside) header {
+            background: transparent;
+        }
+
+        body:has(#aside) .logo span {
+            color: var(--color-muted) !important;
+        }
+
+        body:has(#aside) #header {
+            transform: translateY(0) !important;
+        }
+
+        body:has(#aside) .header-senter {
             display: none !important;
         }
 
-
-        main,
-        footer {
+        body:has(#aside) main,
+        body:has(#aside) footer {
             padding-left: 220px;
         }
 
-
-
-        .sidebar-footer {
-            padding-left: 10px;
-                background: #ffffff;
+        body:has(#aside) .section {
+            padding: 50px 20px 0;
         }
 
-
-        .section {
-            padding-right: 20px;
-            padding-left: 20px;
-            padding-top: 50px;
-        }
-
-
-        .team-dropdown {
+        body:has(#aside) .team-dropdown {
             position: absolute;
             top: 9px;
             left: 228px;
@@ -134,7 +133,7 @@
             height: 400px;
         }
 
-        #version-info {
+        body:has(#aside) #version-info {
             background-color: #007bff;
             padding: 1px 6px;
             font-size: 12px;
@@ -145,16 +144,9 @@
             bottom: 55px;
         }
 
-
-
     }
 
-
-
-
-
-    @media (max-width: 1280px) {
-
+    @media (max-width: 1279px) {
 
         #version-info {
             display: none;
@@ -162,104 +154,95 @@
 
     }
 
+    /* SIDEBAR NAVIGATION */
 
-
-
-
-
-
-    .page-sidebar-nav {
+    #aside .page-sidebar-nav {
+        width: 100%;
         height: 70vh;
         padding-bottom: 60px;
         overflow-y: auto;
         scrollbar-width: none;
     }
 
-
-
-    .page-sidebar-nav {
-        width: 100%;
+    #aside .page-sidebar-nav::-webkit-scrollbar {
+        display: none;
     }
 
-    .page-nav-list,
-    .page-submenu {
+    #aside .page-nav-list,
+    #aside .page-submenu {
         list-style: none;
         margin: 0;
         padding: 0;
     }
 
-    .page-nav-item {
+    #aside .page-nav-item {
         width: 100%;
         position: relative;
     }
 
-    .page-nav-item>a,
-    .page-submenu-item>a {
+    #aside .page-nav-item>a,
+    #aside .page-submenu-item>a {
         display: flex;
         align-items: center;
         gap: 10px;
         width: 100%;
         padding: 8px 14px;
-        box-sizing: border-box;
-        /* color: #d5d7da; */
         font-size: 14px;
         font-weight: 500;
         text-decoration: none;
         border-radius: 7px;
-        transition: background 0.2s ease, color 0.2s ease;
+        transition: background .2s ease, color .2s ease;
     }
 
-    .page-nav-item>a>i,
-    .page-submenu-item>a>i {
+    #aside .page-nav-item>a>i,
+    #aside .page-submenu-item>a>i {
         width: 19px;
         min-width: 19px;
         text-align: center;
         font-size: 17px;
     }
 
-    .page-nav-item>a:hover,
-    .page-submenu-item>a:hover {
+    #aside .page-nav-item>a:hover,
+    #aside .page-submenu-item>a:hover {
         color: #1d4ed8;
-        /* background: #eff6ffca; */
         border: 1px solid #f8f8f8;
-
     }
 
-    .page-nav-item>a.active,
-    .page-submenu-item>a.active {
+    #aside .page-nav-item>a.active,
+    #aside .page-submenu-item>a.active {
         color: #5d84f1;
-        /* background: #dee2e73d; */
         border: 1px dotted;
         font-weight: 600;
     }
 
-    /* Submenu always visible */
-    .page-submenu {
+    /* SUBMENU */
+
+    #aside .page-submenu {
         display: block;
         padding: 3px 0 6px 14px;
     }
 
-    /* Hide submenu arrow */
-    .page-has-submenu>a::after {
+    #aside .page-has-submenu>a::after {
         content: none;
     }
 
-    /* Submenu item styling */
-    .page-submenu-item>a {
+    #aside .page-submenu-item>a {
         padding: 9px 12px;
         font-size: 13px;
         font-weight: 400;
     }
 
-    /* Disabled links */
-    .page-link-disabled {
-        opacity: 0.5;
+    /* DISABLED LINKS */
+
+    #aside .page-link-disabled {
+        opacity: .5;
         cursor: not-allowed;
         pointer-events: none;
     }
 
-    /* Loading */
-    .page-sidebar-loading {
+    /* LOADING */
+
+    #aside .page-sidebar-loading {
         display: flex;
         align-items: center;
         gap: 9px;
@@ -268,27 +251,43 @@
         font-size: 13px;
     }
 
-    /* Error */
-    .page-sidebar-error {
+    /* ERROR */
+
+    #aside .page-sidebar-error {
         padding: 12px 14px;
         color: #dc2626;
         font-size: 13px;
     }
 
-    /* Keyboard focus */
-    .page-sidebar-nav a:focus-visible {
+    /* FOCUS */
+
+    #aside .page-sidebar-nav a:focus-visible {
         outline: 2px solid #2563eb;
         outline-offset: 2px;
     }
 
+    /* MOBILE */
+
     @media (max-width: 768px) {
 
-        .page-nav-item>a,
-        .page-submenu-item>a {
+        #aside .page-nav-item>a,
+        #aside .page-submenu-item>a {
             padding: 10px 12px;
         }
+
+    }
+
+    /* PROJECT TEXT */
+
+    .project-content span {
+        color: var(--title);
     }
 </style>
+
+
+
+
+
 
 
 
@@ -1874,204 +1873,214 @@
 
 
 
+<script>
 
+    /* ============================================================
+       HAPROVEN SOCIAL LINKS — V1.0
+       JSON Based • Dynamic HTML Compatible
+    
+       JSON:
+       https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json
+    
+       HTML:
+       .haproven-sosal-links
+    ============================================================ */
 
+    (() => {
+        "use strict";
 
+        const CONFIG = {
+            jsonURL:
+                "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json",
 
+            selector: ".haproven-sosal-links",
 
+            debug: true
+        };
 
+        let request = null;
 
+        function log(message, error = null) {
+            if (!CONFIG.debug) return;
 
+            if (error) {
+                console.error("[Haproven Social]", message, error);
+            } else {
+                console.info("[Haproven Social]", message);
+            }
+        }
 
+        function getContainers() {
+            return Array.from(
+                document.querySelectorAll(CONFIG.selector)
+            );
+        }
+
+        function createSocialLink(item) {
+            if (
+                !item ||
+                item.is_active === false ||
+                !item.platform ||
+                !item.url ||
+                !item.icon
+            ) {
+                return null;
+            }
+
+            let url;
+
+            try {
+                url = new URL(item.url);
+
+                if (!["http:", "https:"].includes(url.protocol)) {
+                    return null;
+                }
+            } catch {
+                return null;
+            }
+
+            const li = document.createElement("li");
+
+            const anchor = document.createElement("a");
+
+            anchor.href = url.href;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+
+            anchor.className = "social-link-item";
+            anchor.title = item.platform;
+            anchor.setAttribute("aria-label", item.platform);
+
+            const icon = document.createElement("i");
+
+            icon.className = item.icon;
+            icon.setAttribute("aria-hidden", "true");
+
+            anchor.appendChild(icon);
+            li.appendChild(anchor);
+
+            return li;
+        }
+
+        function renderSocialLinks(data) {
+            if (!Array.isArray(data?.social_links)) {
+                throw new Error("social_links array not found");
+            }
+
+            const containers = getContainers();
+
+            if (!containers.length) {
+                log("Social containers not found.");
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            data.social_links.forEach(item => {
+                const element = createSocialLink(item);
+
+                if (element) {
+                    fragment.appendChild(element);
+                }
+            });
+
+            containers.forEach(container => {
+                container.replaceChildren(fragment.cloneNode(true));
+            });
+
+            log("Social links loaded successfully.");
+        }
+
+        async function loadSocialLinks(force = false) {
+            if (request && !force) {
+                return request;
+            }
+
+            request = (async () => {
+                try {
+                    const response = await fetch(CONFIG.jsonURL, {
+                        cache: force ? "no-store" : "default",
+                        headers: {
+                            Accept: "application/json"
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    const data = await response.json();
+
+                    renderSocialLinks(data);
+
+                    return data;
+
+                } catch (error) {
+                    log("Unable to load social links.", error);
+                    return null;
+
+                } finally {
+                    request = null;
+                }
+            })();
+
+            return request;
+        }
+
+        const API = {
+            version: "1.0",
+            init: () => loadSocialLinks(),
+            reload: () => loadSocialLinks(true)
+        };
+
+        window.HaprovenSocial = API;
+
+        // Initial load
+        function start() {
+            loadSocialLinks();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", start, {
+                once: true
+            });
+        } else {
+            start();
+        }
+
+        // Dynamic Component Loader support
+        window.addEventListener("sectionLoaded", event => {
+            if (event.detail?.name === "aside") {
+                loadSocialLinks();
+            }
+        });
+
+        window.addEventListener("websiteLoaded", () => {
+            loadSocialLinks();
+        });
+
+    })();
+
+</script>
 
 
 
 <script>
-
-/* ============================================================
-   HAPROVEN SOCIAL LINKS — V1.0
-   JSON Based • Dynamic HTML Compatible
-
-   JSON:
-   https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json
-
-   HTML:
-   .haproven-sosal-links
-============================================================ */
-
 (() => {
     "use strict";
 
-    const CONFIG = {
-        jsonURL:
-            "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json",
+    document.addEventListener("click", function (e) {
+        const link = e.target.closest("[data-private-link]");
+        if (!link) return;
 
-        selector: ".haproven-sosal-links",
-
-        debug: true
-    };
-
-    let request = null;
-
-    function log(message, error = null) {
-        if (!CONFIG.debug) return;
-
-        if (error) {
-            console.error("[Haproven Social]", message, error);
-        } else {
-            console.info("[Haproven Social]", message);
-        }
-    }
-
-    function getContainers() {
-        return Array.from(
-            document.querySelectorAll(CONFIG.selector)
-        );
-    }
-
-    function createSocialLink(item) {
-        if (
-            !item ||
-            item.is_active === false ||
-            !item.platform ||
-            !item.url ||
-            !item.icon
-        ) {
-            return null;
-        }
-
-        let url;
-
-        try {
-            url = new URL(item.url);
-
-            if (!["http:", "https:"].includes(url.protocol)) {
-                return null;
-            }
-        } catch {
-            return null;
-        }
-
-        const li = document.createElement("li");
-
-        const anchor = document.createElement("a");
-
-        anchor.href = url.href;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-
-        anchor.className = "social-link-item";
-        anchor.title = item.platform;
-        anchor.setAttribute("aria-label", item.platform);
-
-        const icon = document.createElement("i");
-
-        icon.className = item.icon;
-        icon.setAttribute("aria-hidden", "true");
-
-        anchor.appendChild(icon);
-        li.appendChild(anchor);
-
-        return li;
-    }
-
-    function renderSocialLinks(data) {
-        if (!Array.isArray(data?.social_links)) {
-            throw new Error("social_links array not found");
-        }
-
-        const containers = getContainers();
-
-        if (!containers.length) {
-            log("Social containers not found.");
-            return;
-        }
-
-        const fragment = document.createDocumentFragment();
-
-        data.social_links.forEach(item => {
-            const element = createSocialLink(item);
-
-            if (element) {
-                fragment.appendChild(element);
-            }
-        });
-
-        containers.forEach(container => {
-            container.replaceChildren(fragment.cloneNode(true));
-        });
-
-        log("Social links loaded successfully.");
-    }
-
-    async function loadSocialLinks(force = false) {
-        if (request && !force) {
-            return request;
-        }
-
-        request = (async () => {
-            try {
-                const response = await fetch(CONFIG.jsonURL, {
-                    cache: force ? "no-store" : "default",
-                    headers: {
-                        Accept: "application/json"
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error("HTTP " + response.status);
-                }
-
-                const data = await response.json();
-
-                renderSocialLinks(data);
-
-                return data;
-
-            } catch (error) {
-                log("Unable to load social links.", error);
-                return null;
-
-            } finally {
-                request = null;
-            }
-        })();
-
-        return request;
-    }
-
-    const API = {
-        version: "1.0",
-        init: () => loadSocialLinks(),
-        reload: () => loadSocialLinks(true)
-    };
-
-    window.HaprovenSocial = API;
-
-    // Initial load
-    function start() {
-        loadSocialLinks();
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", start, {
-            once: true
-        });
-    } else {
-        start();
-    }
-
-    // Dynamic Component Loader support
-    window.addEventListener("sectionLoaded", event => {
-        if (event.detail?.name === "aside") {
-            loadSocialLinks();
-        }
+        const url = link.getAttribute("data-private-link");
+        if (url) window.location.href = url;
     });
 
-    window.addEventListener("websiteLoaded", () => {
-        loadSocialLinks();
+    document.addEventListener("mouseover", function (e) {
+        const link = e.target.closest("[data-private-link]");
+        if (link) link.style.cursor = "pointer";
     });
 
 })();
-
 </script>

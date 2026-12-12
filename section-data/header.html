@@ -1,5 +1,4 @@
-<!-- loho ke js  -->
-
+<!-- haproven logo  -->
 <script>
     (function (root) {
         "use strict";
@@ -199,44 +198,132 @@
 
 
 
+<header id="header">
+
+    <div class="header">
+        <div class="logo">
+            <a href="/">
+                <div class="haproven-brand animate" data-name="haproven">haproven</div>
+            </a>
+        </div>
+
+        <div class="header-senter">
+            <ul id="header-links">
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+            </ul>
+        </div>
+
+
+        <div class="header-right-side">
+
+            <div class="header-manu">
+                <div class="menu-wrapper">
+
+                    <button class="dot-menu-btn" id="dot6menu" aria-label="Toggle Apps Menu">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </button>
+
+                    <div class="team-dropdown" id="teamDropdown">
+
+                        <div class="quick-actions" id="dot6">
+                            <a href="javascript:void(0)" class="action-box" onclick="toggleLanguage()">
+                                <div class="language-switch">
+                                    <button id="langBtn">हिंदी</button>
+                                </div>
+                                <span>Lang..</span>
+                            </a>
+                            <a id="theme-toggle" class="action-box" href="javascript:void(0)">
+                                <span class="icon sun">☀️</span>
+                                <span class="icon moon">🌙</span>
+                                <span>Theme</span>
+                            </a>
+                            <a href="#" id="login-action" class="action-box">
+                                <i class="ri-login-circle-line"></i>
+                                <span>Login</span>
+                            </a>
+
+
+
+
+
+                            <a href="#" id="main-audio-button" class="action-box">
+                                <i class="fa-solid fa-volume-low"></i>
+                                <span>Audio</span>
+                            </a>
+
+                        </div>
+
+                        <ul class="by-haproven" id="by-haproven">
+                            <!-- haproven eco. link -->
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav id="navbar-mobile">
+                <!-- <div class="menu-title">Main Menu</div> -->
+
+                <ul class="navbar-mobile" id="mobile-sidebar">
+                    <li class="sidebar-icon-loading">
+                        <i class="fas fa-circle-notch fa-spin"></i> <span>Loading Menu...</span>
+                    </li>
+                </ul>
+
+                <hr class="hr">
+
+                <div class="mobile-social haproven-sosal-links">
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                </div>
+            </nav>
+        </div>
+
+    </div>
+
+
+</header>
 
 
 
 
 
 
-
-
+<!-- header css -->
 
 <style>
+
+    @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-
-    :root {
-        --font-body: "Inter", sans-serif;
-        --font-heading: "Space Grotesk", sans-serif;
-    }
-
-    body {
-        font-family: var(--font-body);
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    .logo,
-    .brand {
-        font-family: var(--font-heading);
-    }
-
-
-
-
-
-
-
 
 
 
@@ -253,8 +340,6 @@
         box-sizing: border-box;
         font-family: 'Inter', sans-serif;
         /* text-shadow: 2px 2px 5px var(--text-shadow); */
-        /* text-shadow: 2px 2px 5px var(--text-shadow); */
-        /* text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); */
 
     }
 
@@ -262,31 +347,6 @@
 
 
 
-    body {
-        /* background: #171717; */
-        /* color: #ccc9c9; */
-        font-family: 'Inter', sans-serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-
-
-
-    /* Normal screen */
-    /* body {
-    zoom: 1;
-} */
-
-    /* 1040px - 1240px */
-    /* @media (min-width: 1040px) and (max-width: 1580px) {
-    body {
-        zoom: 0.8;
-    }
-} */
-
-    /* ----------------------- */
 
     #header {
         position: fixed;
@@ -294,9 +354,7 @@
         left: 0;
         width: 100%;
         z-index: 1000;
-
         transition: transform 0.3s ease;
-        /* background-color: var(--color-bg); */
     }
 
     #header.hide {
@@ -312,12 +370,16 @@
     }
 
 
+
     .header {
         width: 100%;
         height: 55px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+
+        max-width: 1500px;
+        margin: auto;
 
     }
 
@@ -1603,130 +1665,9 @@
 
 
 
-<header id="header">
-
-    <div class="header">
-        <div class="logo">
-            <a href="/">
-                <div class="haproven-brand animate" data-name="haproven">haproven</div>
-            </a>
-        </div>
-
-        <div class="header-senter">
-            <ul id="header-links">
-                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
-                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
-                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
-            </ul>
-        </div>
 
 
-        <div class="header-right-side">
-
-            <div class="header-manu">
-                <div class="menu-wrapper">
-
-                    <button class="dot-menu-btn" id="dot6menu" aria-label="Toggle Apps Menu">
-                        <span></span><span></span><span></span>
-                        <span></span><span></span><span></span>
-                    </button>
-
-                    <div class="team-dropdown" id="teamDropdown">
-
-                        <div class="quick-actions" id="dot6">
-                            <a href="javascript:void(0)" class="action-box" onclick="toggleLanguage()">
-                                <div class="language-switch">
-                                    <button id="langBtn">हिंदी</button>
-                                </div>
-                                <span>Lang..</span>
-                            </a>
-                            <a id="theme-toggle" class="action-box" href="javascript:void(0)">
-                                <span class="icon sun">☀️</span>
-                                <span class="icon moon">🌙</span>
-                                <span>Theme</span>
-                            </a>
-                            <a href="#" id="login-action" class="action-box">
-                                <i class="ri-login-circle-line"></i>
-                                <span>Login</span>
-                            </a>
-
-
-
-
-
-                            <a href="#" id="main-audio-button" class="action-box">
-                                <i class="fa-solid fa-volume-low"></i>
-                                <span>Audio</span>
-                            </a>
-
-                        </div>
-
-                        <ul class="by-haproven" id="by-haproven">
-                            <!-- haproven eco. link -->
-                            <li>
-                                <a href="" class="member-box">
-                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
-                                    <span>Loading...</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="" class="member-box">
-                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
-                                    <span>Loading...</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="" class="member-box">
-                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
-                                    <span>Loading...</span>
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="menu-toggle" id="mobile-menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <nav id="navbar-mobile">
-                <!-- <div class="menu-title">Main Menu</div> -->
-
-                <ul class="navbar-mobile" id="mobile-sidebar">
-                    <li class="sidebar-icon-loading">
-                        <i class="fas fa-circle-notch fa-spin"></i> <span>Loading Menu...</span>
-                    </li>
-                </ul>
-
-                <hr class="hr">
-
-                <div class="mobile-social haproven-sosal-links">
-                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
-                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
-                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
-                </div>
-            </nav>
-        </div>
-
-    </div>
-</header>
-
-
-
-
-
-
-
-
-
-
-
-
+<!-- HAPROVEN HEADER SYSTEM — V7.1 -->
 <script>
     /* ============================================================
        HAPROVEN HEADER SYSTEM — V7.1
@@ -3509,3 +3450,59 @@
 
     })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<style>
+    :root {
+        --bg: #ffffff;
+        --text: #222222;
+    }
+
+    html[data-theme="dark"] {
+        --bg: #111111;
+        --text: #ffffff;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        transition: background .3s ease, color .3s ease;
+    }
+
+
+    #theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    #theme-toggle .icon {
+        display: none;
+        font-size: 17px;
+    }
+
+    /* Light Theme */
+    html:not([data-theme="dark"]) #theme-toggle .sun {
+        display: inline-block;
+    }
+
+    /* Dark Theme */
+    html[data-theme="dark"] #theme-toggle .moon {
+        display: inline-block;
+    }
+</style>
+
+ -->

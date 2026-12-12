@@ -7,13 +7,19 @@
     <title>Document</title>
 
 
-        <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> -->
 
     <!-- Remix Icon -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"> -->
 
 
+
+
+    <script src="/section-data/aside.js" defer></script>
+
+
+    <script src="/section-data/components/loader.js" defer></script>
 
 </head>
 
@@ -25,16 +31,376 @@
 
 
     <div section-data="header"></div>
-    <!-- <div section-data="aside1"></div> -->
+    <div section-data="aside1"></div>
+
+    <!-- <div section-data="aside"></div> -->
 
 
 
-    <script src="/section-data/components/loader.js"></script>
+
+
+
+    <main>
+        <section style="padding:100px 5% ;">
+            <h1 data-hi="hhhiii">hello</h1>
+
+            <h2 data-hi="हमारे बारे में">About Us</h2>
+
+            <p data-hi="हमारा उद्देश्य तकनीक को सभी तक पहुँचाना है।">
+                Our mission is to make technology accessible to everyone.
+            </p>
+
+            <a href="#" data-hi="और जानें">Learn More</a>
+        </section>
+
+
+        <span data-private-link="/about/" class="btn" role="link" tabindex="0">
+            About
+        </span>
 
 
 
 
 
+
+
+
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+
+                <div class="hero-content">
+                    <span class="hero-tag">
+                        <span class="hero-dot"></span>
+                        Hackathon • Projects • Events • Technology
+                    </span>
+
+                    <h1>
+                        Where Ideas
+                        <span>Get Proven.</span>
+                    </h1>
+
+                    <p>
+                        Haproven is a technology-driven community
+                        where ideas turn into projects, creativity
+                        meets innovation, and people build together.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/projects/" class="hero-btn primary">
+                            Explore Projects <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="/pages/about/" class="hero-btn secondary">
+                            Discover Haproven
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong>8+</strong>
+                            <span>Projects</span>
+                        </div>
+                        <div>
+                            <strong>4+</strong>
+                            <span>Teams</span>
+                        </div>
+                        <div>
+                            <strong>2+</strong>
+                            <span>Events</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-visual-card">
+                        <div class="hero-visual-top">
+                            <span class="hero-mini-dot"></span>
+                            HAPROVEN / ECOSYSTEM
+                        </div>
+
+                        <div class="hero-brand-text">haproven<span>.</span></div>
+
+                        <div class="hero-visual-line"></div>
+
+                        <div class="hero-visual-items">
+                            <div><i class="fas fa-code"></i> Projects</div>
+                            <div><i class="fas fa-lightbulb"></i> Innovation</div>
+                            <div><i class="fas fa-users"></i> Community</div>
+                            <div><i class="fas fa-rocket"></i> Technology</div>
+                        </div>
+
+                        <div class="hero-visual-footer">
+                            <span>BUILD.</span>
+                            <span>CREATE.</span>
+                            <span>PROVE.</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-icon icon-one">
+                        <i class="fas fa-code"></i>
+                    </div>
+
+                    <div class="hero-float-icon icon-two">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <br>
+        <br>
+        <br>
+        <hr>
+
+
+
+
+        <style>
+            .hero-section {
+                padding: 90px 5%;
+                border: 1px solid rgb(10, 10, 10);
+                overflow: hidden;
+                background: var(--bg-color, #fff);
+                color: var(--text-color, #171717);
+
+
+
+            }
+
+            .hero-container {
+
+
+                display: grid;
+                grid-template-columns: 1.1fr .9fr;
+                align-items: center;
+                gap: 65px;
+            }
+
+            .hero-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 9px;
+                padding: 9px 14px;
+                border: 1px solid #8883;
+                border-radius: 30px;
+                font-size: 12px;
+                color: var(--text-color, #333);
+            }
+
+            .hero-dot,
+            .hero-mini-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #2563eb;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(42px, 6vw, 72px);
+                line-height: 1.08;
+                letter-spacing: -3px;
+                margin: 25px 0;
+                font-weight: 800;
+            }
+
+            .hero-content h1 span {
+                display: block;
+                color: #2563eb;
+            }
+
+            .hero-content p {
+                max-width: 490px;
+                line-height: 1.8;
+                font-size: 16px;
+                opacity: .7;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .hero-btn {
+                text-decoration: none;
+                padding: 14px 20px;
+                border-radius: 7px;
+                font-size: 14px;
+                font-weight: 600;
+                transition: .25s;
+            }
+
+            .hero-btn.primary {
+                background: #2563eb;
+                color: white;
+            }
+
+            .hero-btn.secondary {
+                border: 1px solid #8885;
+                color: inherit;
+            }
+
+            .hero-btn:hover {
+                transform: translateY(-3px);
+            }
+
+            .hero-btn i {
+                margin-left: 8px;
+            }
+
+            .hero-stats {
+                display: flex;
+                gap: 45px;
+                margin-top: 50px;
+            }
+
+            .hero-stats div {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .hero-stats strong {
+                font-size: 25px;
+            }
+
+            .hero-stats span {
+                font-size: 12px;
+                opacity: .6;
+            }
+
+            /* Visual */
+
+            .hero-visual {
+                position: relative;
+                padding: 30px;
+            }
+
+            .hero-visual-card {
+                padding: 30px;
+                border: 1px solid #8884;
+                border-radius: 16px;
+                background: var(--card-bg, #f8fafc);
+                box-shadow: 0 20px 60px #0000000d;
+            }
+
+            .hero-visual-top {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 10px;
+                letter-spacing: 2px;
+                opacity: .6;
+            }
+
+            .hero-brand-text {
+                font-size: clamp(35px, 5vw, 55px);
+                font-weight: 800;
+                letter-spacing: -3px;
+                margin: 65px 0 25px;
+            }
+
+            .hero-brand-text span {
+                color: #2563eb;
+            }
+
+            .hero-visual-line {
+                height: 1px;
+                background: #8884;
+                margin-bottom: 25px;
+            }
+
+            .hero-visual-items {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .hero-visual-items div {
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .hero-visual-items i {
+                color: #2563eb;
+            }
+
+            .hero-visual-footer {
+                display: flex;
+                justify-content: space-between;
+                font-size: 10px;
+                letter-spacing: 2px;
+                opacity: .5;
+                margin-top: 65px;
+            }
+
+            .hero-float-icon {
+                position: absolute;
+                width: 48px;
+                height: 48px;
+                display: grid;
+                place-items: center;
+                background: var(--card-bg, #fff);
+                border: 1px solid #8884;
+                border-radius: 12px;
+                box-shadow: 0 8px 25px #00000012;
+                color: #2563eb;
+            }
+
+            .icon-one {
+                top: 0;
+                right: 0;
+            }
+
+            .icon-two {
+                bottom: 0;
+                left: 0;
+            }
+
+            /* Responsive */
+
+            @media(max-width: 800px) {
+                .hero-section {
+                    padding: 65px 6%;
+                }
+
+                .hero-container {
+                    grid-template-columns: 1fr;
+                    gap: 35px;
+                }
+
+                .hero-content h1 {
+                    letter-spacing: -2px;
+                }
+
+                .hero-visual {
+                    padding: 20px 10px;
+                }
+
+                .hero-stats {
+                    gap: 30px;
+                }
+            }
+
+            @media(max-width: 450px) {
+                .hero-stats {
+                    justify-content: space-between;
+                    gap: 10px;
+                }
+
+                .hero-visual-card {
+                    padding: 22px;
+                }
+            }
+        </style>
+
+
+    </main>
 
 
 
